@@ -1,0 +1,26 @@
+{
+  "name": "miran-gold-profit",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "vo": "python3 scripts/make_vo.py",
+    "render": "bash scripts/render.sh",
+    "bed": "bash scripts/make_bed.sh",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "5.1.0",
+    "@fontsource/noto-sans-arabic": "^5.1.0",
+    "@remotion/cli": "4.0.539",
+    "@remotion/fonts": "4.0.539",
+    "@remotion/media": "4.0.539",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.539"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}
