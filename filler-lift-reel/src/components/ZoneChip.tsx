@@ -13,8 +13,8 @@ export const ZoneChip: React.FC<{from: number; to: number; n: string; ar: string
     <div
       style={{
         position: 'absolute',
-        top: 232,
-        right: 52,
+        top: 470,
+        right: 30,
         direction: 'rtl',
         display: 'flex',
         alignItems: 'center',
@@ -23,7 +23,8 @@ export const ZoneChip: React.FC<{from: number; to: number; n: string; ar: string
         borderRadius: 24,
         background: 'rgba(248,243,236,0.9)',
         boxShadow: '0 18px 40px rgba(40,10,18,0.22)',
-        transform: `translateX(${(1 - p) * 140 + q * 60}px)`,
+        transform: `translateX(${(1 - p) * 140 + q * 60}px) scale(0.86)`,
+        transformOrigin: 'right center',
         opacity: Math.min(1, p * 2) * (1 - q),
       }}
     >

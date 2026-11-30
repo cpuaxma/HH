@@ -53,7 +53,7 @@ const WordEl: React.FC<{w: Word; next?: number; style?: Group['style']}> = ({w, 
     );
   }
   if (w.k === 'em') {
-    const size = hook ? 168 : 92;
+    const size = hook ? 168 : 100;
     return (
       <span
         style={{
@@ -82,7 +82,7 @@ const WordEl: React.FC<{w: Word; next?: number; style?: Group['style']}> = ({w, 
         ...base,
         fontFamily: FONT.ar,
         fontWeight: hook ? 700 : 600,
-        fontSize: hook ? 104 : 80,
+        fontSize: hook ? 104 : 88,
         lineHeight: 1.3,
         color: dark ? C.ink : C.ivory,
         textShadow: dark ? 'none' : shadowLight,

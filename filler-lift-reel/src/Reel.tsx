@@ -41,21 +41,21 @@ const Behind: React.FC = () => (
     </Photo>
     {/* 02 CHEEKBONE */}
     <BehindWord text="CHEEKBONE" from={B.cheek} to={345} top={175} size={182} />
-    <Photo src="photos/zygomatic.jpg" from={B.cheek} to={345} x={900} y={470} w={330} rot={6} dx={260} dy={60} drot={10} tag="Zygoma">
+    <Photo src="photos/zygomatic.jpg" from={B.cheek} to={345} x={890} y={610} w={330} rot={6} dx={260} dy={60} drot={10} tag="Zygoma">
       <LiftVector x={64} y0={78} y1={30} at={B.liftMid} />
     </Photo>
-    <Photo src="photos/nasolabial.jpg" from={B.smile - 2} to={384} x={200} y={600} w={410} rot={-5} dx={-280} dy={40} drot={-8} tag="Smile lines" />
+    <Photo src="photos/nasolabial.jpg" from={B.smile - 2} to={384} x={225} y={330} w={380} rot={-5} dx={-280} dy={40} drot={-8} tag="Smile lines" />
     {/* 03 THE BOX */}
     <BehindWord text="03" from={B.zone3} to={452} top={360} size={430} x={940} />
     {/* VOLUME + CANNULA */}
     <BehindWord text="VOLUME" from={B.volume} to={598} top={150} size={250} />
-    <Cannula from={B.cannula} to={606} x={830} y={540} />
+    <Cannula from={B.cannula} to={606} x={775} y={640} rot={-10} />
     {/* LOWER FACE + JOWLS */}
     <BehindWord text="LIFT" from={B.liftLower} to={648} top={70} size={430} />
     <Photo src="photos/ageing-vectors.jpg" from={B.lowerFace} to={666} x={190} y={470} w={330} rot={-5} dx={-260} dy={30} drot={-8} tag="Lower face">
       <LiftVector x={66} y0={74} y1={44} at={B.lowerFace + 8} />
     </Photo>
-    <BehindWord text="JOWLS" from={B.jowls} to={668} top={140} size={310} />
+    <BehindWord text="JOWLS" from={B.jowls} to={668} top={60} size={310} />
   </>
 );
 
@@ -63,7 +63,6 @@ const Front: React.FC = () => (
   <>
     <ZoneChip from={B.zone1} to={224} n="01" ar="الصدغ" en="TEMPLE AREA" third={0} />
     <ZoneChip from={B.zone2} to={370} n="02" ar="عضمة الخد" en="CHEEKBONE" third={1} />
-    <ZoneChip from={B.zone3} to={B.brollIn + 6} n="03" ar="البوكس" en="THE BOX" third={2} />
     <ZoneChip from={B.brollOut + 4} to={664} n="03" ar="البوكس" en="THE BOX" third={2} />
     <TrackedLabel from={B.cheek + 8} to={345} lm="cheek" off={[-28, 0]} labelX={150} labelDy={250} ar="عضمة الخد" en="CHEEKBONE" />
     <BoxBrackets from={B.box + 2} to={B.brollIn + 2} />
