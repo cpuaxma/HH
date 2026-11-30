@@ -64,7 +64,7 @@ export const TopBar: React.FC<{outAt: number}> = ({outAt}) => {
       {/* right: brand */}
       <div dir="rtl" style={{position: 'absolute', right: 0, top: 0, height: 64, display: 'flex', alignItems: 'center', gap: 14}}>
         <LogoDisc size={60} />
-        <span style={{fontFamily: FONTS.ar, fontWeight: 700, fontSize: 30, backgroundImage: GOLD_GRADIENT, WebkitBackgroundClip: 'text', color: 'transparent'}}>ميران جولد</span>
+        <bdi dir="ltr" style={{fontFamily: FONTS.en, fontWeight: 600, fontSize: 24, letterSpacing: '0.16em', backgroundImage: GOLD_GRADIENT, WebkitBackgroundClip: 'text', color: 'transparent'}}>MIRAN GOLD</bdi>
       </div>
     </div>
   );
