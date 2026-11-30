@@ -1,0 +1,77 @@
+{
+  "_meta": {
+    "dateChecked": "2026-11-30",
+    "note": "Verified facts for the Miran Gold 23/5 reel. Edit values here, not in scenes.",
+    "localTimezone": "Asia/Beirut",
+    "localTimezoneLabelAr": "بتوقيت بيروت"
+  },
+  "launch": {
+    "venues": ["Nasdaq", "NYSE Arca"],
+    "pendingVenues": [{ "name": "Cboe EDGX", "status": "Targets Dec 6, 2026; needs SEC approval and industry readiness. Not on screen." }],
+    "notParticipating": ["NYSE (main board) keeps current hours", "Nasdaq PSX", "Nasdaq Texas"],
+    "dateET": "2026-12-06T21:00:00-05:00",
+    "dayET": "Sunday",
+    "dateLocal": "2026-12-07T04:00:00+02:00",
+    "dayLocal": "Monday",
+    "datePillAr": "٦ ديسمبر",
+    "status": "On schedule as of 2026-11-30",
+    "sources": [
+      "https://www.sullcrom.com/insights/memo/2026/November/Preparing-Issuers-23-5-Trading",
+      "https://ceoeconomy.com/article/nyse-arca-nasdaq-23-hour-trading-december-6",
+      "https://www.troutman.com/insights/nasdaq-23-hour-equity-trading-proposal-approved-by-sec/",
+      "https://www.stblaw.com/further-developments-in-extended-trading-23-5-trading-to-begin-in-december-2026/"
+    ]
+  },
+  "sessionsET": {
+    "regular": { "start": "09:30", "end": "16:00", "hours": 6.5 },
+    "daySession": { "start": "04:00", "end": "20:00", "hours": 16, "note": "Nasdaq merges pre-market, regular and post-market into one Day Session. NYSE Arca keeps Early/Core/Late names over the same hours." },
+    "pause": { "start": "20:00", "end": "21:00", "hours": 1, "nights": "Mon-Thu", "labelEn": "maintenance pause" },
+    "nightSession": { "start": "21:00", "end": "04:00", "hours": 7, "nights": "Sun-Thu", "nasdaqExactEnd": "03:55", "nasdaqNote": "Nasdaq night session ends 03:55 ET; open orders cancelled; 5-min gap before 04:00. NYSE Arca runs to 04:00." },
+    "weekly": { "open": "Sun 21:00", "close": "Fri 20:00" },
+    "totalLabel": "23/5",
+    "sources": [
+      "https://www.troutman.com/insights/nasdaq-23-hour-equity-trading-proposal-approved-by-sec/",
+      "https://www.jonesday.com/en/insights/2026/09/nyse-and-nasdaq-move-to-23hour-trading-day-overnight-session-is-an-evolution-but-not-yet-a-revolution",
+      "https://www.archynewsy.com/nasdaq-launches-overnight-trading-session-dec-6-9-p-m-to-355-a-m-et/"
+    ]
+  },
+  "nightRules": {
+    "orders": "Limit orders only. No market, pegged or opening/closing-cross orders.",
+    "priceBands": "20% from reference price; trading not paused when hit",
+    "brokerAccess": "Each broker decides whether to offer the night session",
+    "riskDisclosure": "FINRA Rule 2265: lower liquidity, higher volatility, changing prices, unlinked markets, exaggerated reaction to news, wider spreads",
+    "sources": [
+      "https://www.troutman.com/insights/nasdaq-23-hour-equity-trading-proposal-approved-by-sec/",
+      "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2265",
+      "https://www.finra.org/rules-guidance/notices/14-54"
+    ]
+  },
+  "gold": {
+    "comexGlobexET": { "open": "Sun 18:00", "close": "Fri 17:00", "dailyBreak": { "start": "17:00", "end": "18:00" } },
+    "spotXAUUSD": "OTC, broker-dependent; generally Sun ~18:00 to Fri 17:00 ET with ~1h break at 17:00 ET",
+    "hoursPerDay": 23,
+    "daysPerWeek": 5,
+    "sources": [
+      "https://www.cmegroup.com/content/dam/cmegroup/market-regulation/files/gold-futures-and-options-fact-card.pdf",
+      "https://www.cmcmarkets.com/en-gb/commodities/gold-trading-hours"
+    ]
+  },
+  "timezones": {
+    "ET": { "iana": "America/New_York", "decemberOffset": "-05:00", "dstEnded": "2026-11-01" },
+    "local": { "iana": "Asia/Beirut", "decemberOffset": "+02:00", "dstEnded": "2026-10-25" },
+    "diffHours": 7
+  },
+  "localTimes": {
+    "nightSession": "04:00 – 11:00",
+    "pause": "03:00 – 04:00",
+    "daySession": "11:00 – 03:00",
+    "regular": "16:30 – 23:00",
+    "goldBreak": "00:00 – 01:00",
+    "launch": "Mon 7 Dec, 04:00"
+  },
+  "sourceLines": {
+    "launch": "المصدر: Nasdaq، NYSE Arca · نوفمبر 2026",
+    "gold": "المصدر: CME Group",
+    "risk": "المصدر: FINRA Rule 2265"
+  }
+}
