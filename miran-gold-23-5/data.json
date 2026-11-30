@@ -6,9 +6,21 @@
     "localTimezoneLabelAr": "بتوقيت بيروت"
   },
   "launch": {
-    "venues": ["Nasdaq", "NYSE Arca"],
-    "pendingVenues": [{ "name": "Cboe EDGX", "status": "Targets Dec 6, 2026; needs SEC approval and industry readiness. Not on screen." }],
-    "notParticipating": ["NYSE (main board) keeps current hours", "Nasdaq PSX", "Nasdaq Texas"],
+    "venues": [
+      "Nasdaq",
+      "NYSE Arca"
+    ],
+    "pendingVenues": [
+      {
+        "name": "Cboe EDGX",
+        "status": "Targets Dec 6, 2026; needs SEC approval and industry readiness. Not on screen."
+      }
+    ],
+    "notParticipating": [
+      "NYSE (main board) keeps current hours",
+      "Nasdaq PSX",
+      "Nasdaq Texas"
+    ],
     "dateET": "2026-12-06T21:00:00-05:00",
     "dayET": "Sunday",
     "dateLocal": "2026-12-07T04:00:00+02:00",
@@ -20,14 +32,42 @@
       "https://ceoeconomy.com/article/nyse-arca-nasdaq-23-hour-trading-december-6",
       "https://www.troutman.com/insights/nasdaq-23-hour-equity-trading-proposal-approved-by-sec/",
       "https://www.stblaw.com/further-developments-in-extended-trading-23-5-trading-to-begin-in-december-2026/"
-    ]
+    ],
+    "onScreenVenue": "Nasdaq",
+    "onScreenVenueAr": "ناسداك",
+    "onScreenNote": "Only Nasdaq is named in captions/VO. Nasdaq night session covers all US-listed (NMS) stocks. NYSE Arca kept here for the record only."
   },
   "sessionsET": {
-    "regular": { "start": "09:30", "end": "16:00", "hours": 6.5 },
-    "daySession": { "start": "04:00", "end": "20:00", "hours": 16, "note": "Nasdaq merges pre-market, regular and post-market into one Day Session. NYSE Arca keeps Early/Core/Late names over the same hours." },
-    "pause": { "start": "20:00", "end": "21:00", "hours": 1, "nights": "Mon-Thu", "labelEn": "maintenance pause" },
-    "nightSession": { "start": "21:00", "end": "04:00", "hours": 7, "nights": "Sun-Thu", "nasdaqExactEnd": "03:55", "nasdaqNote": "Nasdaq night session ends 03:55 ET; open orders cancelled; 5-min gap before 04:00. NYSE Arca runs to 04:00." },
-    "weekly": { "open": "Sun 21:00", "close": "Fri 20:00" },
+    "regular": {
+      "start": "09:30",
+      "end": "16:00",
+      "hours": 6.5
+    },
+    "daySession": {
+      "start": "04:00",
+      "end": "20:00",
+      "hours": 16,
+      "note": "Nasdaq merges pre-market, regular and post-market into one Day Session. NYSE Arca keeps Early/Core/Late names over the same hours."
+    },
+    "pause": {
+      "start": "20:00",
+      "end": "21:00",
+      "hours": 1,
+      "nights": "Mon-Thu",
+      "labelEn": "maintenance pause"
+    },
+    "nightSession": {
+      "start": "21:00",
+      "end": "04:00",
+      "hours": 7,
+      "nights": "Sun-Thu",
+      "nasdaqExactEnd": "03:55",
+      "nasdaqNote": "Nasdaq night session ends 03:55 ET; open orders cancelled; 5-min gap before 04:00. NYSE Arca runs to 04:00."
+    },
+    "weekly": {
+      "open": "Sun 21:00",
+      "close": "Fri 20:00"
+    },
     "totalLabel": "23/5",
     "sources": [
       "https://www.troutman.com/insights/nasdaq-23-hour-equity-trading-proposal-approved-by-sec/",
@@ -47,7 +87,14 @@
     ]
   },
   "gold": {
-    "comexGlobexET": { "open": "Sun 18:00", "close": "Fri 17:00", "dailyBreak": { "start": "17:00", "end": "18:00" } },
+    "comexGlobexET": {
+      "open": "Sun 18:00",
+      "close": "Fri 17:00",
+      "dailyBreak": {
+        "start": "17:00",
+        "end": "18:00"
+      }
+    },
     "spotXAUUSD": "OTC, broker-dependent; generally Sun ~18:00 to Fri 17:00 ET with ~1h break at 17:00 ET",
     "hoursPerDay": 23,
     "daysPerWeek": 5,
@@ -57,8 +104,16 @@
     ]
   },
   "timezones": {
-    "ET": { "iana": "America/New_York", "decemberOffset": "-05:00", "dstEnded": "2026-11-01" },
-    "local": { "iana": "Asia/Beirut", "decemberOffset": "+02:00", "dstEnded": "2026-10-25" },
+    "ET": {
+      "iana": "America/New_York",
+      "decemberOffset": "-05:00",
+      "dstEnded": "2026-11-01"
+    },
+    "local": {
+      "iana": "Asia/Beirut",
+      "decemberOffset": "+02:00",
+      "dstEnded": "2026-10-25"
+    },
     "diffHours": 7
   },
   "localTimes": {
@@ -70,7 +125,7 @@
     "launch": "Mon 7 Dec, 04:00"
   },
   "sourceLines": {
-    "launch": "المصدر: Nasdaq، NYSE Arca · نوفمبر 2026",
+    "launch": "المصدر: Nasdaq · نوفمبر 2026",
     "gold": "المصدر: CME Group",
     "risk": "المصدر: FINRA Rule 2265"
   }
