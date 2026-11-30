@@ -32,7 +32,7 @@ export const FONTS = {
 
 export const TYPE = {
   eyebrow: 26,
-  headline: 64,
+  headline: 60,
   sub: 40,
   source: 18,
   disclaimer: 24,

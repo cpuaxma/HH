@@ -205,14 +205,14 @@ export const Captions: React.FC = () => {
       {active(f, 's1', 0) && (
         <TextBlock push={push(f, 's1')}>
           <EyebrowLabel text="NASDAQ" start={4} exit={168} tone="stocks" />
-          <ArabicWordReveal text="الأسهم الأمريكية… *23_ساعة* باليوم" start={14} exit={166} />
+          <ArabicWordReveal text="الأسهم الأمريكية… / *23_ساعة* باليوم" start={14} exit={166} />
         </TextBlock>
       )}
       <SourceLine text="على ناسداك" start={40} end={176} />
 
       {active(f, 's2') && (
         <TextBlock push={push(f, 's2')}>
-          <ArabicWordReveal text="ابتداءً من ٦ ديسمبر، تداول الأسهم *ما عاد يوقف* بالليل." start={190} exit={348} />
+          <ArabicWordReveal text="ابتداءً من ٦ ديسمبر، / تداول الأسهم *ما عاد يوقف* بالليل." start={190} exit={348} size={54} />
           <ArabicWordReveal text={`[9:00 PM ET] · الإثنين [${LAUNCH_LOCAL}] ${LOCAL_CITY}`} start={246} exit={348} size={34} weight={500} color={COLORS.slate} />
         </TextBlock>
       )}
@@ -229,7 +229,7 @@ export const Captions: React.FC = () => {
 
       {active(f, 's3') && (
         <TextBlock push={push(f, 's3')}>
-          <ArabicWordReveal text="مش 24_ساعة متل ما عم ينقال… *23_ساعة*، مع ساعة توقف يومية." start={368} exit={560} />
+          <ArabicWordReveal text="مش 24_ساعة متل ما عم ينقال… / *23_ساعة*، مع ساعة توقف يومية." start={368} exit={560} size={54} />
         </TextBlock>
       )}
 
@@ -247,13 +247,13 @@ export const Captions: React.FC = () => {
           <EyebrowLabel text="XAU/USD" start={788} exit={1040} tone="gold" />
           <Slot>
             <ArabicWordReveal text="بس الذهب؟ *سبقهم بسنين.*" start={794} exit={890} />
-            <ArabicWordReveal text="الذهب (عقود_[COMEX]) بيتداول تقريباً *23_ساعة*، 5_أيام بالأسبوع." start={898} exit={1040} size={58} />
+            <ArabicWordReveal text="الذهب (عقود_[COMEX]) بيتداول / تقريباً *23_ساعة*، 5_أيام بالأسبوع." start={898} exit={1040} size={56} />
           </Slot>
         </TextBlock>
       )}
       {active(f, 's5') && (
         <div style={{position: 'absolute', left: 0, right: 0, top: 690, opacity: life(f, 880, 1046, 1, 14)}}>
-          <DayPills start={906} every={15} />
+          <DayPills start={900} every={15} />
         </div>
       )}
       <SourceLine text="المصدر: [CME Group]" start={806} end={1042} />
@@ -262,19 +262,19 @@ export const Captions: React.FC = () => {
       {active(f, 's6') && (
         <TextBlock push={push(f, 's6')}>
           <Slot>
-            <ArabicWordReveal text="أي خبر بالليل، صار يحرّك *الأسهم والذهب سوا*." start={1058} exit={1206} lead={<UpDownChip dir="up" />} />
-            <ArabicWordReveal text="بس سيولة الليل أقل… يعني *تقلبات_أكبر* وسبريد أعرض." start={1218} exit={1370} lead={<UpDownChip dir="down" />} />
+            <ArabicWordReveal text="أي خبر بالليل، صار يحرّك / *الأسهم والذهب سوا*." start={1058} exit={1206} lead={<UpDownChip dir="up" />} />
+            <ArabicWordReveal text="بس سيولة الليل أقل… / يعني *تقلبات_أكبر* وسبريد أعرض." start={1218} exit={1370} lead={<UpDownChip dir="down" />} />
           </Slot>
         </TextBlock>
       )}
-      <NewsPin u={1086} until={1372} />
+      <NewsPin u={1080} until={1372} />
       <RidingPills from={1062} to={1372} />
       {active(f, 's6') && <IllustrativeTag />}
       <SourceLine text="حسب الوسيط · المصدر: [FINRA Rule 2265]" start={1240} end={1372} />
 
       {active(f, 's7') && (
         <TextBlock push={push(f, 's7')}>
-          <ArabicWordReveal text="الليل ما عاد *للذهب وحده*… انتبه لتحركات الأسهم كمان." start={1390} exit={1580} />
+          <ArabicWordReveal text="الليل ما عاد *للذهب وحده*… / انتبه لتحركات الأسهم كمان." start={1390} exit={1580} />
         </TextBlock>
       )}
     </>
@@ -358,7 +358,7 @@ export const MergeLayer: React.FC = () => {
   const g = goldRing(f);
   const s = stocksRing(f);
   const m = mergedRing(f);
-  const tagO = life(f, 1400, 1500, 12, 16);
+  const tagO = life(f, 1400, 1448, 12, 14);
   const flash = ramp(f, 1526, 1534) * (1 - ramp(f, 1534, 1580));
   const moon = life(f, 1532, 1594, 16, 10);
   return (
@@ -398,8 +398,8 @@ export const Outro: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   if (f < 1610) return null;
-  const reveal = ramp(f, 1628, 1662, E);
-  const s = spring({frame: f - 1628, fps, config: SPRING.hero});
+  const reveal = ramp(f, 1620, 1654, E);
+  const s = spring({frame: f - 1620, fps, config: SPRING.hero});
   const sheen = f >= 1676 && f < 1736 ? (f - 1676) / 60 : f >= 1752 && f < 1800 ? (f - 1752) / 48 : -1;
   const breathe = 1 + 0.012 * Math.sin((f - 1660) / 28);
   const size = 420;

@@ -1,0 +1,428 @@
+[
+ {
+  "frame": 0,
+  "cue": "line draw-on start",
+  "file": "tick.wav",
+  "note": "soft"
+ },
+ {
+  "frame": 30,
+  "cue": "count lands 6.5",
+  "file": "tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 90,
+  "cue": "count lands 16",
+  "file": "tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 150,
+  "cue": "count lands 23",
+  "file": "impact.wav",
+  "note": "on the beat"
+ },
+ {
+  "frame": 156,
+  "cue": "sheen on 23",
+  "file": "sheen.wav",
+  "note": ""
+ },
+ {
+  "frame": 180,
+  "cue": "ring shrinks / S2 in",
+  "file": "whoosh.wav",
+  "note": ""
+ },
+ {
+  "frame": 202,
+  "cue": "split-flap flip",
+  "file": "tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 208,
+  "cue": "split-flap flip",
+  "file": "tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 214,
+  "cue": "split-flap flip",
+  "file": "tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 220,
+  "cue": "split-flap flip",
+  "file": "tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 226,
+  "cue": "split-flap flip",
+  "file": "tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 232,
+  "cue": "split-flap flip",
+  "file": "tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 240,
+  "cue": "NASDAQ pill pops on line",
+  "file": "pop.wav",
+  "note": ""
+ },
+ {
+  "frame": 300,
+  "cue": "23/5 pill pops on line",
+  "file": "pop.wav",
+  "note": ""
+ },
+ {
+  "frame": 360,
+  "cue": "zoom into ring",
+  "file": "whoosh.wav",
+  "note": ""
+ },
+ {
+  "frame": 386,
+  "cue": "number flips to 24",
+  "file": "tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 408,
+  "cue": "gap callout pops",
+  "file": "pop.wav",
+  "note": ""
+ },
+ {
+  "frame": 420,
+  "cue": "gap pulse",
+  "file": "tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 450,
+  "cue": "gap pulse",
+  "file": "tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 480,
+  "cue": "24 -> 23 flip",
+  "file": "impact.wav",
+  "note": "on the beat"
+ },
+ {
+  "frame": 480,
+  "cue": "sheen on ring",
+  "file": "sheen.wav",
+  "note": ""
+ },
+ {
+  "frame": 570,
+  "cue": "ring turns to night band",
+  "file": "whoosh.wav",
+  "note": "soft"
+ },
+ {
+  "frame": 588,
+  "cue": "clock pill pops",
+  "file": "pop.wav",
+  "note": ""
+ },
+ {
+  "frame": 600,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 608,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 616,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 624,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 632,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 640,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 648,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 656,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 664,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 672,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 680,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 688,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 696,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 704,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 712,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 720,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 728,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 736,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 744,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 752,
+  "cue": "clock tick (fast night)",
+  "file": "clock_tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 780,
+  "cue": "whip-pan to gold ring",
+  "file": "whoosh.wav",
+  "note": "on the beat"
+ },
+ {
+  "frame": 836,
+  "cue": "sheen round gold ring",
+  "file": "sheen.wav",
+  "note": ""
+ },
+ {
+  "frame": 846,
+  "cue": "XAU/USD pill pops",
+  "file": "pop.wav",
+  "note": ""
+ },
+ {
+  "frame": 900,
+  "cue": "day pill MON",
+  "file": "pop.wav",
+  "note": ""
+ },
+ {
+  "frame": 915,
+  "cue": "day pill TUE",
+  "file": "pop.wav",
+  "note": ""
+ },
+ {
+  "frame": 930,
+  "cue": "day pill WED",
+  "file": "pop.wav",
+  "note": ""
+ },
+ {
+  "frame": 945,
+  "cue": "day pill THU",
+  "file": "pop.wav",
+  "note": ""
+ },
+ {
+  "frame": 960,
+  "cue": "day pill FRI",
+  "file": "pop.wav",
+  "note": ""
+ },
+ {
+  "frame": 981,
+  "cue": "weekend pills stay dim",
+  "file": "tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 1050,
+  "cue": "rings exit / chart rises",
+  "file": "whoosh.wav",
+  "note": ""
+ },
+ {
+  "frame": 1058,
+  "cue": "green up chip",
+  "file": "pop.wav",
+  "note": ""
+ },
+ {
+  "frame": 1062,
+  "cue": "NASDAQ + XAU/USD ride the line",
+  "file": "pop.wav",
+  "note": ""
+ },
+ {
+  "frame": 1080,
+  "cue": "news pin lands",
+  "file": "impact.wav",
+  "note": "on the beat"
+ },
+ {
+  "frame": 1092,
+  "cue": "spike up (to 1150)",
+  "file": "riser.wav",
+  "note": ""
+ },
+ {
+  "frame": 1186,
+  "cue": "drop red",
+  "file": "whoosh.wav",
+  "note": ""
+ },
+ {
+  "frame": 1218,
+  "cue": "red down chip",
+  "file": "pop.wav",
+  "note": ""
+ },
+ {
+  "frame": 1290,
+  "cue": "recovery",
+  "file": "tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 1380,
+  "cue": "rings slide in from both sides",
+  "file": "whoosh.wav",
+  "note": ""
+ },
+ {
+  "frame": 1400,
+  "cue": "build to merge (to 1526)",
+  "file": "riser.wav",
+  "note": ""
+ },
+ {
+  "frame": 1530,
+  "cue": "rings merge",
+  "file": "impact.wav",
+  "note": "on the beat"
+ },
+ {
+  "frame": 1532,
+  "cue": "sheen round merged ring",
+  "file": "sheen.wav",
+  "note": ""
+ },
+ {
+  "frame": 1590,
+  "cue": "ring collapses / gold stroke sweeps",
+  "file": "whoosh.wav",
+  "note": ""
+ },
+ {
+  "frame": 1620,
+  "cue": "logo lands",
+  "file": "impact.wav",
+  "note": "on the beat"
+ },
+ {
+  "frame": 1660,
+  "cue": "Markets barely sleep now.",
+  "file": "pop.wav",
+  "note": "soft"
+ },
+ {
+  "frame": 1676,
+  "cue": "logo sheen",
+  "file": "sheen.wav",
+  "note": ""
+ },
+ {
+  "frame": 1690,
+  "cue": "Stay ahead with Miran Gold.",
+  "file": "pop.wav",
+  "note": "soft"
+ },
+ {
+  "frame": 1716,
+  "cue": "Telegram line",
+  "file": "tick.wav",
+  "note": ""
+ },
+ {
+  "frame": 1752,
+  "cue": "logo sheen 2",
+  "file": "sheen.wav",
+  "note": "soft"
+ }
+]

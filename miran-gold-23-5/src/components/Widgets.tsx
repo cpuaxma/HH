@@ -177,7 +177,7 @@ export const DayPills: React.FC<{start: number; every?: number}> = ({start, ever
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   return (
-    <div dir="ltr" style={{display: 'flex', gap: 12, justifyContent: 'center'}}>
+    <div dir="ltr" style={{display: 'flex', gap: 10, justifyContent: 'center'}}>
       {DAYS.map((d, i) => {
         const weekday = i < 5;
         const at = start + (weekday ? i * every : 5 * every + 6);
@@ -187,8 +187,8 @@ export const DayPills: React.FC<{start: number; every?: number}> = ({start, ever
           <div
             key={d}
             style={{
-              width: 112,
-              height: 58,
+              width: 104,
+              height: 56,
               borderRadius: 999,
               display: 'flex',
               alignItems: 'center',

@@ -4,12 +4,13 @@ import {Background, Grain} from './components/Background';
 import {HourRing} from './components/HourRing';
 import {MotionBlurDefs} from './components/MotionBlurDefs';
 import {RunningLine} from './components/RunningLine';
+import {SfxTrack} from './components/SfxTrack';
 import {Disclaimer} from './components/Text';
 import {DiagonalStroke, TopBar} from './components/Widgets';
 import {Captions, GoldCenter, MergeLayer, Outro, StocksCenter} from './scenes/Scenes';
 import {goldRing, mergedRing, stocksRing} from './timeline';
 
-export type ReelProps = {showBackground: boolean};
+export type ReelProps = {showBackground: boolean; withSfx?: boolean};
 
 const Rings: React.FC = () => {
   const f = useCurrentFrame();
@@ -36,7 +37,7 @@ const Stage: React.FC<{children: React.ReactNode}> = ({children}) => {
   return <AbsoluteFill style={{transform: `translate(${x}px, ${y}px) scale(${scale})`, transformOrigin: '50% 50%'}}>{children}</AbsoluteFill>;
 };
 
-export const Reel: React.FC<ReelProps> = ({showBackground}) => {
+export const Reel: React.FC<ReelProps> = ({showBackground, withSfx = false}) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: showBackground ? undefined : 'transparent'}}>
@@ -55,6 +56,7 @@ export const Reel: React.FC<ReelProps> = ({showBackground}) => {
       <TopBar outAt={1592} />
       <Disclaimer switchAt={1600} />
       {showBackground && <Grain />}
+      {withSfx && <SfxTrack />}
     </AbsoluteFill>
   );
 };

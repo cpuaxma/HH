@@ -129,8 +129,8 @@ export const TextBlock: React.FC<{top?: number; children: React.ReactNode; push?
     style={{
       position: 'absolute',
       top,
-      left: 80,
-      right: 80,
+      left: 165, // camera + text push scale ~6%: keeps text clear of the right 140px
+      right: 165,
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
