@@ -3,7 +3,8 @@
     "dateChecked": "2026-11-30",
     "note": "Verified facts for the Miran Gold 23/5 reel. Edit values here, not in scenes.",
     "localTimezone": "Asia/Beirut",
-    "localTimezoneLabelAr": "بتوقيت بيروت"
+    "localTimezoneLabelAr": "بتوقيت بيروت",
+    "localCityAr": "بيروت"
   },
   "launch": {
     "venues": [

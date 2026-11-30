@@ -1,0 +1,26 @@
+{
+  "name": "miran-gold-23-5",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Reel23 out/MiranGold_23Hour_2026-12.mp4 --codec=h264 --crf=18",
+    "overlay": "remotion render Reel23 out/MiranGold_23Hour_2026-12_overlay.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png --props='{\"showBackground\":false}'",
+    "still": "remotion still Reel23",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "@fontsource/poppins": "^5.2.5",
+    "@remotion/cli": "4.0.539",
+    "@remotion/motion-blur": "4.0.539",
+    "@remotion/paths": "4.0.539",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.539"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.6.3"
+  }
+}
