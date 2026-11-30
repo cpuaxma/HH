@@ -42,7 +42,7 @@ export const StocksCenter: React.FC = () => {
 
   // S1 count-up 6.5 -> 16 -> 23 (value never overshoots; the scale does)
   const v = track(f, [[4, 0], [30, 6.5, E], [60, 6.5], [90, 16, E], [120, 16], [150, 23, E]]);
-  const countStr = f < 60 ? v.toFixed(1) : String(Math.round(v));
+  const countStr = v <= 6.51 ? v.toFixed(1) : String(Math.max(7, Math.round(v))); // 6.5 holds until the count moves on
   const lands = [30, 90, 150, 480];
   const L = lands.filter((x) => x <= f).pop();
   const k = L === undefined ? 1 : (f - L) / 22;
