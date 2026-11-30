@@ -1,0 +1,42 @@
+{
+ "fps": 30,
+ "segments": [
+  {
+   "srcStart": 19,
+   "srcEnd": 123,
+   "outStart": 0,
+   "outEnd": 104
+  },
+  {
+   "srcStart": 131,
+   "srcEnd": 255,
+   "outStart": 104,
+   "outEnd": 228
+  },
+  {
+   "srcStart": 265,
+   "srcEnd": 412,
+   "outStart": 228,
+   "outEnd": 375
+  },
+  {
+   "srcStart": 425,
+   "srcEnd": 510,
+   "outStart": 375,
+   "outEnd": 460
+  },
+  {
+   "srcStart": 516,
+   "srcEnd": 693,
+   "outStart": 460,
+   "outEnd": 637
+  },
+  {
+   "srcStart": 703,
+   "srcEnd": 780,
+   "outStart": 637,
+   "outEnd": 714
+  }
+ ],
+ "durationInFrames": 714
+}
