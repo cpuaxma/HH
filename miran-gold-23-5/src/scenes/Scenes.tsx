@@ -1,7 +1,7 @@
 import React from 'react';
 import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {COLORS, EASE, FONTS, GOLD_GRADIENT, LAYOUT, SPRING} from '../brand';
-import {LAUNCH_LOCAL, LOCAL_CITY, LOCAL_LABEL, NIGHT_LOCAL} from '../data';
+import {LAUNCH_LOCAL, LOCAL_LABEL, NIGHT_LOCAL} from '../data';
 import {clamp01, hexA, life, ramp, track} from '../lib/anim';
 import {SHOTS, goldRing, mergedRing, stocksRing, type ShotId} from '../timeline';
 import {ringPoint} from '../components/HourRing';
@@ -205,15 +205,15 @@ export const Captions: React.FC = () => {
       {active(f, 's1', 0) && (
         <TextBlock push={push(f, 's1')}>
           <EyebrowLabel text="NASDAQ" start={4} exit={168} tone="stocks" />
-          <ArabicWordReveal text="الأسهم الأمريكية… / *23_ساعة* باليوم" start={14} exit={166} />
+          <ArabicWordReveal text="الأسهم الأمريكية… / *23_ساعة* في اليوم" start={14} exit={166} />
         </TextBlock>
       )}
-      <SourceLine text="على ناسداك" start={40} end={176} />
+      <SourceLine text="في بورصة ناسداك" start={40} end={176} />
 
       {active(f, 's2') && (
         <TextBlock push={push(f, 's2')}>
-          <ArabicWordReveal text="ابتداءً من ٦ ديسمبر، / تداول الأسهم *ما عاد يوقف* بالليل." start={190} exit={348} size={54} />
-          <ArabicWordReveal text={`[9:00 PM ET] · الإثنين [${LAUNCH_LOCAL}] ${LOCAL_CITY}`} start={246} exit={348} size={34} weight={500} color={COLORS.slate} />
+          <ArabicWordReveal text="ابتداءً من ٦ ديسمبر، / لن يتوقف تداول الأسهم *ليلاً*." start={190} exit={348} size={54} />
+          <ArabicWordReveal text={`[9:00 PM ET] · الاثنين [${LAUNCH_LOCAL}] ${LOCAL_LABEL}`} start={246} exit={348} size={34} weight={500} color={COLORS.slate} />
         </TextBlock>
       )}
       {active(f, 's2') && (
@@ -229,7 +229,7 @@ export const Captions: React.FC = () => {
 
       {active(f, 's3') && (
         <TextBlock push={push(f, 's3')}>
-          <ArabicWordReveal text="مش 24_ساعة متل ما عم ينقال… / *23_ساعة*، مع ساعة توقف يومية." start={368} exit={560} size={54} />
+          <ArabicWordReveal text="ليست 24_ساعة كما يُشاع… / بل *23_ساعة*، مع توقف يومي لساعة." start={368} exit={560} size={48} />
         </TextBlock>
       )}
 
@@ -237,7 +237,7 @@ export const Captions: React.FC = () => {
         <TextBlock push={push(f, 's4')}>
           <EyebrowLabel text="NIGHT SESSION" start={576} exit={768} tone="stocks" />
           <ArabicWordReveal text="جلسة ليلية جديدة: *[9 PM – 4 AM ET]*" start={584} exit={768} accent="stocks" />
-          <ArabicWordReveal text={`يعني [${NIGHT_LOCAL}] ${LOCAL_LABEL}`} start={624} exit={768} size={40} weight={500} color={hexA(COLORS.text, 0.85)} />
+          <ArabicWordReveal text={`أي [${NIGHT_LOCAL}] ${LOCAL_LABEL}`} start={624} exit={768} size={40} weight={500} color={hexA(COLORS.text, 0.85)} />
         </TextBlock>
       )}
       <SourceLine text="ناسداك: حتى [3:55] صباحاً" start={604} end={772} />
@@ -246,8 +246,8 @@ export const Captions: React.FC = () => {
         <TextBlock push={push(f, 's5')}>
           <EyebrowLabel text="XAU/USD" start={788} exit={1040} tone="gold" />
           <Slot>
-            <ArabicWordReveal text="بس الذهب؟ *سبقهم بسنين.*" start={794} exit={890} />
-            <ArabicWordReveal text="الذهب (عقود_[COMEX]) بيتداول / تقريباً *23_ساعة*، 5_أيام بالأسبوع." start={898} exit={1040} size={56} />
+            <ArabicWordReveal text="أما الذهب، / *فقد سبقهم بسنوات.*" start={794} exit={890} />
+            <ArabicWordReveal text="يُتداول الذهب (عقود_[COMEX]) / نحو *23_ساعة* يومياً، / 5_أيام أسبوعياً." start={898} exit={1040} size={56} />
           </Slot>
         </TextBlock>
       )}
@@ -262,8 +262,8 @@ export const Captions: React.FC = () => {
       {active(f, 's6') && (
         <TextBlock push={push(f, 's6')}>
           <Slot>
-            <ArabicWordReveal text="أي خبر بالليل، صار يحرّك / *الأسهم والذهب سوا*." start={1058} exit={1206} lead={<UpDownChip dir="up" />} />
-            <ArabicWordReveal text="بس سيولة الليل أقل… / يعني *تقلبات_أكبر* وسبريد أعرض." start={1218} exit={1370} lead={<UpDownChip dir="down" />} />
+            <ArabicWordReveal text="أصبح أي خبر ليلي يحرّك / *الأسهم والذهب معاً*." start={1058} exit={1206} lead={<UpDownChip dir="up" />} />
+            <ArabicWordReveal text="لكن السيولة ليلاً أقل… / ما يعني *تقلبات_أكبر* / وفروق أسعار أوسع." start={1218} exit={1370} lead={<UpDownChip dir="down" />} />
           </Slot>
         </TextBlock>
       )}
@@ -274,7 +274,7 @@ export const Captions: React.FC = () => {
 
       {active(f, 's7') && (
         <TextBlock push={push(f, 's7')}>
-          <ArabicWordReveal text="الليل ما عاد *للذهب وحده*… / انتبه لتحركات الأسهم كمان." start={1390} exit={1580} />
+          <ArabicWordReveal text="لم يعد الليل *للذهب وحده*… / راقب تحركات الأسهم أيضاً." start={1390} exit={1580} />
         </TextBlock>
       )}
     </>
