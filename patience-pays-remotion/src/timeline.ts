@@ -43,3 +43,6 @@ export const BEAT = {
   endTitle: CUT.end + 6,
   endDay: CUT.end + 28,
 };
+
+// Miran Gold version only: the outro follows the end card
+export const MIRAN_OUTRO = {from: CUT.out, to: CUT.out + 135, logo: CUT.out + 2, button: CUT.out + 46}; // 25s -> 29.5s

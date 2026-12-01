@@ -14,8 +14,8 @@ export const C = {
 };
 
 // Instagram safe zone: nothing important in the bottom 20% or right 12% (or under the top bar).
-export const SAFE = {left: 56, right: 950, top: 210, bottom: 1536};
-// Content centre line (centre of the safe box, not of the frame)
+export const SAFE = {left: 130, right: 950, top: 210, bottom: 1536};
+// Content is centred on the frame; the left edge mirrors the right 12% so everything stays symmetric
 export const CX = (SAFE.left + SAFE.right) / 2;
 
 export const FONT_TITLE = "'Anton', 'Bebas Neue', sans-serif";

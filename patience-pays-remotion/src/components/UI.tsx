@@ -1,7 +1,8 @@
 import React from 'react';
 import {interpolate, spring} from 'remotion';
 import {clamp, draw, ramp, rand} from '../anim';
-import {C, FONT_TITLE, FONT_UI, rgbOf} from '../theme';
+import {useCopy, useLook} from '../look';
+import {C, FONT_TITLE, rgbOf} from '../theme';
 import {Label} from './Text';
 
 /** Dark glass panel whose thin cyan border draws on (stroke-dashoffset), then the glass fills in. */
@@ -19,8 +20,10 @@ export const Glass: React.FC<{
   children?: React.ReactNode;
   style?: React.CSSProperties;
   glow?: number;
-}> = ({x, y, w, h, p, r = 22, color = C.cyan, title, tag, bob = 0, children, style, glow = 1}) => {
+}> = ({x, y, w, h, p, r = 22, color: colorProp, title, tag, bob = 0, children, style, glow = 1}) => {
+  const look = useLook();
   if (p <= 0.001) return null;
+  const color = colorProp ?? look.accent;
   const fill = interpolate(p, [0.35, 1], [0, 1], clamp);
   const rgb = rgbOf(color);
   return (
@@ -55,15 +58,15 @@ export const Glass: React.FC<{
       </svg>
       <div style={{position: 'absolute', inset: 0, opacity: fill}}>
         {title ? (
-          <div style={{position: 'absolute', left: 22, top: 18, display: 'flex', gap: 10, alignItems: 'center'}}>
+          <div style={{position: 'absolute', [look.dir === 'rtl' ? 'right' : 'left']: 22, top: 18, display: 'flex', gap: 10, alignItems: 'center'}}>
             <Label size={24} opacity={0.7}>
               {title}
             </Label>
           </div>
         ) : null}
         {tag ? (
-          <div style={{position: 'absolute', right: 22, top: 18}}>
-            <Label size={24} color={C.cyan} opacity={0.85}>
+          <div style={{position: 'absolute', [look.dir === 'rtl' ? 'left' : 'right']: 22, top: 18}}>
+            <Label size={24} color={color} opacity={0.85}>
               {tag}
             </Label>
           </div>
@@ -105,6 +108,7 @@ export const Toast: React.FC<{
   rise?: number;
   scale?: number;
 }> = ({age, x, y, side, life = 34, rise = 150, scale = 1}) => {
+  const {look, t} = useCopy();
   if (age < 0 || age > life) return null;
   const pop = spring({frame: age, fps: 30, config: {damping: 13, stiffness: 260, mass: 0.5}});
   const op = interpolate(age, [0, 2, life - 9, life], [0, 1, 1, 0], clamp);
@@ -124,30 +128,32 @@ export const Toast: React.FC<{
         gap: 12,
         padding: '10px 18px 8px 14px',
         borderRadius: 14,
-        border: `1.5px solid ${C.cyan}`,
+        border: `1.5px solid ${look.accent}`,
         background: 'rgba(6,12,18,0.82)',
-        boxShadow: `0 0 18px rgba(${rgbOf(C.cyan)},0.35)`,
+        boxShadow: `0 0 18px rgba(${rgbOf(look.accent)},0.35)`,
         whiteSpace: 'nowrap',
+        direction: look.dir,
       }}
     >
       <svg width={20} height={20} viewBox="0 0 20 20">
         <circle cx={10} cy={10} r={8} fill="none" stroke={col} strokeWidth={2.5} />
         <path d="M6 10.5 L9 13.5 L14.5 7" fill="none" stroke={col} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span style={{fontFamily: FONT_UI, fontSize: 28, letterSpacing: '0.08em', color: C.white, lineHeight: 1}}>
-        TRADE EXECUTED
+      <span style={{fontFamily: look.fontUI, fontWeight: look.uiWeight, fontSize: look.lang === 'ar' ? 23 : 28, letterSpacing: `${0.08 * look.tracking}em`, color: C.white, lineHeight: 1}}>
+        {t.executed}
       </span>
       <span
         style={{
-          fontFamily: FONT_UI,
-          fontSize: 24,
-          letterSpacing: '0.08em',
+          fontFamily: look.fontUI,
+          fontWeight: look.uiWeight,
+          fontSize: look.lang === 'ar' ? 21 : 24,
+          letterSpacing: `${0.08 * look.tracking}em`,
           color: col,
           lineHeight: 1,
           textShadow: `0 0 8px rgba(${rgbOf(col)},0.7)`,
         }}
       >
-        {side}
+        {side === 'BUY' ? t.buy : t.sell}
       </span>
     </div>
   );
@@ -163,6 +169,7 @@ export const TradeButton: React.FC<{
   size?: number;
   style?: React.CSSProperties;
 }> = ({side, w, h, press = -99, dim = false, size = 40, style}) => {
+  const {look, t} = useCopy();
   const col = side === 'BUY' ? C.green : C.red;
   const rgb = rgbOf(col);
   const down = press >= 0 && press < 5 ? interpolate(press, [0, 1.5, 5], [1, 0.9, 1], clamp) : 1;
@@ -181,15 +188,16 @@ export const TradeButton: React.FC<{
         opacity: dim ? 0.45 : 1,
         background: `rgba(${rgb},${0.1 + 0.55 * flash})`,
         boxShadow: `0 0 ${10 + 40 * flash}px rgba(${rgb},${0.35 + 0.5 * flash})`,
-        fontFamily: FONT_TITLE,
-        fontSize: size,
-        letterSpacing: '0.06em',
+        fontFamily: look.fontTitle,
+        fontWeight: look.titleWeight,
+        fontSize: size * look.titleScale,
+        letterSpacing: `${0.06 * look.tracking}em`,
         color: flash > 0.5 ? '#000' : col,
         textShadow: flash > 0.5 ? undefined : `0 0 10px rgba(${rgb},0.6)`,
         ...style,
       }}
     >
-      {side}
+      {side === 'BUY' ? t.buy : t.sell}
     </div>
   );
 };

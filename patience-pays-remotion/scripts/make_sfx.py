@@ -300,3 +300,5 @@ if __name__ == '__main__':
     write(os.path.join(out, 'riser.wav'), riser())
     write(os.path.join(out, 'ding.wav'), ding())
     write(os.path.join(out, 'beat.wav'), beat())
+    # Miran Gold version: same arrangement, the pad carries on under the 4.5s outro
+    write(os.path.join(out, 'beat-miran.wav'), beat(29.5))

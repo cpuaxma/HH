@@ -1,7 +1,8 @@
 import React from 'react';
 import {interpolate, spring} from 'remotion';
 import {clamp} from '../anim';
-import {C, FONT_TITLE, FONT_UI, SAFE, TEXT_GLOW, rgbOf} from '../theme';
+import {useLook} from '../look';
+import {C, SAFE, TEXT_GLOW, rgbOf} from '../theme';
 
 /** Blur-to-sharp + slight scale-down slam. `f` is the current frame, `at` the impact frame (same clock). */
 export const slamStyle = (f: number, at: number, from = 1.32): React.CSSProperties => {
@@ -14,6 +15,17 @@ export const slamStyle = (f: number, at: number, from = 1.32): React.CSSProperti
   };
 };
 
+/** Display-type style for the current language */
+export const useTitleFont = () => {
+  const look = useLook();
+  return {
+    fontFamily: look.fontTitle,
+    fontWeight: look.titleWeight,
+    direction: look.dir,
+    scale: look.titleScale,
+  } as const;
+};
+
 type SlamProps = {
   f: number;
   at: number;
@@ -24,12 +36,12 @@ type SlamProps = {
   out?: number; // frame to blur out
   x?: number;
   w?: number;
-  align?: 'center' | 'left' | 'right';
   tracking?: number;
   from?: number;
   glow?: number;
 };
 
+/** One line of headline type. Centred on the frame, kept on one line. */
 export const Slam: React.FC<SlamProps> = ({
   f,
   at,
@@ -40,11 +52,11 @@ export const Slam: React.FC<SlamProps> = ({
   out,
   x = SAFE.left,
   w = SAFE.right - SAFE.left,
-  align = 'center',
   tracking = 0.01,
   from,
   glow = 1,
 }) => {
+  const look = useLook();
   if (f < at - 1) return null;
   const st = slamStyle(f, at, from);
   let opacity = Number(st.opacity);
@@ -54,23 +66,27 @@ export const Slam: React.FC<SlamProps> = ({
     opacity *= 1 - k;
     filter = `blur(${(k * 14).toFixed(2)}px)`;
   }
+  const px = size * look.titleScale;
   return (
     <div
+      dir={look.dir}
       style={{
         position: 'absolute',
         left: x,
         width: w,
         top: y,
-        textAlign: align,
-        fontFamily: FONT_TITLE,
-        fontSize: size,
-        lineHeight: 1.04,
-        letterSpacing: `${tracking}em`,
+        height: px * (look.lang === 'ar' ? 1.25 : 1.04),
+        textAlign: 'center',
+        fontFamily: look.fontTitle,
+        fontWeight: look.titleWeight,
+        fontSize: px,
+        lineHeight: look.lang === 'ar' ? 1.25 : 1.04,
+        letterSpacing: `${tracking * look.tracking}em`,
         color,
-        textTransform: 'uppercase',
+        textTransform: look.lang === 'en' ? 'uppercase' : undefined,
         textShadow: TEXT_GLOW(rgbOf(color), glow),
         whiteSpace: 'nowrap',
-        transformOrigin: `${align === 'center' ? '50%' : align === 'left' ? '0%' : '100%'} 50%`,
+        transformOrigin: '50% 50%',
         ...st,
         opacity,
         filter,
@@ -81,23 +97,22 @@ export const Slam: React.FC<SlamProps> = ({
   );
 };
 
-/** Fixed-width digits so tickers never wobble while counting */
-export const Digits: React.FC<{text: string; dw?: number}> = ({text, dw = 0.5}) => (
-  <span style={{display: 'inline-flex', alignItems: 'baseline'}}>
-    {text.split('').map((c, i) => (
-      <span
-        key={i}
-        style={{display: 'inline-block', width: /\d/.test(c) ? `${dw}em` : undefined, textAlign: 'center'}}
-      >
-        {c}
-      </span>
-    ))}
-  </span>
-);
+/** Fixed-width digits (Western or Eastern Arabic) so tickers never wobble while counting */
+export const Digits: React.FC<{text: string; dw?: number}> = ({text, dw = 0.5}) => {
+  const look = useLook();
+  const w = look.lang === 'ar' ? dw * 1.12 : dw;
+  return (
+    <span dir="ltr" style={{display: 'inline-flex', alignItems: 'baseline', unicodeBidi: 'isolate'}}>
+      {text.split('').map((c, i) => (
+        <span key={i} style={{display: 'inline-block', width: /[0-9٠-٩]/.test(c) ? `${w}em` : undefined, textAlign: 'center'}}>
+          {c}
+        </span>
+      ))}
+    </span>
+  );
+};
 
-export const money = (v: number) => '$' + Math.round(v).toLocaleString('en-US');
-
-/** Small UI label in Bebas Neue */
+/** Small UI label (Bebas Neue / IBM Plex Sans Arabic) */
 export const Label: React.FC<{
   children: React.ReactNode;
   size?: number;
@@ -105,22 +120,28 @@ export const Label: React.FC<{
   opacity?: number;
   tracking?: number;
   style?: React.CSSProperties;
-}> = ({children, size = 30, color = C.white, opacity = 0.75, tracking = 0.14, style}) => (
-  <div
-    style={{
-      fontFamily: FONT_UI,
-      fontSize: size,
-      letterSpacing: `${tracking}em`,
-      color,
-      opacity,
-      lineHeight: 1,
-      textShadow: `0 0 10px rgba(${rgbOf(color)},0.35)`,
-      ...style,
-    }}
-  >
-    {children}
-  </div>
-);
+}> = ({children, size = 30, color = C.white, opacity = 0.75, tracking = 0.14, style}) => {
+  const look = useLook();
+  return (
+    <div
+      dir={look.dir}
+      style={{
+        fontFamily: look.fontUI,
+        fontWeight: look.uiWeight,
+        fontSize: look.lang === 'ar' ? size * 0.82 : size,
+        letterSpacing: `${tracking * look.tracking}em`,
+        color,
+        opacity,
+        lineHeight: look.lang === 'ar' ? 1.3 : 1,
+        textShadow: `0 0 10px rgba(${rgbOf(color)},0.35)`,
+        whiteSpace: 'nowrap',
+        ...style,
+      }}
+    >
+      {children}
+    </div>
+  );
+};
 
 /** Coloured word inside a caption (red = loss, green = gain) */
 export const Hi: React.FC<{c: string; children: React.ReactNode}> = ({c, children}) => (
@@ -128,7 +149,7 @@ export const Hi: React.FC<{c: string; children: React.ReactNode}> = ({c, childre
 );
 
 /**
- * Story caption: one to two big lines in the caption band at the top of the safe zone.
+ * Story caption: one to two big lines in the caption band (upper-middle of the frame).
  * Each line slams in 3 frames after the previous one; `out` blurs it away.
  */
 export const Caption: React.FC<{
@@ -138,13 +159,19 @@ export const Caption: React.FC<{
   lines: React.ReactNode[];
   size?: number;
   y?: number;
-  gap?: number;
-}> = ({f, at, out, lines, size = 124, y = 262, gap = 1.02}) => (
-  <>
-    {lines.map((l, i) => (
-      <Slam key={i} f={f} at={at + i * 3} out={out} y={y + i * size * gap} size={size}>
-        {l}
-      </Slam>
-    ))}
-  </>
-);
+}> = ({f, at, out, lines, size = 124, y = CAPTION_Y}) => {
+  const look = useLook();
+  const step = size * look.titleScale * look.lineGap;
+  return (
+    <>
+      {lines.map((l, i) => (
+        <Slam key={i} f={f} at={at + i * 3} out={out} y={y + i * step} size={size}>
+          {l}
+        </Slam>
+      ))}
+    </>
+  );
+};
+
+/** Top of the caption band */
+export const CAPTION_Y = 320;

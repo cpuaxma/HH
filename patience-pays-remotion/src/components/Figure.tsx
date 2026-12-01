@@ -1,6 +1,7 @@
 import React from 'react';
 import {clamp as cl, draw, lerp} from '../anim';
 import {interpolate} from 'remotion';
+import {useLook} from '../look';
 import {C, HEIGHT, LINE_GLOW, STROKE, WIDTH} from '../theme';
 
 type V = [number, number];
@@ -144,18 +145,19 @@ export const Desk: React.FC<Placement & {screen?: number; flash?: number; flashC
   d = 1,
   screen = 1,
   flash = 0,
-  flashColor = C.cyan,
+  flashColor,
   opacity = 1,
 }) => {
   const sw = STROKE / s;
+  const accent = useLook().accent;
   const hinge: V = [196, -30];
   const top: V = [222, -116];
   return (
     <svg width={WIDTH} height={HEIGHT} style={{position: 'absolute', inset: 0, overflow: 'visible', opacity}}>
       <defs>
         <linearGradient id={`beam${x}`} x1={hinge[0]} y1={-70} x2={20} y2={-150} gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={flash > 0 ? flashColor : C.cyan} stopOpacity={0.32 * screen + 0.3 * flash} />
-          <stop offset="1" stopColor={C.cyan} stopOpacity={0} />
+          <stop offset="0" stopColor={flash > 0 ? flashColor ?? accent : accent} stopOpacity={0.32 * screen + 0.3 * flash} />
+          <stop offset="1" stopColor={accent} stopOpacity={0} />
         </linearGradient>
       </defs>
       <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -168,7 +170,7 @@ export const Desk: React.FC<Placement & {screen?: number; flash?: number; flashC
           {/* laptop */}
           <Stroke w={sw} p={seg(d, 0.4, 0.7)} d={`M112 -28 L${P(hinge)}`} />
           <Stroke w={sw * 1.15} p={seg(d, 0.5, 0.8)} d={`M${P(hinge)} L${P(top)}`} color={C.white} />
-          <Stroke w={sw * 0.7} o={0.7} p={seg(d, 0.65, 0.9)} d={`M214 -40 L232 -104`} color={C.cyan} />
+          <Stroke w={sw * 0.7} o={0.7} p={seg(d, 0.65, 0.9)} d={`M214 -40 L232 -104`} color={accent} />
           {/* mug */}
           <Stroke w={sw * 0.85} o={0.8} p={seg(d, 0.55, 0.9)} d={`M262 -24 L264 -60 L290 -60 L288 -24 M290 -52 q12 2 10 14 q-2 8 -12 8`} />
         </g>

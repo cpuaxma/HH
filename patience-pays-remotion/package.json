@@ -7,12 +7,15 @@
     "studio": "remotion studio",
     "sfx": "python3 scripts/make_sfx.py public/sfx",
     "render": "remotion render PatiencePays out/patience-pays.mp4",
+    "render:miran": "remotion render PatiencePaysMiranAR out/patience-pays-miran-ar.mp4",
     "stills": "node scripts/stills.mjs out/stills",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource/anton": "5.3.0",
     "@fontsource/bebas-neue": "5.3.0",
+    "@fontsource/cairo": "^5.3.0",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
     "@fontsource/inter": "^5.2.8",
     "@remotion/bundler": "4.0.537",
     "@remotion/cli": "4.0.537",
