@@ -6,13 +6,14 @@ import {renderStill, selectComposition} from '@remotion/renderer';
 import path from 'node:path';
 
 const SCENES = {
-  '1-hook': 55,
-  '2-split': 178,
-  '3-zoom-left': 300,
-  '4-zoom-right': 428,
-  '5-payoff': 540,
-  '6-scoreboard': 640,
-  '7-end-card': 740,
+  '1-hook': 70,
+  '2-setup': 150,
+  '3-left-clicks': 310,
+  '4-right-waits': 362,
+  '5-one-click': 432,
+  '6-payoff': 545,
+  '7-answer': 645,
+  '8-end-card': 740,
 };
 
 const [outDir = 'out/stills', ...frames] = process.argv.slice(2);

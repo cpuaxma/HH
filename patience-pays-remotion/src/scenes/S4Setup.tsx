@@ -1,62 +1,71 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate} from 'remotion';
-import {clamp, draw, ramp, shake, tickValue} from '../anim';
+import {clamp, draw, lerp, ramp, shake, tickValue} from '../anim';
 import {FloorGrid} from '../components/Atmosphere';
+import {Calendar, Waiting} from '../components/Calendar';
 import {Desk, Figure, clickPose, mixPose, relaxedPose} from '../components/Figure';
 import {Depth, useShot} from '../components/Shot';
-import {Digits, Slam, money} from '../components/Text';
-import {Arrow, Candles, CheckRow, Glass, Toast, TradeButton, candlesFrom} from '../components/UI';
+import {Caption, Digits, Hi, money} from '../components/Text';
+import {Arrow, Glass, Toast, TradeButton} from '../components/UI';
 import {BEAT, CUT} from '../timeline';
-import {C, FONT_TITLE, FONT_UI, TEXT_GLOW, rgbOf} from '../theme';
+import {C, FONT_TITLE, TEXT_GLOW, rgbOf} from '../theme';
 
 // Local beats (0 = 11s). The payoff (15s) is local 120 in this same shot.
 const B = {
-  title: BEAT.setupTitle - CUT.right,
-  checks: BEAT.checks.map((c) => c - CUT.right),
+  waited: BEAT.waited - CUT.right,
+  days: BEAT.days.map((d) => d - CUT.right),
+  lineCap: BEAT.lineCap - CUT.right,
+  touch: BEAT.touch - CUT.right,
   buy: BEAT.buy - CUT.right,
   payoff: CUT.payoff - CUT.right,
   countA: BEAT.countStart - CUT.right,
   countB: BEAT.countEnd - CUT.right,
 };
 
-const SUPPORT = 100;
-const CLOSES = [92, 94, 93, 96, 98.5, 97, 100, 103, 105, 104, 106.5, 104, 102.2, 100.9, 103.4, 105.5, 107.5, 106.4, 109.5, 112, 111, 114.2, 116.8, 115.9, 119.2, 121.5];
-const DATA = candlesFrom(CLOSES, 31, 0.5, 91);
-DATA[13] = {...DATA[13], l: SUPPORT - 0.15, o: 102.2, c: 100.9}; // the retest: wick tags support exactly
-DATA[14] = {...DATA[14], l: 100.4};
-const RETEST = 13;
-const ENTRY = 14;
+const CH = {x: 80, y: 560, w: 840, h: 370};
+const PL = {x: 40, y: 40, w: 760, h: 300};
+const LEVEL_Y = PL.y + PL.h * 0.72; // "his line"
+const TOUCH_X = PL.x + PL.w * 0.5;
 
-const CH = {x: 80, y: 405, w: 840, h: 455};
-const PL = {x: 34, y: 70, w: 772, h: 350};
-const MIN = 88;
-const MAX = 124;
-const py = (v: number) => PL.y + PL.h - ((v - MIN) / (MAX - MIN)) * PL.h;
-const cx = (i: number) => PL.x + (i + 0.5) * (PL.w / CLOSES.length);
+// Price drifts down to his line, tags it, then (after the buy) rips higher.
+const wig = (u: number) => Math.sin(u * 19) * 10 + Math.sin(u * 41) * 5;
+const DOWN = Array.from({length: 40}, (_, i) => {
+  const u = i / 39;
+  const x = PL.x + u * (TOUCH_X - PL.x);
+  const y = lerp(PL.y + PL.h * 0.18, LEVEL_Y, Math.pow(u, 1.3)) + wig(u) * (1 - u);
+  return [x, y] as [number, number];
+});
+const UP = Array.from({length: 40}, (_, i) => {
+  const u = i / 39;
+  const x = TOUCH_X + u * (PL.x + PL.w - TOUCH_X);
+  const y = lerp(LEVEL_Y, PL.y + 10, Math.pow(u, 0.85)) + wig(u + 0.3) * 0.6 * u;
+  return [x, y] as [number, number];
+});
+const path = (pts: [number, number][]) => pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+const headOf = (pts: [number, number][], p: number) => pts[Math.min(pts.length - 1, Math.floor(p * (pts.length - 1)))];
 
-const reveal = (f: number) => {
-  if (f < B.payoff) {
-    return interpolate(f, [0, 22, 58, 84], [7, 9, 14, 15], {...clamp, easing: Easing.inOut(Easing.quad)});
-  }
-  return interpolate(f, [B.payoff + 4, B.payoff + 96], [15, 26], clamp);
-};
-
-// 11–19s: zoom on the patient trader. Support + retest, checklist, one BUY click; then the payoff.
+// 11–19s: the patient trader. Waits Mon–Thu, price hits his line, one BUY click, then the payoff.
 export const S4Setup: React.FC = () => {
   const {f} = useShot();
-  const sh = shake(f, [B.title, B.buy, B.payoff + 2, B.countB], 8);
+  const sh = shake(f, [B.waited, B.lineCap, B.buy, B.payoff + 2, B.countB], 8);
 
   // pose: relaxed -> lean in -> press -> sit back
-  const t = f + 70;
-  let pose = relaxedPose(t);
-  const lean = ramp(f, 66, 84, Easing.inOut(Easing.cubic));
+  let pose = relaxedPose(f + 70);
+  const lean = ramp(f, B.buy - 22, B.buy - 6, Easing.inOut(Easing.cubic));
   const press = interpolate(f, [B.buy - 5, B.buy, B.buy + 6], [0, 1, 0], clamp);
   const back = ramp(f, B.buy + 12, B.buy + 38, Easing.inOut(Easing.cubic));
   pose = mixPose(pose, clickPose(press), lean * (1 - back));
 
-  // payoff punch-in on the balance card
+  // calendar hands over to the chart
+  const calOut = ramp(f, B.lineCap - 6, B.lineCap + 4, Easing.in(Easing.cubic));
+  const chartP = ramp(f, B.lineCap - 4, B.lineCap + 12);
+  const downP = ramp(f, B.lineCap + 2, B.touch, (t) => t);
+  const upP = ramp(f, B.payoff + 2, B.payoff + 70, Easing.out(Easing.quad));
+  const touchAge = f - B.touch;
+
+  // payoff
   const punch = ramp(f, B.payoff, B.payoff + 16, Easing.out(Easing.cubic));
-  const out = ramp(f, B.payoff - 10, B.payoff + 2, Easing.in(Easing.cubic));
+  const btnOut = ramp(f, B.payoff - 10, B.payoff + 2, Easing.in(Easing.cubic));
   const bal = tickValue(f, B.countA, B.countB, 1000, 1120);
   const gain = ramp(f, B.countA, B.countA + 5);
   const pulse = interpolate(f - B.countB, [0, 3, 30], [0, 1, 0.25], clamp);
@@ -64,25 +73,14 @@ export const S4Setup: React.FC = () => {
   const balColor = `rgb(${Math.round(255 - (255 - 34) * gain)}, ${Math.round(255 - (255 - 197) * gain)}, ${Math.round(255 - (255 - 94) * gain)})`;
   const bob = (k: number) => Math.sin((f + k * 25) / 22) * 4;
 
-  const rev = reveal(f);
-  const supportP = ramp(f, 14, 40);
-  const retestAge = f - 56;
-  const entryP = ramp(f, B.buy, B.buy + 10);
-
   return (
-    <AbsoluteFill
-      style={{
-        transform: `translate(${sh.x}px, ${sh.y}px) scale(${1 + punch * 0.045})`,
-        transformOrigin: '500px 1010px',
-      }}
-    >
+    <AbsoluteFill style={{transform: `translate(${sh.x}px, ${sh.y}px) scale(${1 + punch * 0.04})`, transformOrigin: '500px 1060px'}}>
       <Depth z={0.45}>
         <FloorGrid y={1480} opacity={0.06} />
       </Depth>
-      {/* green bloom behind the balance at the payoff */}
       <AbsoluteFill
         style={{
-          background: `radial-gradient(ellipse 520px 300px at 500px 1020px, rgba(${rgbOf(C.green)},${0.32 * pulse}) 0%, rgba(0,0,0,0) 70%)`,
+          background: `radial-gradient(ellipse 520px 300px at 500px 1060px, rgba(${rgbOf(C.green)},${0.32 * pulse}) 0%, rgba(0,0,0,0) 70%)`,
         }}
       />
       <Depth z={0.92}>
@@ -92,66 +90,62 @@ export const S4Setup: React.FC = () => {
         <Figure x={230} y={1398} s={1.15} pose={pose} />
       </Depth>
       <Depth z={1.4}>
-        <Slam f={f} at={B.title} y={250} size={104} out={B.payoff - 8}>
-          ONE CLEAN SETUP.
-        </Slam>
-        <Slam f={f} at={B.payoff + 2} y={244} size={132}>
-          ONE TRADE.
-        </Slam>
+        {/* captions */}
+        <Caption f={f} at={B.waited} out={B.lineCap - 6} lines={['HE WAITED.']} size={150} y={300} />
+        <Caption f={f} at={B.lineCap} out={B.buy - 4} lines={['UNTIL THE PRICE', 'HIT HIS LINE.']} size={116} />
+        <Caption f={f} at={B.buy} out={B.countB - 4} lines={['ONE CLICK.']} size={150} y={300} />
+        <Caption f={f} at={B.countB} lines={['HE MADE', <Hi key="m" c={C.green}>$120.</Hi>]} size={130} />
 
-        <Glass x={CH.x} y={CH.y + bob(0)} w={CH.w} h={CH.h} p={ramp(f, -6, 12)} title="4H CHART" tag="THURSDAY">
+        {/* Mon -> Thu */}
+        <div style={{opacity: 1 - calOut, transform: `scale(${1 - calOut * 0.15})`, transformOrigin: '500px 760px'}}>
+          <Calendar f={f} at={B.days} p={ramp(f, -6, 10)} x={250} y={570} w={500} h={330} size={170} />
+          <div style={{position: 'absolute', left: 250, width: 500, top: 930, textAlign: 'center'}}>
+            <Waiting f={f} size={56} />
+          </div>
+        </div>
+
+        {/* price hits his line */}
+        <Glass x={CH.x} y={CH.y + bob(0)} w={CH.w} h={CH.h} p={chartP}>
           <svg width={CH.w} height={CH.h} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
-            {/* support */}
             <path
-              d={`M${PL.x} ${py(SUPPORT)} L${PL.x + PL.w} ${py(SUPPORT)}`}
+              d={`M${PL.x} ${LEVEL_Y} L${PL.x + PL.w} ${LEVEL_Y}`}
               stroke={C.white}
               strokeWidth={3}
-              strokeLinecap="round"
+              strokeDasharray="14 12"
               style={{filter: 'drop-shadow(0 0 6px rgba(255,255,255,0.8))'}}
-              {...draw(supportP)}
+              opacity={ramp(f, B.lineCap, B.lineCap + 10)}
             />
-            <g opacity={ramp(f, 34, 44)}>
-              <rect x={PL.x + PL.w - 130} y={py(SUPPORT) + 10} width={130} height={34} rx={8} fill="rgba(0,0,0,0.7)" stroke={C.white} strokeOpacity={0.6} strokeWidth={1.5} />
-              <text x={PL.x + PL.w - 65} y={py(SUPPORT) + 36} textAnchor="middle" fill={C.white} style={{fontFamily: "'Bebas Neue'", fontSize: 26, letterSpacing: 2}}>
-                SUPPORT
+            <g opacity={ramp(f, B.lineCap + 6, B.lineCap + 14)}>
+              <rect x={PL.x + PL.w - 150} y={LEVEL_Y + 14} width={150} height={44} rx={10} fill="rgba(0,0,0,0.75)" stroke={C.white} strokeOpacity={0.7} strokeWidth={2} />
+              <text x={PL.x + PL.w - 75} y={LEVEL_Y + 47} textAnchor="middle" fill={C.white} style={{fontFamily: "'Anton'", fontSize: 28, letterSpacing: 2}}>
+                HIS LINE
               </text>
             </g>
-            <svg x={PL.x} y={PL.y} width={PL.w} height={PL.h} style={{overflow: 'visible'}}>
-              <Candles data={DATA} w={PL.w} h={PL.h} min={MIN} max={MAX} reveal={rev} slots={CLOSES.length} />
-            </svg>
-            {/* retest ping */}
-            {retestAge >= 0 && retestAge < 40 ? (
-              <g transform={`translate(${cx(RETEST)} ${py(SUPPORT)})`}>
-                {[0, 9].map((o) => {
-                  const a = retestAge - o;
+            <path d={path(DOWN)} fill="none" stroke={C.white} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" style={{filter: 'drop-shadow(0 0 7px rgba(255,255,255,0.7))'}} {...draw(downP)} />
+            {upP > 0.001 ? (
+              <path d={path(UP)} fill="none" stroke={C.green} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" style={{filter: `drop-shadow(0 0 10px ${C.green})`}} {...draw(upP)} />
+            ) : null}
+            {downP > 0.01 ? (
+              (() => {
+                const h = upP > 0.001 ? headOf(UP, upP) : headOf(DOWN, downP);
+                return <circle cx={h[0]} cy={h[1]} r={10} fill={upP > 0.001 ? C.green : C.white} style={{filter: `drop-shadow(0 0 10px ${upP > 0.001 ? C.green : C.white})`}} />;
+              })()
+            ) : null}
+            {/* the touch */}
+            {touchAge >= 0 && touchAge < 40
+              ? [0, 9].map((o) => {
+                  const a = touchAge - o;
                   if (a < 0) return null;
-                  return (
-                    <circle key={o} r={8 + a * 2.2} fill="none" stroke={C.white} strokeWidth={2.5} opacity={interpolate(a, [0, 26], [0.9, 0], clamp)} />
-                  );
-                })}
-                <circle r={7} fill={C.white} opacity={interpolate(retestAge, [0, 30, 40], [1, 1, 0.6], clamp)} />
-              </g>
-            ) : null}
-            {retestAge >= 0 ? (
-              <text
-                x={cx(RETEST)}
-                y={py(SUPPORT) + 62}
-                textAnchor="middle"
-                fill={C.white}
-                opacity={interpolate(retestAge, [2, 8], [0, 0.9], clamp) * (1 - ramp(f, B.payoff + 10, B.payoff + 20))}
-                style={{fontFamily: "'Bebas Neue'", fontSize: 28, letterSpacing: 3}}
-              >
-                RETEST
-              </text>
-            ) : null}
-            {/* entry */}
-            {entryP > 0 ? (
-              <g transform={`translate(${cx(ENTRY)} ${py(DATA[ENTRY].c)})`} opacity={entryP}>
-                <line x1={0} x2={(PL.x + PL.w - cx(ENTRY)) * entryP} y1={0} y2={0} stroke={C.green} strokeWidth={2} strokeDasharray="6 8" opacity={0.7} />
-                <circle r={9} fill={C.green} style={{filter: `drop-shadow(0 0 10px ${C.green})`}} />
-                <g transform="translate(-58 -64)">
-                  <rect width={84} height={36} rx={9} fill={C.green} style={{filter: `drop-shadow(0 0 10px ${C.green})`}} />
-                  <text x={42} y={27} textAnchor="middle" fill="#000" style={{fontFamily: "'Anton'", fontSize: 24, letterSpacing: 2}}>
+                  return <circle key={o} cx={TOUCH_X} cy={LEVEL_Y} r={10 + a * 2.6} fill="none" stroke={C.white} strokeWidth={3} opacity={interpolate(a, [0, 26], [0.9, 0], clamp)} />;
+                })
+              : null}
+            {/* entry marker */}
+            {f >= B.buy ? (
+              <g transform={`translate(${TOUCH_X} ${LEVEL_Y})`} opacity={ramp(f, B.buy, B.buy + 6)}>
+                <circle r={11} fill={C.green} style={{filter: `drop-shadow(0 0 10px ${C.green})`}} />
+                <g transform="translate(-50 -78)">
+                  <rect width={100} height={46} rx={11} fill={C.green} style={{filter: `drop-shadow(0 0 10px ${C.green})`}} />
+                  <text x={50} y={35} textAnchor="middle" fill="#000" style={{fontFamily: "'Anton'", fontSize: 32, letterSpacing: 2}}>
                     BUY
                   </text>
                 </g>
@@ -160,64 +154,34 @@ export const S4Setup: React.FC = () => {
           </svg>
         </Glass>
 
-        {/* checklist + buttons, cleared away for the payoff */}
-        <div style={{opacity: 1 - out, transform: `translateY(${out * 60}px)`}}>
-          <Glass x={CH.x} y={900 + bob(1)} w={400} h={250} p={ramp(f, 30, 46)} title="CHECKLIST">
-            <div style={{position: 'absolute', left: 30, top: 62, display: 'flex', flexDirection: 'column', gap: 18}}>
-              <CheckRow f={f} at={B.checks[0]} label="TREND" />
-              <CheckRow f={f} at={B.checks[1]} label="LEVEL" />
-              <CheckRow f={f} at={B.checks[2]} label="RISK SET" />
-            </div>
-          </Glass>
-          <Glass x={520} y={900 + bob(2)} w={400} h={250} p={ramp(f, 36, 52)} title="ORDER">
-            <div style={{position: 'absolute', left: 30, top: 60, display: 'flex', flexDirection: 'column', gap: 16}}>
-              <TradeButton side="BUY" w={340} h={96} size={52} press={f - B.buy} />
-              <TradeButton side="SELL" w={340} h={60} size={34} dim />
-            </div>
-          </Glass>
+        {/* the one button */}
+        <div style={{opacity: 1 - btnOut, transform: `translateY(${btnOut * 50}px)`}}>
+          <div style={{position: 'absolute', left: 250, top: 972 + bob(2), opacity: ramp(f, B.touch - 6, B.touch + 4)}}>
+            <TradeButton side="BUY" w={500} h={130} size={80} press={f - B.buy} />
+          </div>
           <Toast age={f - B.buy - 2} x={735} y={1225} side="BUY" rise={50} life={34} scale={1.05} />
         </div>
 
         {/* payoff balance */}
         <Glass
           x={130}
-          y={915}
+          y={965}
           w={740}
-          h={250}
+          h={210}
           p={ramp(f, B.payoff - 2, B.payoff + 14)}
-          title="BALANCE · TRADER B"
+          title="BALANCE"
           color={pulse > 0.02 ? C.green : C.cyan}
           glow={1 + pulse * 2.5}
           style={{transform: `scale(${1 + cardBump * 0.05})`}}
         >
-          <div style={{position: 'absolute', left: 0, right: 0, top: 50, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 26}}>
-            <Arrow dir="up" color={C.green} size={104} p={ramp(f, B.countA, B.countA + 12)} />
-            <span
-              style={{
-                fontFamily: FONT_TITLE,
-                fontSize: 158,
-                lineHeight: '170px',
-                color: balColor,
-                textShadow: TEXT_GLOW(rgbOf(C.green), 0.6 + gain * 0.6 + pulse),
-              }}
-            >
+          <div style={{position: 'absolute', left: 0, right: 0, top: 40, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24}}>
+            <Arrow dir="up" color={C.green} size={96} p={ramp(f, B.countA, B.countA + 12)} />
+            <span style={{fontFamily: FONT_TITLE, fontSize: 140, lineHeight: '150px', color: balColor, textShadow: TEXT_GLOW(rgbOf(C.green), 0.6 + gain * 0.6 + pulse)}}>
               <Digits text={money(bal)} />
             </span>
-          </div>
-          <div
-            style={{
-              position: 'absolute',
-              right: 26,
-              top: 18,
-              fontFamily: FONT_UI,
-              fontSize: 34,
-              letterSpacing: '0.08em',
-              color: C.green,
-              opacity: gain,
-              textShadow: `0 0 10px ${C.green}`,
-            }}
-          >
-            <Digits text={`+${Math.round(((bal - 1000) / 1000) * 100)}%`} dw={0.45} />
+            <span style={{fontFamily: FONT_TITLE, fontSize: 64, color: C.green, opacity: gain, textShadow: TEXT_GLOW(rgbOf(C.green), 0.6)}}>
+              <Digits text={`+$${Math.round(bal - 1000)}`} />
+            </span>
           </div>
         </Glass>
       </Depth>

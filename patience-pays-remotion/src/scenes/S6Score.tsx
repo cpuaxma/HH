@@ -3,12 +3,12 @@ import {AbsoluteFill, interpolate} from 'remotion';
 import {clamp, ramp, shake, tickValue} from '../anim';
 import {Desk, Figure, relaxedPose, typingPose} from '../components/Figure';
 import {Depth, useShot} from '../components/Shot';
-import {Digits, Label, slamStyle} from '../components/Text';
+import {Caption, Digits, Hi, slamStyle} from '../components/Text';
 import {Arrow, Glass} from '../components/UI';
 import {BEAT, CUT} from '../timeline';
-import {C, CX, FONT_SMALL, FONT_TITLE, SAFE, TEXT_GLOW, rgbOf} from '../theme';
+import {C, CX, FONT_SMALL, FONT_TITLE, TEXT_GLOW, rgbOf} from '../theme';
 
-const CARD = {y: 410, h: 800, w: 420};
+const CARD = {y: 450, h: 780, w: 420};
 const LX = 66;
 const RX = 520;
 
@@ -51,8 +51,8 @@ export const S6Score: React.FC = () => {
   const a1 = BEAT.score1 - CUT.score;
   const a2 = BEAT.score2 - CUT.score;
   const sh = shake(f, [a1, a2], 9);
-  const loss = tickValue(f, a1, a1 + 22, 0, 8.8);
-  const win = tickValue(f, a2, a2 + 22, 0, 12);
+  const loss = tickValue(f, a1, a1 + 22, 0, 88);
+  const win = tickValue(f, a2, a2 + 22, 0, 120);
   const pulse = interpolate(f - (a2 + 22), [0, 3, 20], [0, 1, 0.3], clamp);
   const dimLeft = ramp(f, a2 + 4, a2 + 20);
   const figD = ramp(f, -2, 26);
@@ -60,13 +60,9 @@ export const S6Score: React.FC = () => {
   return (
     <AbsoluteFill style={{transform: `translate(${sh.x}px, ${sh.y}px)`}}>
       <Depth z={1.25}>
-        <div style={{position: 'absolute', left: SAFE.left, width: SAFE.right - SAFE.left, top: 300, textAlign: 'center', opacity: ramp(f, 0, 10)}}>
-          <Label size={46} tracking={0.22} opacity={0.75}>
-            SAME WEEK · SAME $1,000
-          </Label>
-        </div>
+        <Caption f={f} at={-2} lines={['MORE TRADES.', <Hi key="l" c={C.red}>LESS MONEY.</Hi>]} size={96} y={236} />
         <div style={{opacity: 1 - dimLeft * 0.35}}>
-          <Glass x={LX} y={CARD.y} w={CARD.w} h={CARD.h} p={ramp(f, -4, 14)} title="TRADER A" />
+          <Glass x={LX} y={CARD.y} w={CARD.w} h={CARD.h} p={ramp(f, -4, 14)} title="IMPATIENT" />
         </div>
         <Glass
           x={RX}
@@ -74,7 +70,7 @@ export const S6Score: React.FC = () => {
           w={CARD.w}
           h={CARD.h}
           p={ramp(f, 0, 18)}
-          title="TRADER B"
+          title="PATIENT"
           color={pulse > 0.02 ? C.green : C.cyan}
           glow={1 + pulse * 1.8}
         />
@@ -89,9 +85,9 @@ export const S6Score: React.FC = () => {
       </Depth>
       <Depth z={1.25}>
         <div style={{opacity: 1 - dimLeft * 0.35}}>
-          <Result f={f} at={a1} x={LX} trades="20 TRADES" value={`−${loss.toFixed(1)}%`} dir="down" color={C.red} pulse={0} />
+          <Result f={f} at={a1} x={LX} trades="20 TRADES" value={`−$${Math.round(loss)}`} dir="down" color={C.red} pulse={0} />
         </div>
-        <Result f={f} at={a2} x={RX} trades="1 TRADE" value={`+${Math.round(win)}%`} dir="up" color={C.green} pulse={pulse} />
+        <Result f={f} at={a2} x={RX} trades="1 TRADE" value={`+$${Math.round(win)}`} dir="up" color={C.green} pulse={pulse} />
         <div
           style={{
             position: 'absolute',

@@ -121,3 +121,30 @@ export const Label: React.FC<{
     {children}
   </div>
 );
+
+/** Coloured word inside a caption (red = loss, green = gain) */
+export const Hi: React.FC<{c: string; children: React.ReactNode}> = ({c, children}) => (
+  <span style={{color: c, textShadow: TEXT_GLOW(rgbOf(c), 1.1)}}>{children}</span>
+);
+
+/**
+ * Story caption: one to two big lines in the caption band at the top of the safe zone.
+ * Each line slams in 3 frames after the previous one; `out` blurs it away.
+ */
+export const Caption: React.FC<{
+  f: number;
+  at: number;
+  out?: number;
+  lines: React.ReactNode[];
+  size?: number;
+  y?: number;
+  gap?: number;
+}> = ({f, at, out, lines, size = 124, y = 262, gap = 1.02}) => (
+  <>
+    {lines.map((l, i) => (
+      <Slam key={i} f={f} at={at + i * 3} out={out} y={y + i * size * gap} size={size}>
+        {l}
+      </Slam>
+    ))}
+  </>
+);

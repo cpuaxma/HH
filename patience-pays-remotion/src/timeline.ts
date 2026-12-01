@@ -1,36 +1,45 @@
 // Scene cut points in frames (30fps). Transitions straddle each cut.
 export const CUT = {
-  split: 75, // 2.5s
-  left: 210, // 7s
-  right: 330, // 11s
-  payoff: 450, // 15s (same shot as `right`, re-framed)
-  score: 570, // 19s
-  end: 660, // 22s
+  left: 165, // 5.5s  zoom on the impatient trader
+  right: 330, // 11s  whip to the patient trader
+  payoff: 450, // 15s (same shot as `right`)
+  score: 570, // 19s  the answer
+  end: 660, // 22s  end card
   out: 750, // 25s
 };
 
 // Transition half-width in frames (outgoing and incoming overlap by 2*TR)
 export const TR = 7;
 
-// Key beats (global frames) shared by picture and sound
+/** n accelerating beats between frames a and b */
+const accel = (n: number, a: number, b: number, k = 1.45) =>
+  Array.from({length: n}, (_, i) => Math.round(a + (b - a) * (1 - Math.pow(1 - i / (n - 1), k))));
+
+// Key beats (global frames), shared by picture and sound
 export const BEAT = {
-  hook1: 3,
-  hook2: 27,
-  // S2: twenty trades, accelerating
-  trades: Array.from({length: 20}, (_, i) => {
-    const u = i / 19;
-    return Math.round(CUT.split + 10 + 112 * (1 - Math.pow(1 - u, 1.45)));
-  }),
-  bleed1: CUT.left + 8,
-  bleed2: CUT.left + 22,
-  setupTitle: CUT.right + 6,
-  checks: [CUT.right + 46, CUT.right + 58, CUT.right + 70],
-  buy: CUT.right + 92,
-  payoffPunch: CUT.payoff + 2,
+  // HOOK: the question lands on frame 1, the left counter races to 20 under it, then "1 TRADE"
+  hookQ: 1,
+  hookTrades: accel(20, 4, 30, 1.2),
+  hookOne: 34,
+  same1: 94,
+  same2: 112,
+  // LEFT
+  leftCap1: CUT.left + 6,
+  leftTrades: accel(20, CUT.left + 10, CUT.left + 112),
+  bleedA: CUT.left + 26,
+  bleedB: CUT.left + 118,
+  leftCap2: CUT.left + 78,
+  // RIGHT
+  waited: CUT.right + 4,
+  days: [CUT.right + 0, CUT.right + 13, CUT.right + 26, CUT.right + 39],
+  lineCap: CUT.right + 50,
+  touch: CUT.right + 80,
+  buy: CUT.right + 94,
   countStart: CUT.payoff + 8,
-  countEnd: CUT.payoff + 62,
-  score1: CUT.score + 8,
-  score2: CUT.score + 24,
+  countEnd: CUT.payoff + 64,
+  // ANSWER + END
+  score1: CUT.score + 6,
+  score2: CUT.score + 22,
   endTitle: CUT.end + 6,
   endDay: CUT.end + 28,
 };
