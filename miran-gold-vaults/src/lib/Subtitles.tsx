@@ -38,8 +38,11 @@ const CHUNKS: Chunk[] = (() => {
   });
 })();
 
-/** What the viewer sees for a word: numbers come from facts.json, never from the script text. */
-const display = (w: Word) => (w.fact ? formatNumber(getFact(w.fact), w.fmt) + (w.suffix ?? '') : w.w);
+/**
+ * What the viewer sees for a word: numbers come from facts.json, never from the script text.
+ * Trailing punctuation is dropped after numbers: in Cairo "١" next to "!" reads as "!!".
+ */
+const display = (w: Word) => (w.fact ? formatNumber(getFact(w.fact), w.fmt) : w.w);
 
 const WordSpan: React.FC<{w: Word; frame: number}> = ({w, frame}) => {
   const s = w.start * FPS;
