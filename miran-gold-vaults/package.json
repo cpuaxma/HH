@@ -1,0 +1,27 @@
+{
+  "name": "miran-gold-vaults",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "placeholders": "python3 tools/make_placeholders.py",
+    "music": "python3 tools/make_music.py",
+    "timings": "node tools/build-timings.mjs",
+    "voiceover": "node tools/voiceover.mjs",
+    "check": "node tools/check-facts.mjs && tsc --noEmit",
+    "render": "remotion render Master output/miran_gold_gold_vaults.mp4 --codec=h264 --crf=18 && node tools/verify-duration.mjs",
+    "still": "remotion still Master"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "^5.3.0",
+    "@remotion/cli": "4.0.539",
+    "@remotion/media": "4.0.539",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.539"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_readme": "Every number shown on screen or in the subtitles is read from this file (see src/lib/facts.ts and the \"fact\" field on number words in timings.json). Edit a value here, run `npm run timings && npm run check`, and re-render. Values are as supplied in the brief; the source pages could not be fetched from the build machine, so re-check them before publishing. `as_of` is only filled where the brief gave a date.",
+  "nyfed": {
+    "name": "Federal Reserve Bank of New York gold vault",
+    "source": "newyorkfed.org",
+    "source_url": "https://www.newyorkfed.org/aboutthefed/goldvault",
+    "source_label": "NY Fed",
+    "as_of": "2024",
+    "values": {
+      "depth_below_street_ft": 80,
+      "depth_below_sea_level_ft": 50,
+      "bars": 507000,
+      "metric_tons": 6331
+    },
+    "claims": [
+      "The vault is 80 feet below street level and 50 feet below sea level, resting on Manhattan bedrock.",
+      "It holds approximately 507,000 gold bars, about 6,331 metric tons (as of 2024).",
+      "The gold belongs to foreign governments, central banks and official institutions, not to the New York Fed itself.",
+      "Countries settle gold transfers by moving bars between compartments."
+    ]
+  },
+  "boe": {
+    "name": "Bank of England, Threadneedle Street, London",
+    "source": "bankofengland.co.uk",
+    "source_url": "https://www.bankofengland.co.uk/gold",
+    "source_label": "Bank of England",
+    "as_of": null,
+    "values": {
+      "bars": 400000,
+      "custodian_rank": 2,
+      "bars_owned_by_bank": 2
+    },
+    "claims": [
+      "The Bank of England holds around 400,000 bars of gold.",
+      "It is the second-largest gold custodian in the world, after the New York Fed.",
+      "The Bank itself owns only two bars, both on display in its museum."
+    ]
+  },
+  "fortknox": {
+    "name": "United States Bullion Depository, Fort Knox",
+    "source": "usmint.gov",
+    "source_url": "https://www.usmint.gov/about/mint-tours-facilities/fort-knox",
+    "source_label": "US Mint",
+    "as_of": null,
+    "values": {
+      "troy_ounces_million": 147.3,
+      "tonnes_approx": 4580,
+      "last_outside_visit_year": 1974
+    },
+    "claims": [
+      "Fort Knox holds 147.3 million troy ounces of gold (about 4,580 tonnes), owned by the US Treasury.",
+      "No visitors are permitted.",
+      "The last outside visit by lawmakers and journalists was in 1974."
+    ]
+  }
+}
