@@ -40,7 +40,7 @@ const CHUNKS: Chunk[] = (() => {
 
 /**
  * What the viewer sees for a word: numbers come from facts.json, never from the script text.
- * Trailing punctuation is dropped after numbers: in Cairo "١" next to "!" reads as "!!".
+ * Trailing punctuation is dropped after numbers: in Cairo the Arabic-Indic one next to "!" reads as "!!".
  */
 const display = (w: Word) => (w.fact ? formatNumber(getFact(w.fact), w.fmt) : w.w);
 
