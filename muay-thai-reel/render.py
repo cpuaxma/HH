@@ -601,7 +601,7 @@ def draw_combo(img, shot, lt):
     x, y = 80, 1420
     gap = font(INTER_BLACK, size).getlength("  ")
     for k, (lt0, lab) in enumerate(shown):
-        p = ease_out_expo((lt - lt0) / 0.16)
+        p = ease_out_expo((lt - lt0 + 1 / FPS) / 0.16)
         spr = text_sprite(lab, INTER_BLACK, size, WHITE, tracking=2, shadow=True)
         dash = text_sprite("\u2013", INTER_BLACK, size, ACCENT, shadow=True)
         if k > 0:
@@ -620,11 +620,11 @@ def draw_hook_text(img, lt):
     l1 = text_sprite("THIS IS WHAT", INTER_BLACK, 66, WHITE, tracking=6)
     paste(img, l1, W / 2, 360, alpha=1.0)
     if lt >= 0.4 - 0.5 / FPS:
-        p = ease_out_expo((lt - 0.4) / 0.14)
+        p = ease_out_expo((lt - 0.4 + 1 / FPS) / 0.14)
         big = text_sprite("1 ROUND", ANTON, fit_size("1 ROUND", ANTON, 900), WHITE)
         paste(img, big, W / 2, 590, scale=1 + 0.45 * (1 - p), alpha=p)
     if lt >= 0.8 - 0.5 / FPS:
-        p = ease_out_expo((lt - 0.8) / 0.14)
+        p = ease_out_expo((lt - 0.8 + 1 / FPS) / 0.14)
         l3 = text_sprite("LOOKS LIKE", INTER_BLACK, 66, WHITE, tracking=6)
         paste(img, l3, W / 2, 820, scale=1 + 0.3 * (1 - p), alpha=p)
 
@@ -638,8 +638,8 @@ def draw_keyword(img, shot, lt, mask, anchor_xy):
     size = min(fit_size(l, ANTON, width) for l in lines)
     size = min(size, 560)
     hit = lt >= kw["t_hit"] - 0.5 / FPS
-    pin = ease_out_expo((lt - kw["t_in"]) / 0.2)
-    phit = ease_out_expo((lt - kw["t_hit"]) / 0.2) if hit else 0
+    pin = ease_out_expo((lt - kw["t_in"] + 1 / FPS) / 0.2)
+    phit = ease_out_expo((lt - kw["t_hit"] + 1 / FPS) / 0.2) if hit else 0
     sc = (1 + 0.25 * (1 - pin)) * (1 + 0.07 * (1 - phit) if hit else 1)
     fade = clamp01((shot["dur"] - lt) / 0.1)
     cx, cy = anchor_xy
@@ -670,15 +670,15 @@ def draw_ending(img, lt, shot):
     for k, (t0, txt) in enumerate([(0.0, "1 ROUND."), (0.4, f"{TOTAL_STRIKES} STRIKES.")]):
         if lt < t0 - 0.5 / FPS:
             continue
-        p = ease_out_expo((lt - t0) / 0.16)
+        p = ease_out_expo((lt - t0 + 1 / FPS) / 0.16)
         spr = text_sprite(txt, ANTON, size, WHITE, shadow=True)
         paste(img, spr, 80, 330 + k * 140, scale=1 + 0.3 * (1 - p), alpha=p, anchor="left")
     if lt >= 0.8 - 0.5 / FPS:
-        p = ease_out_expo((lt - 0.8) / 0.16)
+        p = ease_out_expo((lt - 0.8 + 1 / FPS) / 0.16)
         spr = text_sprite("STILL SMILING.", ANTON, size, ACCENT, shadow=True)
         paste(img, spr, 80, 1500, scale=1 + 0.3 * (1 - p), alpha=p, anchor="left")
     if lt >= 2.0:
-        p = ease_out_expo((lt - 2.0) / 0.2)
+        p = ease_out_expo((lt - 2.0 + 1 / FPS) / 0.2)
         txt = text_sprite("FOLLOW FOR ROUND 2", INTER_BLACK, 44, WHITE, tracking=3)
         pw, ph = txt.shape[1] + 130, 92
         x0, y0 = 80, 1600
