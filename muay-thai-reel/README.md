@@ -8,7 +8,7 @@ The only words on screen are the title, **"POV: boxers biggest fear"**.
 
 ## What it does
 
-- **Hook (0-2.4 s).** One of the hardest kicks plays in slow motion. The title builds word by word, and "fear" slams in on the contact frame. The beat drops on the cut at 2.40.
+- **Hook (0-2.4 s).** One of the hardest kicks plays in slow motion. The title builds word by word, and "fear" slams in on the contact frame.
 - **Kick trails.** Every kick draws a glowing ribbon from the front of the foot: tapered, with a white-hot core and a red glow, over a translucent sweep of the shin. Trails come from pose tracking, plus hand-placed paths for the seven kicks the tracker can't follow.
 - **Afterimages.** In slow motion, ghost copies of the kicking leg trail behind it.
 - **Contact hits.** On each contact frame: a shockwave ripple with a thin ring, a zoom blur, a chromatic split, a punch-in and shake.
@@ -16,10 +16,10 @@ The only words on screen are the title, **"POV: boxers biggest fear"**.
 - **Freeze.** The cleanest kick freezes for two frames at full extension, with the reel's only white flash.
 - **Split screen.** The two gyms land kicks on the same frame.
 - **Montage.** Six kicks at full speed, one every 0.8 s.
-- **Finale.** The beat cuts out. The low kick at the camera (the boxer's POV) hits twice as a stutter, then plays in full at 18%. The beat comes back on contact.
+- **Finale.** The low kick at the camera (the boxer's POV) hits twice as a stutter, then plays in full at 18%.
 - **Closer.** The trainer grins into the lens in slow motion and fades out.
 - **Clip B upscaling and grade.** Clip B is upscaled 4x with Real-ESRGAN and reframed by a virtual camera. Clip A gets warm daylight with boosted contrast. Clip B has its red cast removed but keeps its red LEDs.
-- **Sound.** An original phonk/Thai-percussion beat (synthesized, no stock music) is ducked under louder real pad cracks, with sub hits, whooshes under the trails and the gym's own ambience.
+- **Sound.** No music: louder, punchier real pad cracks with sub hits, whooshes under the trails and booms on the big kicks, over the gyms' own ambience.
 
 ## Rebuild
 
@@ -55,7 +55,7 @@ python3 make_timeline.py               # refresh TIMELINE.md
 - **Trails:** `COMET` (trail length), `draw_trail()` (look) and `ghosts()` (afterimages), all in `render.py`. To fix a trail that follows the wrong leg, add a hand-placed path to `MANUAL_TRACKS` in `edl.py`.
 - **Contact effects:** `shockwave()`, `zoom_blur()`, `chroma()` and `impact_fx()` (punch-in and shake), in `render.py`.
 - **Look:** `ACCENT` (the red used for the trails, rings, divider and "POV:"), plus `LUT_A`, `LUT_B` and `grade()`.
-- **Music:** the bar patterns in `music()` in `audio.py`. Mix levels are at the bottom of the file.
+- **Sound:** `audio.py`. There's no music (`MUSIC = False`). The synthesized beat in `music()` comes back with `MUSIC = True`. Mix levels are at the bottom of the file.
 
 ## Notes
 

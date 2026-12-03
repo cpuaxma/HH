@@ -16,6 +16,7 @@ N = int((TOTAL + 0.6) * SR)
 STEP = edl.BEAT / 4          # 16th note = 0.1 s
 DROP = edl.SHOTS[0]["dur"]   # beat drops on the cut out of the hook
 rng = np.random.default_rng(42)
+MUSIC = False                # no music bed: impacts + the gyms' own sound only (set True to bring the beat back)
 
 
 def bp(x, lo, hi, order=2):
@@ -330,8 +331,8 @@ if __name__ == "__main__":
     amb = ambience()
     amb = hp(amb, 90)
     duck = lp(duck, 40)
-    mus = mus * (1 - duck)[:, None]
-    mix = mus * 0.62 + fx * 0.95 + np.stack([amb, amb], 1) * 0.5
+    mus = mus * (1 - duck)[:, None] * (0.62 if MUSIC else 0.0)
+    mix = mus + fx * 0.95 + np.stack([amb, amb], 1) * 0.5
     mix = np.stack([hp(mix[:, 0], 32, 2), hp(mix[:, 1], 32, 2)], 1)
     # bus glue: gentle saturation + peak limiting
     mix = np.tanh(mix * 1.1) / np.tanh(1.1)

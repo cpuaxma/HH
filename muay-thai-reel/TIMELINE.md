@@ -33,13 +33,13 @@ Speed is the playback rate between anchors (100% = real time). Every change is e
 ## Shot notes
 
 * **00.00 hook**: Slow motion (35% into contact, 17% after) on one of the hardest kicks in the footage (Clip A 9.30). The title builds word by word: POV: (0.05), boxers (0.25), biggest (0.45), and fear slams in on the contact at 0.80. The first kick trail, leg afterimages, a shockwave ripple and a sub boom land on the same frame.
-* **02.40 k_b1**: Showcase section starts on the beat drop (2.40): one slow-motion kick per shot, alternating gyms. Each runs at 70% into the chamber, 30% through contact (contact on the second beat), then eases out.
-* **10.40 freeze**: The cleanest kick: slow-in to contact, a 2-frame freeze at full extension with one white-frame flash (82% > 45% > 18% > 6%), then 30% slow-out. The music goes muffled for the hold.
+* **02.40 k_b1**: Showcase section starts at 2.40: one slow-motion kick per shot, alternating gyms. Each runs at 70% into the chamber, 30% through contact (contact on the second beat), then eases out.
+* **10.40 freeze**: The cleanest kick: slow-in to contact, a 2-frame freeze at full extension with one white-frame flash (82% > 45% > 18% > 6%), then 30% slow-out.
 * **12.40 split**: Split screen, outdoor ring on top and indoor gym below, divided by a 4 px red line. Kicks land on the same frame in both gyms, each with its own trail and shockwave.
 * **14.80 m_b1**: Montage: full speed, a kick every 0.8 s, mostly switching gyms. Trails stay on at full speed; hats go to 16ths.
-* **19.60 fin1**: Finale: the beat cuts out. The low kick at the camera (the boxer's point of view) hits twice as a stutter (fin1 wide, fin2 at a 1.32x punch-in), each cut 0.2 s after contact.
-* **20.40 fin3**: The full kick at 18% under a riser in silence, with afterimages and the trail sweeping past the lens; contact at 21.60 brings the beat back with a boom, sub hit and the pad crack.
-* **22.80 grin**: Closer: the trainer grins into the lens at 19-27% speed with a slow 6% push-in. The beat fades out, then picture and title fade to black over the last 8 frames.
+* **19.60 fin1**: Finale: the low kick at the camera (the boxer's point of view) hits twice as a stutter (fin1 wide, fin2 at a 1.32x punch-in), each cut 0.2 s after contact.
+* **20.40 fin3**: The full kick at 18%, with afterimages and the trail sweeping past the lens; contact at 21.60 lands with a boom, sub hit and the pad crack.
+* **22.80 grin**: Closer: the trainer grins into the lens at 19-27% speed with a slow 6% push-in. Picture and title fade to black over the last 8 frames.
 
 ## Every kick (sync points for cuts, effects and sound)
 
@@ -83,7 +83,6 @@ Kicks and teeps only, each checked frame by frame; punches and knees are cut out
 
 ## Sound
 
-* **Music:** an original phonk / Thai-percussion beat synthesized in `audio.py` at 150 BPM in E minor. 808 sub-bass with glides, an 808-style cowbell riff, half-time clap, hats with 16th rolls, Thai *ching/chap* finger cymbals on 2 and 4 and *klong* drum slaps. It drops on the cut out of the hook (2.40), goes muffled over the freeze, doubles the hats in the montage, cuts out for the finale stutter and slow approach, comes back on the kick at the lens and fades over the closer.
+* **No music:** the soundtrack is only the kicks and the gyms' own sound. (The synthesized beat is still in `audio.py`; set `MUSIC = True` to bring it back.)
 * **Pad cracks:** the real crack is lifted from the clip at each strike's transient, run through a transient shaper, a 1.8-5.5 kHz presence boost and saturation, and layered with a short synthetic snap. Heavy strikes add a sub hit (120 > 42 Hz). Slow-motion kicks add a whoosh into contact and a short reverb tail, and full-speed kicks a short whoosh under the trail. The hook, freeze and finale add a low boom.
 * **Ambience:** the real gym sound follows the picture's time remap, so it is pitched down and pulled back in slow motion. It has a 6 ms fade at every splice.
-* **Ducking:** the music dips 55% under every kick (8 ms attack, 260 ms release).
