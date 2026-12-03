@@ -1,0 +1,68 @@
+{
+  "_readme": "Single source of truth for every number shown or spoken in the reel. On-screen numbers are rendered ONLY from `display` here (wrapped in an LTR isolate at render time). Western digits 0-9 only. `onScreen: false` = stored for reference, never rendered. `verified: false` = taken from the production brief; the source pages could not be opened from the build machine, so re-check them before publishing.",
+  "compiled": "2026-12-03",
+  "facts": {
+    "nyfed": {
+      "place_ar": "خزنة الذهب في الاحتياطي الفيدرالي بنيويورك",
+      "source": {
+        "name": "Federal Reserve Bank of New York",
+        "short": "NY Fed",
+        "url": "https://www.newyorkfed.org/aboutthefed/goldvault.html",
+        "asOf": "2024",
+        "verified": false
+      },
+      "claims_en": [
+        "The vault is 80 ft below street level and 50 ft below sea level, resting on Manhattan bedrock.",
+        "It holds approximately 507,000 gold bars, about 6,331 metric tons (as of 2024).",
+        "The gold belongs to foreign governments, central banks and official international organizations, not to the New York Fed.",
+        "Account holders settle transfers by moving bars between compartments."
+      ],
+      "numbers": {
+        "depth_ft": { "value": 80, "display": "80", "unit_ar": "قدمًا", "label_ar": "تحت مستوى الشارع", "onScreen": true },
+        "below_sea_level_ft": { "value": 50, "display": "50", "unit_ar": "قدمًا", "label_ar": "تحت مستوى سطح البحر", "onScreen": false },
+        "bars": { "value": 507000, "display": "507,000", "unit_ar": "سبيكة", "label_ar": "سبيكة ذهب", "onScreen": true },
+        "metric_tons": { "value": 6331, "display": "6,331", "unit_ar": "طنًا", "label_ar": "طنًا من الذهب", "onScreen": true },
+        "as_of_year": { "value": 2024, "display": "2024", "onScreen": true }
+      }
+    },
+    "boe": {
+      "place_ar": "بنك إنجلترا، شارع ثريدنيدل، لندن",
+      "source": {
+        "name": "Bank of England",
+        "short": "Bank of England",
+        "url": "https://www.bankofengland.co.uk/gold",
+        "asOf": null,
+        "verified": false
+      },
+      "claims_en": [
+        "The Bank of England vaults on Threadneedle Street hold around 400,000 bars.",
+        "It is the second-largest custodian of gold in the world, after the New York Fed.",
+        "The Bank itself owns only two of the bars, both on display in the Bank of England Museum."
+      ],
+      "numbers": {
+        "bars": { "value": 400000, "display": "400,000", "unit_ar": "سبيكة", "label_ar": "سبيكة في خزائن لندن", "onScreen": true },
+        "bars_owned_by_bank": { "value": 2, "display": "2", "onScreen": false, "note": "Spoken and shown in words only (سبيكتين), never as a digit." }
+      }
+    },
+    "fortknox": {
+      "place_ar": "مستودع السبائك في فورت نوكس",
+      "source": {
+        "name": "United States Mint",
+        "short": "U.S. Mint",
+        "url": "https://www.usmint.gov/about/mint-tours-facilities/fort-knox",
+        "asOf": null,
+        "verified": false
+      },
+      "claims_en": [
+        "Fort Knox holds about 147.3 million troy ounces (about 4,580 tonnes) of gold, owned by the US Treasury.",
+        "No visitors are permitted.",
+        "The last visit by an outside group of lawmakers and journalists was in 1974."
+      ],
+      "numbers": {
+        "million_oz": { "value": 147.3, "display": "147", "unit_ar": "مليون أونصة", "label_ar": "مليون أونصة من الذهب", "onScreen": true, "note": "Script rounds 147.3 down to 147 million." },
+        "tonnes": { "value": 4580, "display": "4,580", "onScreen": false },
+        "last_visit_year": { "value": 1974, "display": "1974", "label_ar": "آخر زيارة لنواب وصحفيين", "onScreen": true }
+      }
+    }
+  }
+}

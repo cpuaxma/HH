@@ -1,0 +1,6 @@
+node_modules/
+output/*
+!output/.gitkeep
+.remotion/
+assets/vo/
+assets/.voiceover-mock.mp3

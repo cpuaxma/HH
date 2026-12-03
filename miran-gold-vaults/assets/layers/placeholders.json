@@ -1,0 +1,177 @@
+{
+  "hook/sky.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      2880
+    ]
+  },
+  "hook/far.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      2880
+    ]
+  },
+  "hook/mid.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      2880
+    ]
+  },
+  "hook/hero.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      2880
+    ]
+  },
+  "hook/fg.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      2880
+    ]
+  },
+  "newyork/sky.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "newyork/far.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "newyork/mid.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "newyork/hero.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "newyork/fg.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "london/sky.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "london/far.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "london/mid.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "london/hero.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "london/fg.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "fortknox/sky.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "fortknox/far.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "fortknox/mid.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "fortknox/hero.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "fortknox/fg.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "cta/sky.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "cta/far.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "cta/mid.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "cta/hero.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  "cta/fg.png": {
+    "placeholder": true,
+    "size": [
+      1080,
+      1920
+    ]
+  }
+}
