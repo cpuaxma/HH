@@ -145,6 +145,9 @@ def music():
     d = bass808(E1, 2.0, drive=1.2) * 0.6
     add(m, d, 0.0, 0.5)
     add(m, riser(1.55), DROP - 1.55, 0.55)
+    # frame 1 must not be silent: an air swell straight into the hook kick at 0.40
+    add(m, riser(0.4, 1200, 9000), 0.0, 0.9)
+    add(m, glong(70) * 0.8, 0.0, 0.7)
     add(m, hp(rng.standard_normal(int(0.6 * SR)), 5000) * np.linspace(0, 1, int(0.6 * SR)) ** 3 * 0.4, DROP - 0.6, 0.6)
 
     spin = next(s for s in SHOTS if s["id"] == "spin")

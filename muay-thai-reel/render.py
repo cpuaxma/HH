@@ -587,18 +587,11 @@ def draw_combo(img, shot, lt):
     words = [(imp[0], imp[2]) for imp in shot.get("impacts", []) if imp[2]]
     if not words:
         return
-    rm = Remap(shot["anchors"], shot.get("freeze"))
-    # local out time of each labelled impact
+    # labelled impacts sit on anchors: use the anchor's reel time so the word lands on the contact frame
     loc = []
     for st, label in words:
-        lo, hi = 0.0, shot["dur"]
-        for _ in range(40):
-            mid = (lo + hi) / 2
-            if rm(mid) < st:
-                lo = mid
-            else:
-                hi = mid
-        loc.append((hi, label))
+        lt0 = next(a[1] for a in shot["anchors"] if abs(a[0] - st) < 1e-6)
+        loc.append((lt0, label))
     size = 58
     sep = "  –  "
     shown = [(lt0, lab) for lt0, lab in loc if lt >= lt0 - 0.5 / FPS]
