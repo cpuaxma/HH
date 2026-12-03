@@ -20,7 +20,7 @@ NOTES = {
              "fin2 at a 1.32x punch-in), each cut 0.2 s after contact."),
     "fin3": ("The full kick at 18% under a riser in silence, with afterimages and the trail sweeping past the lens; contact at 21.60 "
              "brings the beat back with a boom, sub hit and the pad crack."),
-    "grin": "Closer: the fighter grins into the lens at 19-27% speed with a slow 6% push-in. The beat fades out, then picture and title fade to black over the last 8 frames.",
+    "grin": "Closer: the trainer grins into the lens at 19-27% speed with a slow 6% push-in. The beat fades out, then picture and title fade to black over the last 8 frames.",
 }
 
 

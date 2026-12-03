@@ -17,7 +17,7 @@ The only words on screen are the title, **"POV: boxers biggest fear"**.
 - **Split screen.** The two gyms land kicks on the same frame.
 - **Montage.** Six kicks at full speed, one every 0.8 s.
 - **Finale.** The beat cuts out. The low kick at the camera (the boxer's POV) hits twice as a stutter, then plays in full at 18%. The beat comes back on contact.
-- **Closer.** The fighter grins into the lens in slow motion and fades out.
+- **Closer.** The trainer grins into the lens in slow motion and fades out.
 - **Clip B upscaling and grade.** Clip B is upscaled 4x with Real-ESRGAN and reframed by a virtual camera. Clip A gets warm daylight with boosted contrast. Clip B has its red cast removed but keeps its red LEDs.
 - **Sound.** An original phonk/Thai-percussion beat (synthesized, no stock music) is ducked under louder real pad cracks, with sub hits, whooshes under the trails and the gym's own ambience.
 

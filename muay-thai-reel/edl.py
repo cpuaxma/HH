@@ -86,7 +86,7 @@ SHOTS = [
          anchors=[(25.30, 0.0), (25.52, 1.2), (25.62, 1.8), (25.80, 2.4)],
          impacts=[(25.52, "heavy")]),
 
-    # Closer: the fighter grins into the lens in slow motion
+    # Closer: the trainer grins into the lens in slow motion
     dict(id="grin", clip="A", dur=2.4,
          anchors=[(26.80, 0.0), (27.10, 1.6), (27.32, 2.4)],
          impacts=[], ending=True),

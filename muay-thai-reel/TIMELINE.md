@@ -39,7 +39,7 @@ Speed is the playback rate between anchors (100% = real time). Every change is e
 * **14.80 m_b1**: Montage: full speed, a kick every 0.8 s, mostly switching gyms. Trails stay on at full speed; hats go to 16ths.
 * **19.60 fin1**: Finale: the beat cuts out. The low kick at the camera (the boxer's point of view) hits twice as a stutter (fin1 wide, fin2 at a 1.32x punch-in), each cut 0.2 s after contact.
 * **20.40 fin3**: The full kick at 18% under a riser in silence, with afterimages and the trail sweeping past the lens; contact at 21.60 brings the beat back with a boom, sub hit and the pad crack.
-* **22.80 grin**: Closer: the fighter grins into the lens at 19-27% speed with a slow 6% push-in. The beat fades out, then picture and title fade to black over the last 8 frames.
+* **22.80 grin**: Closer: the trainer grins into the lens at 19-27% speed with a slow 6% push-in. The beat fades out, then picture and title fade to black over the last 8 frames.
 
 ## Every kick (sync points for cuts, effects and sound)
 
