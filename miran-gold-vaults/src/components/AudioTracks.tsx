@@ -4,8 +4,8 @@ import {interpolate, staticFile} from 'remotion';
 import {EASE} from '../theme';
 import {FPS, TIMINGS} from '../data';
 
-const MUSIC_BED = 0.16; // background level between sentences
-const MUSIC_DUCKED = 0.05; // under the voice
+const MUSIC_BED = 0.34; // background level between sentences (~ -29 LUFS)
+const MUSIC_DUCKED = 0.14; // under the voice (~ -37 LUFS, about 20 dB below a -16 LUFS voice)
 const ATTACK = 0.3; // s, dip before the voice starts
 const RELEASE = 0.6; // s, swell back after it stops
 
