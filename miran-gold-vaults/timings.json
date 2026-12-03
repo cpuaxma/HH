@@ -10,182 +10,177 @@
     "maxTotalSeconds": 60,
     "firstVoiceLeadSeconds": 0.3,
     "voiceLeadSeconds": 0.3,
-    "maxWordsPerPhrase": 8
+    "maxLines": 2,
+    "maxWordsPerLine": 7
   },
   "pace": {
-    "scale": 0.83,
-    "wordsPerSecond": 2.868,
-    "speechSeconds": 40.442
+    "scale": 0.98,
+    "wordsPerSecond": 2.429,
+    "speechSeconds": 47.751
   },
-  "totalSeconds": 59.733,
-  "totalFrames": 1792,
+  "totalSeconds": 59.833,
+  "totalFrames": 1795,
   "scenes": [
     {
       "id": "hook",
       "label": "HOOK",
       "title": "أغرب الأماكن التي تخفي فيها الدول ذهبها",
       "start": 0,
-      "end": 9.333,
+      "end": 8.4,
       "from": 0,
-      "durationInFrames": 280,
+      "durationInFrames": 252,
       "voiceStart": 0.3,
-      "voiceEnd": 7.83,
-      "transitionOutStart": 8.833,
+      "voiceEnd": 6.899,
+      "transitionOutStart": 7.9,
       "phrases": [
         {
           "id": "hook-1",
-          "text": "أكبر خزنة ذهب في العالم",
-          "tts": "أكبر خزنة ذهب في العالم",
-          "wordCount": 5,
+          "text": "أكبر خزنة ذهب في العالم تقع تحت شوارع نيويورك...",
+          "tts": "أكبر خزنة ذهب في العالم تقع تحت شوارع نيويورك...",
+          "wordCount": 9,
+          "lines": 2,
           "start": 0.3,
           "voiceStart": 0.3,
-          "voiceEnd": 1.713,
+          "clipStart": 0.3,
+          "voiceEnd": 3.461,
           "words": [
             {
               "text": "أكبر",
               "kind": "word",
               "punct": "",
               "start": 0.3,
-              "end": 0.592
+              "end": 0.645
             },
             {
               "text": "خزنة",
               "kind": "word",
               "punct": "",
-              "start": 0.592,
-              "end": 0.884
+              "start": 0.645,
+              "end": 0.99
             },
             {
               "text": "ذهب",
               "kind": "word",
               "punct": "",
-              "start": 0.884,
-              "end": 1.128
+              "start": 0.99,
+              "end": 1.278
             },
             {
               "text": "في",
               "kind": "word",
               "punct": "",
-              "start": 1.128,
-              "end": 1.324
+              "start": 1.278,
+              "end": 1.509
             },
             {
               "text": "العالم",
               "kind": "word",
               "punct": "",
-              "start": 1.324,
-              "end": 1.713
-            }
-          ],
-          "end": 2.8
-        },
-        {
-          "id": "hook-2",
-          "text": "تقع تحت شوارع نيويورك...",
-          "tts": "تقع تحت شوارع نيويورك...",
-          "wordCount": 4,
-          "start": 2.8,
-          "voiceStart": 2.8,
-          "voiceEnd": 4.065,
-          "words": [
+              "start": 1.509,
+              "end": 1.968
+            },
             {
               "text": "تقع",
               "kind": "word",
               "punct": "",
-              "start": 2.8,
-              "end": 3.044
+              "br": true,
+              "start": 1.968,
+              "end": 2.256
             },
             {
               "text": "تحت",
               "kind": "word",
               "punct": "",
-              "start": 3.044,
-              "end": 3.288
+              "start": 2.256,
+              "end": 2.544
             },
             {
               "text": "شوارع",
               "kind": "word",
               "punct": "",
-              "start": 3.288,
-              "end": 3.628
+              "start": 2.544,
+              "end": 2.946
             },
             {
               "text": "نيويورك",
               "kind": "word",
               "punct": "...",
-              "start": 3.628,
-              "end": 4.065
+              "start": 2.946,
+              "end": 3.461
             }
           ],
-          "end": 5.3
+          "end": 3.911
         },
         {
-          "id": "hook-3",
+          "id": "hook-2",
           "text": "والبنك الذي يحرسها لا يملك منها سبيكة واحدة!",
           "tts": "والبنك الذي يحرسها لا يملك منها سبيكة واحدة!",
           "wordCount": 8,
-          "start": 5.3,
-          "voiceStart": 5.3,
-          "voiceEnd": 7.83,
+          "lines": 2,
+          "start": 3.911,
+          "voiceStart": 3.911,
+          "clipStart": 3.911,
+          "voiceEnd": 6.899,
           "words": [
             {
               "text": "والبنك",
               "kind": "word",
               "punct": "",
-              "start": 5.3,
-              "end": 5.688
+              "start": 3.911,
+              "end": 4.37
             },
             {
               "text": "الذي",
               "kind": "word",
               "punct": "",
-              "start": 5.688,
-              "end": 5.981
+              "start": 4.37,
+              "end": 4.715
             },
             {
               "text": "يحرسها",
               "kind": "word",
               "punct": "",
-              "start": 5.981,
-              "end": 6.369
+              "start": 4.715,
+              "end": 5.174
             },
             {
               "text": "لا",
               "kind": "word",
               "punct": "",
-              "start": 6.369,
-              "end": 6.565
+              "br": true,
+              "start": 5.174,
+              "end": 5.405
             },
             {
               "text": "يملك",
               "kind": "word",
               "punct": "",
-              "start": 6.565,
-              "end": 6.857
+              "start": 5.405,
+              "end": 5.75
             },
             {
               "text": "منها",
               "kind": "word",
               "punct": "",
-              "start": 6.857,
-              "end": 7.149
+              "start": 5.75,
+              "end": 6.095
             },
             {
               "text": "سبيكة",
               "kind": "word",
               "punct": "",
-              "start": 7.149,
-              "end": 7.49
+              "start": 6.095,
+              "end": 6.497
             },
             {
               "text": "واحدة",
               "kind": "word",
               "punct": "!",
-              "start": 7.49,
-              "end": 7.83
+              "start": 6.497,
+              "end": 6.899
             }
           ],
-          "end": 9.333
+          "end": 8.4
         }
       ],
       "cards": []
@@ -194,357 +189,374 @@
       "id": "newyork",
       "label": "NEW YORK",
       "fact": "nyfed",
-      "start": 8.833,
-      "end": 26.3,
-      "from": 265,
-      "durationInFrames": 524,
-      "voiceStart": 9.133,
-      "voiceEnd": 24.793,
-      "transitionOutStart": 25.8,
+      "start": 7.9,
+      "end": 26.933,
+      "from": 237,
+      "durationInFrames": 571,
+      "voiceStart": 8.2,
+      "voiceEnd": 25.416,
+      "transitionOutStart": 26.433,
       "phrases": [
         {
           "id": "newyork-1",
           "text": "على عمق ⁦80⁩ قدمًا، فوق صخور مانهاتن،",
           "tts": "على عمق ثمانين قدمًا، فوق صخور مانهاتن،",
           "wordCount": 7,
-          "start": 9.133,
-          "voiceStart": 9.133,
-          "voiceEnd": 11.435,
+          "lines": 2,
+          "start": 8.2,
+          "voiceStart": 8.2,
+          "clipStart": 8.2,
+          "voiceEnd": 10.888,
           "words": [
             {
               "text": "على",
               "kind": "word",
               "punct": "",
-              "start": 9.133,
-              "end": 9.377
+              "start": 8.2,
+              "end": 8.488
             },
             {
               "text": "عمق",
               "kind": "word",
               "punct": "",
-              "start": 9.377,
-              "end": 9.621
+              "start": 8.488,
+              "end": 8.776
             },
             {
               "text": "80",
               "kind": "number",
               "punct": "",
               "fact": "nyfed.depth_ft",
-              "start": 9.621,
-              "end": 10.01
+              "start": 8.776,
+              "end": 9.235
             },
             {
               "text": "قدمًا",
               "kind": "word",
               "punct": "،",
-              "start": 10.01,
-              "end": 10.302
+              "start": 9.235,
+              "end": 9.58
             },
             {
               "text": "فوق",
               "kind": "word",
               "punct": "",
-              "start": 10.462,
-              "end": 10.706
+              "br": true,
+              "start": 9.74,
+              "end": 10.028
             },
             {
               "text": "صخور",
               "kind": "word",
               "punct": "",
-              "start": 10.706,
-              "end": 10.998
+              "start": 10.028,
+              "end": 10.373
             },
             {
               "text": "مانهاتن",
               "kind": "word",
               "punct": "،",
-              "start": 10.998,
-              "end": 11.435
+              "start": 10.373,
+              "end": 10.888
             }
           ],
-          "end": 11.633
+          "end": 11.048
         },
         {
           "id": "newyork-2",
           "text": "تقبع نحو ⁦507,000⁩ سبيكة،",
           "tts": "تقبع نحو خمسمئة وسبعة آلاف سبيكة،",
           "wordCount": 4,
-          "start": 11.633,
-          "voiceStart": 11.633,
-          "voiceEnd": 13.531,
+          "lines": 1,
+          "start": 11.048,
+          "voiceStart": 11.048,
+          "clipStart": 11.048,
+          "voiceEnd": 13.289,
           "words": [
             {
               "text": "تقبع",
               "kind": "word",
               "punct": "",
-              "start": 11.633,
-              "end": 11.925
+              "start": 11.048,
+              "end": 11.393
             },
             {
               "text": "نحو",
               "kind": "word",
               "punct": "",
-              "start": 11.925,
-              "end": 12.17
+              "start": 11.393,
+              "end": 11.681
             },
             {
               "text": "507,000",
               "kind": "number",
               "punct": "",
               "fact": "nyfed.bars",
-              "start": 12.17,
-              "end": 13.19
+              "start": 11.681,
+              "end": 12.887
             },
             {
               "text": "سبيكة",
               "kind": "word",
               "punct": "،",
-              "start": 13.19,
-              "end": 13.531
+              "start": 12.887,
+              "end": 13.289
             }
           ],
-          "end": 14.133
+          "end": 13.548
         },
         {
           "id": "newyork-3",
           "text": "أي ما يعادل ⁦6,331⁩ طنًا من الذهب،",
           "tts": "أي ما يعادل ستة آلاف وثلاثمئة وواحدًا وثلاثين طنًا من الذهب،",
           "wordCount": 7,
-          "start": 14.133,
-          "voiceStart": 14.133,
-          "voiceEnd": 17.492,
+          "lines": 2,
+          "start": 13.548,
+          "voiceStart": 13.548,
+          "clipStart": 13.548,
+          "voiceEnd": 17.513,
           "words": [
             {
               "text": "أي",
               "kind": "word",
               "punct": "",
-              "start": 14.133,
-              "end": 14.329
+              "start": 13.548,
+              "end": 13.78
             },
             {
               "text": "ما",
               "kind": "word",
               "punct": "",
-              "start": 14.329,
-              "end": 14.525
+              "start": 13.78,
+              "end": 14.011
             },
             {
               "text": "يعادل",
               "kind": "word",
               "punct": "",
-              "start": 14.525,
-              "end": 14.865
+              "start": 14.011,
+              "end": 14.413
             },
             {
               "text": "6,331",
               "kind": "number",
               "punct": "",
               "fact": "nyfed.metric_tons",
-              "start": 14.865,
-              "end": 16.711
+              "start": 14.413,
+              "end": 16.592
             },
             {
               "text": "طنًا",
               "kind": "word",
               "punct": "",
-              "start": 16.711,
-              "end": 16.955
+              "br": true,
+              "start": 16.592,
+              "end": 16.88
             },
             {
               "text": "من",
               "kind": "word",
               "punct": "",
-              "start": 16.955,
-              "end": 17.151
+              "start": 16.88,
+              "end": 17.112
             },
             {
               "text": "الذهب",
               "kind": "word",
               "punct": "،",
-              "start": 17.151,
-              "end": 17.492
+              "start": 17.112,
+              "end": 17.513
             }
           ],
-          "end": 17.652
+          "end": 17.673
         },
         {
           "id": "newyork-4",
           "text": "وجميعها مملوكة لدول وبنوك مركزية.",
           "tts": "وجميعها مملوكة لدول وبنوك مركزية.",
           "wordCount": 5,
-          "start": 17.652,
-          "voiceStart": 17.652,
-          "voiceEnd": 19.497,
+          "lines": 2,
+          "start": 17.673,
+          "voiceStart": 17.673,
+          "clipStart": 17.673,
+          "voiceEnd": 19.853,
           "words": [
             {
               "text": "وجميعها",
               "kind": "word",
               "punct": "",
-              "start": 17.652,
-              "end": 18.088
+              "start": 17.673,
+              "end": 18.189
             },
             {
               "text": "مملوكة",
               "kind": "word",
               "punct": "",
-              "start": 18.088,
-              "end": 18.477
+              "start": 18.189,
+              "end": 18.648
             },
             {
               "text": "لدول",
               "kind": "word",
               "punct": "",
-              "start": 18.477,
-              "end": 18.769
+              "br": true,
+              "start": 18.648,
+              "end": 18.993
             },
             {
               "text": "وبنوك",
               "kind": "word",
               "punct": "",
-              "start": 18.769,
-              "end": 19.109
+              "start": 18.993,
+              "end": 19.394
             },
             {
               "text": "مركزية",
               "kind": "word",
               "punct": ".",
-              "start": 19.109,
-              "end": 19.497
+              "start": 19.394,
+              "end": 19.853
             }
           ],
-          "end": 20.152
+          "end": 20.203
         },
         {
           "id": "newyork-5",
           "text": "وعندما تسدد دولة مستحقاتها لدولة أخرى،",
           "tts": "وعندما تسدد دولة مستحقاتها لدولة أخرى،",
           "wordCount": 6,
-          "start": 20.152,
-          "voiceStart": 20.152,
-          "voiceEnd": 22.29,
+          "lines": 2,
+          "start": 20.203,
+          "voiceStart": 20.203,
+          "clipStart": 20.203,
+          "voiceEnd": 22.727,
           "words": [
             {
               "text": "وعندما",
               "kind": "word",
               "punct": "",
-              "start": 20.152,
-              "end": 20.54
+              "start": 20.203,
+              "end": 20.662
             },
             {
               "text": "تسدد",
               "kind": "word",
               "punct": "",
-              "start": 20.54,
-              "end": 20.832
+              "start": 20.662,
+              "end": 21.007
             },
             {
               "text": "دولة",
               "kind": "word",
               "punct": "",
-              "start": 20.832,
-              "end": 21.124
+              "start": 21.007,
+              "end": 21.352
             },
             {
               "text": "مستحقاتها",
               "kind": "word",
               "punct": "",
-              "start": 21.124,
-              "end": 21.657
+              "start": 21.352,
+              "end": 21.981
             },
             {
               "text": "لدولة",
               "kind": "word",
               "punct": "",
-              "start": 21.657,
-              "end": 21.997
+              "br": true,
+              "start": 21.981,
+              "end": 22.383
             },
             {
               "text": "أخرى",
               "kind": "word",
               "punct": "،",
-              "start": 21.997,
-              "end": 22.29
+              "start": 22.383,
+              "end": 22.727
             }
           ],
-          "end": 22.652
+          "end": 22.887
         },
         {
           "id": "newyork-6",
           "text": "تُنقل السبائك ببساطة من غرفة إلى أخرى!",
           "tts": "تُنقل السبائك ببساطة من غرفة إلى أخرى!",
           "wordCount": 7,
-          "start": 22.652,
-          "voiceStart": 22.652,
-          "voiceEnd": 24.793,
+          "lines": 2,
+          "start": 22.887,
+          "voiceStart": 22.887,
+          "clipStart": 22.887,
+          "voiceEnd": 25.416,
           "words": [
             {
               "text": "تُنقل",
               "kind": "word",
               "punct": "",
-              "start": 22.652,
-              "end": 22.944
+              "start": 22.887,
+              "end": 23.232
             },
             {
               "text": "السبائك",
               "kind": "word",
               "punct": "",
-              "start": 22.944,
-              "end": 23.38
+              "start": 23.232,
+              "end": 23.748
             },
             {
               "text": "ببساطة",
               "kind": "word",
               "punct": "",
-              "start": 23.38,
-              "end": 23.769
+              "start": 23.748,
+              "end": 24.207
             },
             {
               "text": "من",
               "kind": "word",
               "punct": "",
-              "start": 23.769,
-              "end": 23.965
+              "br": true,
+              "start": 24.207,
+              "end": 24.438
             },
             {
               "text": "غرفة",
               "kind": "word",
               "punct": "",
-              "start": 23.965,
-              "end": 24.257
+              "start": 24.438,
+              "end": 24.783
             },
             {
               "text": "إلى",
               "kind": "word",
               "punct": "",
-              "start": 24.257,
-              "end": 24.501
+              "start": 24.783,
+              "end": 25.071
             },
             {
               "text": "أخرى",
               "kind": "word",
               "punct": "!",
-              "start": 24.501,
-              "end": 24.793
+              "start": 25.071,
+              "end": 25.416
             }
           ],
-          "end": 26.3
+          "end": 26.933
         }
       ],
       "cards": [
         {
           "fact": "nyfed.depth_ft",
-          "start": 9.471,
-          "end": 25.8
+          "start": 8.626,
+          "end": 26.433
         },
         {
           "fact": "nyfed.bars",
-          "start": 12.02,
-          "end": 25.8
+          "start": 11.531,
+          "end": 26.433
         },
         {
           "fact": "nyfed.metric_tons",
-          "start": 14.715,
-          "end": 25.8
+          "start": 14.263,
+          "end": 26.433
         }
       ]
     },
@@ -552,284 +564,283 @@
       "id": "london",
       "label": "LONDON",
       "fact": "boe",
-      "start": 25.8,
-      "end": 40.533,
-      "from": 774,
-      "durationInFrames": 442,
-      "voiceStart": 26.1,
-      "voiceEnd": 39.032,
-      "transitionOutStart": 40.033,
+      "start": 26.433,
+      "end": 40.667,
+      "from": 793,
+      "durationInFrames": 427,
+      "voiceStart": 26.733,
+      "voiceEnd": 38.897,
+      "transitionOutStart": 40.167,
       "phrases": [
         {
           "id": "london-1",
-          "text": "وماذا عن لندن؟",
-          "tts": "وماذا عن لندن؟",
-          "wordCount": 3,
-          "start": 26.1,
-          "voiceStart": 26.1,
-          "voiceEnd": 26.928,
+          "text": "وماذا عن لندن؟ يحرس بنك إنجلترا نحو ⁦400,000⁩ سبيكة،",
+          "tts": "وماذا عن لندن؟ يحرس بنك إنجلترا نحو أربعمئة ألف سبيكة،",
+          "wordCount": 9,
+          "lines": 2,
+          "start": 26.733,
+          "voiceStart": 26.733,
+          "clipStart": 26.733,
+          "voiceEnd": 30.753,
           "words": [
             {
               "text": "وماذا",
               "kind": "word",
               "punct": "",
-              "start": 26.1,
-              "end": 26.44
+              "start": 26.733,
+              "end": 27.135
             },
             {
               "text": "عن",
               "kind": "word",
               "punct": "",
-              "start": 26.44,
-              "end": 26.636
+              "start": 27.135,
+              "end": 27.366
             },
             {
               "text": "لندن",
               "kind": "word",
               "punct": "؟",
-              "start": 26.636,
-              "end": 26.928
-            }
-          ],
-          "end": 28.6
-        },
-        {
-          "id": "london-2",
-          "text": "يحرس بنك إنجلترا نحو ⁦400,000⁩ سبيكة،",
-          "tts": "يحرس بنك إنجلترا نحو أربعمئة ألف سبيكة،",
-          "wordCount": 6,
-          "start": 28.6,
-          "voiceStart": 28.6,
-          "voiceEnd": 30.838,
-          "words": [
+              "start": 27.366,
+              "end": 27.711
+            },
             {
               "text": "يحرس",
               "kind": "word",
               "punct": "",
-              "start": 28.6,
-              "end": 28.892
+              "start": 28.111,
+              "end": 28.456
             },
             {
               "text": "بنك",
               "kind": "word",
               "punct": "",
-              "start": 28.892,
-              "end": 29.136
+              "start": 28.456,
+              "end": 28.744
             },
             {
               "text": "إنجلترا",
               "kind": "word",
               "punct": "",
-              "start": 29.136,
-              "end": 29.573
+              "start": 28.744,
+              "end": 29.26
             },
             {
               "text": "نحو",
               "kind": "word",
               "punct": "",
-              "start": 29.573,
-              "end": 29.817
+              "br": true,
+              "start": 29.26,
+              "end": 29.548
             },
             {
               "text": "400,000",
               "kind": "number",
               "punct": "",
               "fact": "boe.bars",
-              "start": 29.817,
-              "end": 30.497
+              "start": 29.548,
+              "end": 30.352
             },
             {
               "text": "سبيكة",
               "kind": "word",
               "punct": "،",
-              "start": 30.497,
-              "end": 30.838
+              "start": 30.352,
+              "end": 30.753
             }
           ],
-          "end": 31.1
+          "end": 30.913
         },
         {
-          "id": "london-3",
+          "id": "london-2",
           "text": "وهو ثاني أكبر مخزن للذهب في العالم.",
           "tts": "وهو ثاني أكبر مخزن للذهب في العالم.",
           "wordCount": 7,
-          "start": 31.1,
-          "voiceStart": 31.1,
-          "voiceEnd": 33.145,
+          "lines": 2,
+          "start": 30.913,
+          "voiceStart": 30.913,
+          "clipStart": 30.913,
+          "voiceEnd": 33.328,
           "words": [
             {
               "text": "وهو",
               "kind": "word",
               "punct": "",
-              "start": 31.1,
-              "end": 31.344
+              "start": 30.913,
+              "end": 31.202
             },
             {
               "text": "ثاني",
               "kind": "word",
               "punct": "",
-              "start": 31.344,
-              "end": 31.636
+              "start": 31.202,
+              "end": 31.547
             },
             {
               "text": "أكبر",
               "kind": "word",
               "punct": "",
-              "start": 31.636,
-              "end": 31.928
+              "start": 31.547,
+              "end": 31.891
             },
             {
               "text": "مخزن",
               "kind": "word",
               "punct": "",
-              "start": 31.928,
-              "end": 32.221
+              "start": 31.891,
+              "end": 32.236
             },
             {
               "text": "للذهب",
               "kind": "word",
               "punct": "",
-              "start": 32.221,
-              "end": 32.561
+              "br": true,
+              "start": 32.236,
+              "end": 32.638
             },
             {
               "text": "في",
               "kind": "word",
               "punct": "",
-              "start": 32.561,
-              "end": 32.757
+              "start": 32.638,
+              "end": 32.87
             },
             {
               "text": "العالم",
               "kind": "word",
               "punct": ".",
-              "start": 32.757,
-              "end": 33.145
+              "start": 32.87,
+              "end": 33.328
             }
           ],
-          "end": 33.6
+          "end": 33.678
         },
         {
-          "id": "london-4",
-          "text": "لكن المفاجأة أن البنك نفسه",
-          "tts": "لكن المفاجأة أن البنك نفسه",
-          "wordCount": 5,
-          "start": 33.6,
-          "voiceStart": 33.6,
-          "voiceEnd": 35.157,
+          "id": "london-3",
+          "text": "لكن المفاجأة أن البنك نفسه لا يملك سوى سبيكتين فقط...",
+          "tts": "لكن المفاجأة أن البنك نفسه لا يملك سوى سبيكتين فقط...",
+          "wordCount": 10,
+          "lines": 2,
+          "start": 33.678,
+          "voiceStart": 33.678,
+          "clipStart": 33.678,
+          "voiceEnd": 37.185,
           "words": [
             {
               "text": "لكن",
               "kind": "word",
               "punct": "",
-              "start": 33.6,
-              "end": 33.844
+              "start": 33.678,
+              "end": 33.966
             },
             {
               "text": "المفاجأة",
               "kind": "word",
               "punct": "",
-              "start": 33.844,
-              "end": 34.329
+              "start": 33.966,
+              "end": 34.539
             },
             {
               "text": "أن",
               "kind": "word",
               "punct": "",
-              "start": 34.329,
-              "end": 34.525
+              "start": 34.539,
+              "end": 34.77
             },
             {
               "text": "البنك",
               "kind": "word",
               "punct": "",
-              "start": 34.525,
-              "end": 34.865
+              "start": 34.77,
+              "end": 35.172
             },
             {
               "text": "نفسه",
               "kind": "word",
               "punct": "",
-              "start": 34.865,
-              "end": 35.157
-            }
-          ],
-          "end": 36.1
-        },
-        {
-          "id": "london-5",
-          "text": "لا يملك سوى سبيكتين فقط... معروضتين في المتحف!",
-          "tts": "لا يملك سوى سبيكتين فقط... معروضتين في المتحف!",
-          "wordCount": 8,
-          "start": 36.1,
-          "voiceStart": 36.1,
-          "voiceEnd": 39.032,
-          "words": [
+              "start": 35.172,
+              "end": 35.517
+            },
             {
               "text": "لا",
               "kind": "word",
               "punct": "",
-              "start": 36.1,
-              "end": 36.296
+              "br": true,
+              "start": 35.517,
+              "end": 35.748
             },
             {
               "text": "يملك",
               "kind": "word",
               "punct": "",
-              "start": 36.296,
-              "end": 36.588
+              "start": 35.748,
+              "end": 36.093
             },
             {
               "text": "سوى",
               "kind": "word",
               "punct": "",
-              "start": 36.588,
-              "end": 36.832
+              "start": 36.093,
+              "end": 36.381
             },
             {
               "text": "سبيكتين",
               "kind": "word",
               "punct": "",
-              "start": 36.832,
-              "end": 37.269
+              "start": 36.381,
+              "end": 36.896
             },
             {
               "text": "فقط",
               "kind": "word",
               "punct": "...",
-              "start": 37.269,
-              "end": 37.513
-            },
+              "start": 36.896,
+              "end": 37.185
+            }
+          ],
+          "end": 37.635
+        },
+        {
+          "id": "london-4",
+          "text": "معروضتين في المتحف!",
+          "tts": "معروضتين في المتحف!",
+          "wordCount": 3,
+          "lines": 1,
+          "start": 37.635,
+          "voiceStart": 37.635,
+          "clipStart": 37.635,
+          "voiceEnd": 38.897,
+          "words": [
             {
               "text": "معروضتين",
               "kind": "word",
               "punct": "",
-              "start": 37.963,
-              "end": 38.447
+              "start": 37.635,
+              "end": 38.207
             },
             {
               "text": "في",
               "kind": "word",
               "punct": "",
-              "start": 38.447,
-              "end": 38.643
+              "start": 38.207,
+              "end": 38.438
             },
             {
               "text": "المتحف",
               "kind": "word",
               "punct": "!",
-              "start": 38.643,
-              "end": 39.032
+              "start": 38.438,
+              "end": 38.897
             }
           ],
-          "end": 40.533
+          "end": 40.667
         }
       ],
       "cards": [
         {
           "fact": "boe.bars",
-          "start": 29.667,
-          "end": 40.033
+          "start": 29.398,
+          "end": 40.167
         }
       ]
     },
@@ -837,362 +848,351 @@
       "id": "fortknox",
       "label": "FORT KNOX",
       "fact": "fortknox",
-      "start": 40.033,
-      "end": 54.367,
-      "from": 1201,
-      "durationInFrames": 430,
-      "voiceStart": 40.333,
-      "voiceEnd": 52.469,
-      "transitionOutStart": 53.867,
+      "start": 40.167,
+      "end": 53.967,
+      "from": 1205,
+      "durationInFrames": 414,
+      "voiceStart": 40.467,
+      "voiceEnd": 52.317,
+      "transitionOutStart": 53.467,
       "phrases": [
         {
           "id": "fortknox-1",
-          "text": "وماذا عن فورت نوكس؟",
-          "tts": "وماذا عن فورت نوكس؟",
-          "wordCount": 4,
-          "start": 40.333,
-          "voiceStart": 40.333,
-          "voiceEnd": 41.454,
+          "text": "وماذا عن فورت نوكس؟ يضم ⁦147⁩ مليون أونصة من الذهب،",
+          "tts": "وماذا عن فورت نوكس؟ يضم مئة وسبعة وأربعين مليون أونصة من الذهب،",
+          "wordCount": 10,
+          "lines": 2,
+          "start": 40.467,
+          "voiceStart": 40.467,
+          "clipStart": 40.467,
+          "voiceEnd": 45.12,
           "words": [
             {
               "text": "وماذا",
               "kind": "word",
               "punct": "",
-              "start": 40.333,
-              "end": 40.674
+              "start": 40.467,
+              "end": 40.868
             },
             {
               "text": "عن",
               "kind": "word",
               "punct": "",
-              "start": 40.674,
-              "end": 40.87
+              "start": 40.868,
+              "end": 41.1
             },
             {
               "text": "فورت",
               "kind": "word",
               "punct": "",
-              "start": 40.87,
-              "end": 41.162
+              "start": 41.1,
+              "end": 41.445
             },
             {
               "text": "نوكس",
               "kind": "word",
               "punct": "؟",
-              "start": 41.162,
-              "end": 41.454
-            }
-          ],
-          "end": 42.833
-        },
-        {
-          "id": "fortknox-2",
-          "text": "يضم ⁦147⁩ مليون أونصة من الذهب،",
-          "tts": "يضم مئة وسبعة وأربعين مليون أونصة من الذهب،",
-          "wordCount": 6,
-          "start": 42.833,
-          "voiceStart": 42.833,
-          "voiceEnd": 45.315,
-          "words": [
+              "start": 41.445,
+              "end": 41.79
+            },
             {
               "text": "يضم",
               "kind": "word",
               "punct": "",
-              "start": 42.833,
-              "end": 43.077
+              "br": true,
+              "start": 42.19,
+              "end": 42.478
             },
             {
               "text": "147",
               "kind": "number",
               "punct": "",
               "fact": "fortknox.million_oz",
-              "start": 43.077,
-              "end": 44.098
+              "start": 42.478,
+              "end": 43.683
             },
             {
               "text": "مليون",
               "kind": "word",
               "punct": "",
-              "start": 44.098,
-              "end": 44.439
+              "start": 43.683,
+              "end": 44.085
             },
             {
               "text": "أونصة",
               "kind": "word",
               "punct": "",
-              "start": 44.439,
-              "end": 44.779
+              "start": 44.085,
+              "end": 44.487
             },
             {
               "text": "من",
               "kind": "word",
               "punct": "",
-              "start": 44.779,
-              "end": 44.975
+              "start": 44.487,
+              "end": 44.718
             },
             {
               "text": "الذهب",
               "kind": "word",
               "punct": "،",
-              "start": 44.975,
-              "end": 45.315
+              "start": 44.718,
+              "end": 45.12
             }
           ],
-          "end": 45.475
+          "end": 45.28
         },
         {
-          "id": "fortknox-3",
+          "id": "fortknox-2",
           "text": "ولا يُسمح لأحد بدخوله.",
           "tts": "ولا يُسمح لأحد بدخوله.",
           "wordCount": 4,
-          "start": 45.475,
-          "voiceStart": 45.475,
-          "voiceEnd": 46.692,
+          "lines": 1,
+          "start": 45.28,
+          "voiceStart": 45.28,
+          "clipStart": 45.28,
+          "voiceEnd": 46.717,
           "words": [
             {
               "text": "ولا",
               "kind": "word",
               "punct": "",
-              "start": 45.475,
-              "end": 45.719
+              "start": 45.28,
+              "end": 45.568
             },
             {
               "text": "يُسمح",
               "kind": "word",
               "punct": "",
-              "start": 45.719,
-              "end": 46.011
+              "start": 45.568,
+              "end": 45.913
             },
             {
               "text": "لأحد",
               "kind": "word",
               "punct": "",
-              "start": 46.011,
-              "end": 46.303
+              "start": 45.913,
+              "end": 46.258
             },
             {
               "text": "بدخوله",
               "kind": "word",
               "punct": ".",
-              "start": 46.303,
-              "end": 46.692
+              "start": 46.258,
+              "end": 46.717
             }
           ],
-          "end": 47.975
+          "end": 47.78
         },
         {
-          "id": "fortknox-4",
-          "text": "وآخر مرة فُتح فيها لنواب وصحفيين",
-          "tts": "وآخر مرة فُتح فيها لنواب وصحفيين",
-          "wordCount": 6,
-          "start": 47.975,
-          "voiceStart": 47.975,
-          "voiceEnd": 49.824,
+          "id": "fortknox-3",
+          "text": "وآخر مرة فُتح فيها لنواب وصحفيين كانت عام ⁦1974⁩!",
+          "tts": "وآخر مرة فُتح فيها لنواب وصحفيين كانت عام ألف وتسعمئة وأربعة وسبعين!",
+          "wordCount": 9,
+          "lines": 2,
+          "start": 47.78,
+          "voiceStart": 47.78,
+          "clipStart": 47.78,
+          "voiceEnd": 52.317,
           "words": [
             {
               "text": "وآخر",
               "kind": "word",
               "punct": "",
-              "start": 47.975,
-              "end": 48.267
+              "start": 47.78,
+              "end": 48.125
             },
             {
               "text": "مرة",
               "kind": "word",
               "punct": "",
-              "start": 48.267,
-              "end": 48.511
+              "start": 48.125,
+              "end": 48.413
             },
             {
               "text": "فُتح",
               "kind": "word",
               "punct": "",
-              "start": 48.511,
-              "end": 48.755
+              "start": 48.413,
+              "end": 48.701
             },
             {
               "text": "فيها",
               "kind": "word",
               "punct": "",
-              "start": 48.755,
-              "end": 49.047
+              "start": 48.701,
+              "end": 49.046
             },
             {
               "text": "لنواب",
               "kind": "word",
               "punct": "",
-              "start": 49.047,
-              "end": 49.388
+              "start": 49.046,
+              "end": 49.448
             },
             {
               "text": "وصحفيين",
               "kind": "word",
               "punct": "",
-              "start": 49.388,
-              "end": 49.824
-            }
-          ],
-          "end": 50.475
-        },
-        {
-          "id": "fortknox-5",
-          "text": "كانت عام ⁦1974⁩!",
-          "tts": "كانت عام ألف وتسعمئة وأربعة وسبعين!",
-          "wordCount": 3,
-          "start": 50.475,
-          "voiceStart": 50.475,
-          "voiceEnd": 52.469,
-          "words": [
+              "start": 49.448,
+              "end": 49.963
+            },
             {
               "text": "كانت",
               "kind": "word",
               "punct": "",
-              "start": 50.475,
-              "end": 50.767
+              "br": true,
+              "start": 49.963,
+              "end": 50.308
             },
             {
               "text": "عام",
               "kind": "word",
               "punct": "",
-              "start": 50.767,
-              "end": 51.011
+              "start": 50.308,
+              "end": 50.596
             },
             {
               "text": "1974",
               "kind": "number",
               "punct": "!",
               "fact": "fortknox.last_visit_year",
-              "start": 51.011,
-              "end": 52.469
+              "start": 50.596,
+              "end": 52.317
             }
           ],
-          "end": 54.367
+          "end": 53.967
         }
       ],
       "cards": [
         {
           "fact": "fortknox.million_oz",
-          "start": 42.927,
-          "end": 53.867
+          "start": 42.328,
+          "end": 53.467
         },
         {
           "fact": "fortknox.last_visit_year",
-          "start": 50.861,
-          "end": 53.867
+          "start": 50.446,
+          "end": 53.467
         }
       ]
     },
     {
       "id": "cta",
       "label": "CTA",
-      "start": 53.867,
-      "end": 59.733,
-      "from": 1616,
-      "durationInFrames": 176,
-      "voiceStart": 54.167,
-      "voiceEnd": 58.517,
-      "transitionOutStart": 59.733,
+      "start": 53.467,
+      "end": 59.833,
+      "from": 1604,
+      "durationInFrames": 191,
+      "voiceStart": 53.767,
+      "voiceEnd": 58.822,
+      "transitionOutStart": 59.833,
       "phrases": [
         {
           "id": "cta-1",
           "text": "تابعونا على ⁦Miran Gold⁩ لتعرفوا كيف يتحرك الذهب...",
           "tts": "تابعونا على Miran Gold لتعرفوا كيف يتحرك الذهب...",
           "wordCount": 7,
-          "start": 54.167,
-          "voiceStart": 54.167,
-          "voiceEnd": 56.754,
+          "lines": 2,
+          "start": 53.767,
+          "voiceStart": 53.767,
+          "clipStart": 53.767,
+          "voiceEnd": 56.822,
           "words": [
             {
               "text": "تابعونا",
               "kind": "word",
               "punct": "",
-              "start": 54.167,
-              "end": 54.603
+              "start": 53.767,
+              "end": 54.282
             },
             {
               "text": "على",
               "kind": "word",
               "punct": "",
-              "start": 54.603,
-              "end": 54.847
+              "start": 54.282,
+              "end": 54.57
             },
             {
               "text": "Miran Gold",
               "kind": "latin",
               "punct": "",
-              "start": 54.847,
-              "end": 55.393
+              "start": 54.57,
+              "end": 55.215
             },
             {
               "text": "لتعرفوا",
               "kind": "word",
               "punct": "",
-              "start": 55.393,
-              "end": 55.83
+              "br": true,
+              "start": 55.215,
+              "end": 55.73
             },
             {
               "text": "كيف",
               "kind": "word",
               "punct": "",
-              "start": 55.83,
-              "end": 56.074
+              "start": 55.73,
+              "end": 56.018
             },
             {
               "text": "يتحرك",
               "kind": "word",
               "punct": "",
-              "start": 56.074,
-              "end": 56.414
+              "start": 56.018,
+              "end": 56.42
             },
             {
               "text": "الذهب",
               "kind": "word",
               "punct": "...",
-              "start": 56.414,
-              "end": 56.754
+              "start": 56.42,
+              "end": 56.822
             }
           ],
-          "end": 57.204
+          "end": 57.272
         },
         {
           "id": "cta-2",
           "text": "والرابط في نبذة الحساب.",
           "tts": "والرابط في نبذة الحساب.",
           "wordCount": 4,
-          "start": 57.204,
-          "voiceStart": 57.204,
-          "voiceEnd": 58.517,
+          "lines": 1,
+          "start": 57.272,
+          "voiceStart": 57.272,
+          "clipStart": 57.272,
+          "voiceEnd": 58.822,
           "words": [
             {
               "text": "والرابط",
               "kind": "word",
               "punct": "",
-              "start": 57.204,
-              "end": 57.641
+              "start": 57.272,
+              "end": 57.787
             },
             {
               "text": "في",
               "kind": "word",
               "punct": "",
-              "start": 57.641,
-              "end": 57.837
+              "start": 57.787,
+              "end": 58.019
             },
             {
               "text": "نبذة",
               "kind": "word",
               "punct": "",
-              "start": 57.837,
-              "end": 58.129
+              "start": 58.019,
+              "end": 58.364
             },
             {
               "text": "الحساب",
               "kind": "word",
               "punct": ".",
-              "start": 58.129,
-              "end": 58.517
+              "start": 58.364,
+              "end": 58.822
             }
           ],
-          "end": 59.733
+          "end": 59.833
         }
       ],
       "cards": []

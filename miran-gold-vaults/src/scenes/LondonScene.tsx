@@ -2,13 +2,13 @@ import React from 'react';
 import {PaperStage} from '../components/Stage';
 import {NumberCard, Pill} from '../components/Text';
 import {COLORS} from '../theme';
-import {getScene, localFrame} from '../data';
+import {getScene, localFrame, wordStart} from '../data';
 import {CardRow, SceneShell} from './SceneShell';
 
 /** 3. London: a big paper bank, a huge stack behind, and the Bank's own two bars on a museum pedestal. */
 export const LondonScene: React.FC = () => {
   const scene = getScene('london');
-  const twoBarsAt = localFrame(scene, scene.phrases[4].start);
+  const twoBarsAt = localFrame(scene, wordStart(scene, 'سبيكتين'));
   return (
     <SceneShell
       scene={scene}

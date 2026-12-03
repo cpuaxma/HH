@@ -77,29 +77,39 @@ const PhraseBox: React.FC<{scene: SceneTiming; phrase: Phrase; isLast: boolean}>
   // stays fully visible until the next phrase begins, then fades while the next one rises in
   const style = useFadeRise(start, isLast ? undefined : end, 6);
   const words = phrase.words;
+  // Max 2 lines: each line is a no-wrap row (breaks come from script-source.json " / ").
+  const lines: {w: Phrase['words'][number]; i: number}[][] = [[]];
+  words.forEach((w, i) => (w.br && lines[lines.length - 1].length ? lines.push([{w, i}]) : lines[lines.length - 1].push({w, i})));
+  // Safety net: shrink the font a little if a line would be wider than the box.
+  const longest = Math.max(...lines.map((l) => l.reduce((n, {w}) => n + w.text.length + w.punct.length + 2, 0)));
+  const fontSize = Math.min(52, Math.floor((52 * 36) / longest)); // ~36 units fit at 52px
   return (
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, display: 'flex', justifyContent: 'center', ...style}}>
       <div
         style={{
           ...boxStyle,
-          maxWidth: 940,
+          maxWidth: 960,
           padding: '14px 26px 18px',
-          fontSize: 52,
+          fontSize,
           lineHeight: 1.42,
           fontWeight: 700,
           textAlign: 'center',
         }}
       >
-        {words.map((w, i) => {
-          const litFrom = localFrame(scene, w.start);
-          const next = words[i + 1];
-          const litTo = next ? localFrame(scene, next.start) : localFrame(scene, w.end) + 0.25 * FPS;
-          return (
-            <React.Fragment key={i}>
-              <KaraokeWord w={w} litFrom={litFrom} litTo={litTo} />{' '}
-            </React.Fragment>
-          );
-        })}
+        {lines.map((line, li) => (
+          <div key={li} style={{whiteSpace: 'nowrap'}}>
+            {line.map(({w, i}) => {
+              const litFrom = localFrame(scene, w.start);
+              const next = words[i + 1];
+              const litTo = next ? localFrame(scene, next.start) : localFrame(scene, w.end) + 0.25 * FPS;
+              return (
+                <React.Fragment key={i}>
+                  <KaraokeWord w={w} litFrom={litFrom} litTo={litTo} />{' '}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        ))}
       </div>
     </div>
   );

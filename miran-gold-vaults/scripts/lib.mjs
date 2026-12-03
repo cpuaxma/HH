@@ -23,7 +23,8 @@ export const RULES = {
   maxTotalSeconds: 60.0,
   firstVoiceLeadSeconds: 0.3, // hook: title lands first
   voiceLeadSeconds: 0.3, // other scenes: voice starts as the paper wipe settles
-  maxWordsPerPhrase: 8,
+  maxLines: 2,
+  maxWordsPerLine: 7,
 };
 
 /** Pauses (seconds) after punctuation: calm news-anchor delivery. */
@@ -51,7 +52,12 @@ export function tokenize(phrase, facts) {
   const re = /\[([^\]]+)\]([^\s]*)|\{([a-z_]+\.[a-z_]+)(?:\|([^}]+))?\}([^\s]*)|([^\s]+)/g;
   const out = [];
   let m;
+  let br = false;
   while ((m = re.exec(phrase))) {
+    if (m[6] === '/') {
+      br = true; // line break inside the subtitle card
+      continue;
+    }
     if (m[1]) {
       out.push({text: m[1], kind: 'latin', spoken: m[1], punct: m[2] || ''});
     } else if (m[3]) {
@@ -62,6 +68,10 @@ export function tokenize(phrase, facts) {
       const w = m[6];
       const pm = w.match(/^(.*?)((?:\.\.\.|…|[!؟?.،,])*)$/);
       out.push({text: pm[1], kind: 'word', spoken: pm[1], punct: pm[2] || ''});
+    }
+    if (br) {
+      out[out.length - 1].br = true;
+      br = false;
     }
   }
   return out;

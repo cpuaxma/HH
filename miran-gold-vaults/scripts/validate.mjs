@@ -43,8 +43,10 @@ for (const s of t.scenes) {
     const legibleEnd = i === s.phrases.length - 1 ? s.transitionOutStart : p.end;
     if (legibleEnd - p.start < RULES.minPhraseSeconds - EPS) fail(`${p.id}: on screen ${(legibleEnd - p.start).toFixed(2)}s < 2.5s`);
     if (p.end < p.voiceEnd - EPS) fail(`${p.id}: disappears before the voice finishes it`);
-    if (p.wordCount > RULES.maxWordsPerPhrase) fail(`${p.id}: ${p.wordCount} words > ${RULES.maxWordsPerPhrase}`);
-    if (p.wordCount < 5) notes.push(`${p.id}: ${p.wordCount} words (sentence boundary; held ${(legibleEnd - p.start).toFixed(1)}s)`);
+    const lines = [[]];
+    p.words.forEach((w) => (w.br ? lines.push([w]) : lines[lines.length - 1].push(w)));
+    if (lines.length > RULES.maxLines) fail(`${p.id}: ${lines.length} lines > ${RULES.maxLines}`);
+    lines.forEach((l, li) => l.length > RULES.maxWordsPerLine && fail(`${p.id} line ${li + 1}: ${l.length} words > ${RULES.maxWordsPerLine}`));
   });
   for (const c of s.cards) if (c.end - c.start < RULES.minCardSeconds - EPS) fail(`${s.id}: card ${c.fact} on screen ${(c.end - c.start).toFixed(2)}s < 3s`);
 }

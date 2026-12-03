@@ -3,7 +3,7 @@ import {interpolate, useCurrentFrame} from 'remotion';
 import {PaperStage} from '../components/Stage';
 import {NumberCard} from '../components/Text';
 import {COLORS, EASE} from '../theme';
-import {FPS, getScene, localFrame} from '../data';
+import {FPS, getScene, localFrame, wordStart} from '../data';
 import {CardRow, SceneShell} from './SceneShell';
 
 const STREET_Y = 676;
@@ -35,8 +35,8 @@ export const NewYorkScene: React.FC = () => {
   const frame = useCurrentFrame();
   const depthAt = localFrame(scene, scene.cards.find((c) => c.fact === 'nyfed.depth_ft')!.start);
   // the carts roll to the next compartment while "تُنقل السبائك ... من غرفة إلى أخرى" is spoken
-  const m0 = localFrame(scene, scene.phrases[4].start);
-  const m1 = localFrame(scene, scene.phrases[5].voiceEnd);
+  const m0 = localFrame(scene, wordStart(scene, 'وعندما'));
+  const m1 = localFrame(scene, scene.voiceEnd);
   const move = interpolate(frame, [m0, m1], [0, 1], {easing: EASE, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   return (

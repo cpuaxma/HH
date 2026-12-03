@@ -15,8 +15,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {ROOT, RULES, readJson, tokenize, ttsText, writeText, estimateWord, pauseAfter} from './lib.mjs';
-import {buildTimings, writeScript} from './build-timings.mjs';
+import {ROOT, RULES, readJson, tokenize, ttsText, estimateWord, pauseAfter} from './lib.mjs';
+import {buildTimings} from './build-timings.mjs';
+import {finalize, probe} from './voice-common.mjs';
 
 const MOCK = process.argv.includes('--mock');
 const KEY = process.env.ELEVENLABS_API_KEY;
@@ -37,7 +38,6 @@ const src = readJson('data/script-source.json');
 const phrases = src.scenes.flatMap((sc) => sc.phrases.map((raw, i) => ({id: `${sc.id}-${i + 1}`, tokens: tokenize(raw, facts)})));
 phrases.forEach((p) => (p.tts = ttsText(p.tokens)));
 
-const probe = (file) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString().trim());
 
 /** Character range of each token inside the TTS string (tokens joined by single spaces). */
 function tokenRanges(tokens) {
@@ -123,20 +123,10 @@ for (;;) {
   speed = Math.round((speed + 0.05) * 100) / 100;
 }
 
-// Mix every clip at its phrase start into one frame-0-aligned track.
-const all = timings.scenes.flatMap((s) => s.phrases);
-const args = ['-y', '-loglevel', 'error'];
-all.forEach((p) => args.push('-i', result.files[p.id]));
-const filters = all.map((p, i) => `[${i}:a]aresample=44100,adelay=${Math.round(p.voiceStart * 1000)}:all=1[a${i}]`);
-filters.push(`${all.map((_, i) => `[a${i}]`).join('')}amix=inputs=${all.length}:normalize=0,apad,atrim=0:${timings.totalSeconds.toFixed(3)},loudnorm=I=-16:TP=-1.5:LRA=9[out]`);
-args.push('-filter_complex', filters.join(';'), '-map', '[out]', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '192k', path.join(ROOT, MOCK ? 'assets/.voiceover-mock.mp3' : 'assets/voiceover.mp3'));
-execFileSync('ffmpeg', args);
-
 if (MOCK) {
+  finalize({timings, files: result.files, measured: result.measured, out: 'assets/.voiceover-mock.mp3', writeFiles: false});
   console.log('Mock OK: mixed assets/.voiceover-mock.mp3; timings.json left unchanged.');
 } else {
-  fs.writeFileSync(path.join(ROOT, 'data/voice-measured.json'), JSON.stringify(result.measured, null, 2) + '\n');
-  writeText('timings.json', JSON.stringify(timings, null, 2) + '\n');
-  writeScript(timings);
-  console.log(`Wrote assets/voiceover.mp3, data/voice-measured.json, timings.json (${timings.totalSeconds.toFixed(2)} s)`);
+  finalize({timings, files: result.files, measured: result.measured});
+  console.log(`Wrote assets/voiceover.mp3, data/voice-measured.json, timings.json, recording script (${timings.totalSeconds.toFixed(2)} s)`);
 }

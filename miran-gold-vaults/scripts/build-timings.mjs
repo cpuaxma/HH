@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {writeRecordingScript} from './recording-script.mjs';
 import {
   ROOT, RULES, FPS, readJson, writeText, tokenize, estimateWord, pauseAfter, displayText, ttsText, round, ceilFrame,
 } from './lib.mjs';
@@ -41,27 +42,29 @@ export function buildTimings({measured = loadMeasured(), paceScale = 1} = {}) {
       if (m && m.words.length !== tokens.length) {
         throw new Error(`${id}: measured ${m.words.length} words but script has ${tokens.length}. Re-run the voice-over.`);
       }
+      // a measured clip may begin with a little silence: shift it so the first word lands on the cue
       const start = cursor;
+      const clipStart = m?.lead ? start - m.lead : start;
       let t = start;
       const words = tokens.map((tok, wi) => {
         let ws, we;
         if (m) {
-          ws = start + m.words[wi].start;
-          we = start + m.words[wi].end;
+          ws = clipStart + m.words[wi].start;
+          we = clipStart + m.words[wi].end;
         } else {
           ws = t;
           we = t + estimateWord(tok.spoken) * paceScale;
           t = we + (wi < tokens.length - 1 ? pauseAfter(tok.punct) : 0);
         }
-        return {text: tok.text, kind: tok.kind, punct: tok.punct, ...(tok.fact ? {fact: tok.fact} : {}), start: ws, end: we};
+        return {text: tok.text, kind: tok.kind, punct: tok.punct, ...(tok.fact ? {fact: tok.fact} : {}), ...(tok.br ? {br: true} : {}), start: ws, end: we};
       });
-      const voiceEnd = m ? start + m.duration : words[words.length - 1].end;
+      const voiceEnd = m ? clipStart + m.duration : words[words.length - 1].end;
       const last = tokens[tokens.length - 1];
       const isSceneLast = pi === sc.phrases.length - 1;
       // Next phrase starts after a natural pause, but never before this one has had its 2.5 s.
       const naturalNext = voiceEnd + pauseAfter(last.punct);
       cursor = isSceneLast ? voiceEnd : Math.max(naturalNext, start + RULES.minPhraseSeconds);
-      return {id, text: displayText(tokens), tts: ttsText(tokens), wordCount: tokens.length, start, voiceStart: start, voiceEnd, words};
+      return {id, text: displayText(tokens), tts: ttsText(tokens), wordCount: tokens.length, lines: 1 + tokens.filter((t) => t.br).length, start, voiceStart: start, clipStart, voiceEnd, words};
     });
 
     const sceneVoiceEnd = phrases[phrases.length - 1].voiceEnd;
@@ -129,8 +132,8 @@ export function buildTimings({measured = loadMeasured(), paceScale = 1} = {}) {
 }
 
 /** Estimated mode: the slowest (calmest) pace whose timeline still fits under the limit. */
-export function fitTimings(target = RULES.maxTotalSeconds - 0.15) {
-  const measured = loadMeasured();
+export function fitTimings(target = RULES.maxTotalSeconds - 0.15, {ignoreMeasured = false} = {}) {
+  const measured = ignoreMeasured ? null : loadMeasured();
   if (measured) return buildTimings({measured});
   for (let p = 1; p >= 0.7; p = Math.round((p - 0.01) * 100) / 100) {
     const t = buildTimings({measured: null, paceScale: p});
@@ -159,6 +162,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const t = fitTimings();
   writeText('timings.json', JSON.stringify(t, null, 2) + '\n');
   writeScript(t);
+  writeRecordingScript(t);
   console.log(`timings.json (${t.source}, ${t.pace.wordsPerSecond.toFixed(2)} words/s): total ${t.totalSeconds.toFixed(2)} s, ${t.totalFrames} frames`);
   for (const s of t.scenes) {
     console.log(

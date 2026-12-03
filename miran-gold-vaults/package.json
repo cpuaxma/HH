@@ -10,7 +10,8 @@
     "voiceover": "node scripts/generate-voiceover.mjs",
     "validate": "node scripts/validate.mjs",
     "typecheck": "tsc --noEmit",
-    "render": "remotion render Master output/miran_gold_gold_vaults.mp4 --codec=h264 --crf=18 && node scripts/check-duration.mjs output/miran_gold_gold_vaults.mp4"
+    "render": "remotion render Master output/miran_gold_gold_vaults.mp4 --codec=h264 --crf=18 && node scripts/check-duration.mjs output/miran_gold_gold_vaults.mp4",
+    "fit-voiceover": "node scripts/fit-voiceover.mjs"
   },
   "dependencies": {
     "@fontsource/cairo": "^5.2.5",

@@ -3,7 +3,7 @@ import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {PaperStage} from '../components/Stage';
 import {FadeRise, boxStyle} from '../components/Text';
 import {COLORS, EASE} from '../theme';
-import {FPS, getScene, localFrame} from '../data';
+import {FPS, getScene, localFrame, wordStart} from '../data';
 import {SceneShell} from './SceneShell';
 
 const DOLLY = 960; // canvas px: from the skyline down to the vault (layers are 1080x2880)
@@ -13,8 +13,8 @@ export const HookScene: React.FC = () => {
   const scene = getScene('hook');
   const frame = useCurrentFrame();
   // dolly starts as "تحت شوارع نيويورك" is spoken and lands as the last sentence plays
-  const d0 = localFrame(scene, scene.phrases[1].start) - 0.2 * FPS;
-  const d1 = localFrame(scene, scene.phrases[2].start) + 1.6 * FPS;
+  const d0 = localFrame(scene, wordStart(scene, 'تقع')) - 0.2 * FPS;
+  const d1 = localFrame(scene, wordStart(scene, 'والبنك')) + 1.6 * FPS;
   const dolly = interpolate(frame, [d0, d1], [0, 1], {easing: EASE, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const dollyY = dolly * DOLLY;
   const glow = interpolate(frame, [d1 - 0.6 * FPS, d1 + 0.8 * FPS], [0, 1], {easing: EASE, extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});

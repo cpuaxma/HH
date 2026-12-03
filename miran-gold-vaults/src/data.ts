@@ -5,7 +5,7 @@ export const FPS = 30;
 export const W = 1080;
 export const H = 1920;
 
-export type Word = {text: string; kind: 'word' | 'number' | 'latin'; punct: string; fact?: string; start: number; end: number};
+export type Word = {text: string; kind: 'word' | 'number' | 'latin'; punct: string; fact?: string; br?: boolean; start: number; end: number};
 export type Phrase = {id: string; text: string; start: number; end: number; voiceStart: number; voiceEnd: number; words: Word[]};
 export type Card = {fact: string; start: number; end: number};
 export type SceneId = 'hook' | 'newyork' | 'london' | 'fortknox' | 'cta';
@@ -56,6 +56,13 @@ export const factSource = (group: string) => {
   const g = FACTS.facts[group];
   if (!g) throw new Error(`facts.json has no group ${group}`);
   return g.source;
+};
+
+/** Absolute start time of the first spoken word that begins with `prefix` (drives visual beats). */
+export const wordStart = (scene: SceneTiming, prefix: string) => {
+  const w = scene.phrases.flatMap((p) => p.words).find((x) => x.text.startsWith(prefix));
+  if (!w) throw new Error(`no word "${prefix}" in scene ${scene.id}`);
+  return w.start;
 };
 
 /** Absolute seconds -> frame inside a scene. */

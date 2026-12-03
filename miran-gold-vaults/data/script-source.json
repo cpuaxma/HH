@@ -1,14 +1,13 @@
 {
-  "_readme": "Voice-over source. Phrases are the subtitle units (3-8 words, max 2 lines). `{fact.key}` pulls the number from facts.json; `{fact.key|spoken}` adds the spoken Arabic form sent to TTS. `cards` pop a key-number card when that number is spoken. Run `npm run timings` after editing.",
+  "_readme": "Voice-over source. Each phrase is one subtitle card of at most 2 lines; ' / ' marks the line break. `{fact.key}` pulls the number from facts.json; `{fact.key|spoken}` adds how it is read aloud. `cards` pop a key-number card when that number is spoken. Run `npm run timings` after editing.",
   "scenes": [
     {
       "id": "hook",
       "label": "HOOK",
       "title": "أغرب الأماكن التي تخفي فيها الدول ذهبها",
       "phrases": [
-        "أكبر خزنة ذهب في العالم",
-        "تقع تحت شوارع نيويورك...",
-        "والبنك الذي يحرسها لا يملك منها سبيكة واحدة!"
+        "أكبر خزنة ذهب في العالم / تقع تحت شوارع نيويورك...",
+        "والبنك الذي يحرسها / لا يملك منها سبيكة واحدة!"
       ]
     },
     {
@@ -16,12 +15,12 @@
       "label": "NEW YORK",
       "fact": "nyfed",
       "phrases": [
-        "على عمق {nyfed.depth_ft|ثمانين} قدمًا، فوق صخور مانهاتن،",
+        "على عمق {nyfed.depth_ft|ثمانين} قدمًا، / فوق صخور مانهاتن،",
         "تقبع نحو {nyfed.bars|خمسمئة وسبعة آلاف} سبيكة،",
-        "أي ما يعادل {nyfed.metric_tons|ستة آلاف وثلاثمئة وواحدًا وثلاثين} طنًا من الذهب،",
-        "وجميعها مملوكة لدول وبنوك مركزية.",
-        "وعندما تسدد دولة مستحقاتها لدولة أخرى،",
-        "تُنقل السبائك ببساطة من غرفة إلى أخرى!"
+        "أي ما يعادل {nyfed.metric_tons|ستة آلاف وثلاثمئة وواحدًا وثلاثين} / طنًا من الذهب،",
+        "وجميعها مملوكة / لدول وبنوك مركزية.",
+        "وعندما تسدد دولة مستحقاتها / لدولة أخرى،",
+        "تُنقل السبائك ببساطة / من غرفة إلى أخرى!"
       ],
       "cards": [
         "nyfed.depth_ft",
@@ -34,11 +33,10 @@
       "label": "LONDON",
       "fact": "boe",
       "phrases": [
-        "وماذا عن لندن؟",
-        "يحرس بنك إنجلترا نحو {boe.bars|أربعمئة ألف} سبيكة،",
-        "وهو ثاني أكبر مخزن للذهب في العالم.",
-        "لكن المفاجأة أن البنك نفسه",
-        "لا يملك سوى سبيكتين فقط... معروضتين في المتحف!"
+        "وماذا عن لندن؟ يحرس بنك إنجلترا / نحو {boe.bars|أربعمئة ألف} سبيكة،",
+        "وهو ثاني أكبر مخزن / للذهب في العالم.",
+        "لكن المفاجأة أن البنك نفسه / لا يملك سوى سبيكتين فقط...",
+        "معروضتين في المتحف!"
       ],
       "cards": [
         "boe.bars"
@@ -49,11 +47,9 @@
       "label": "FORT KNOX",
       "fact": "fortknox",
       "phrases": [
-        "وماذا عن فورت نوكس؟",
-        "يضم {fortknox.million_oz|مئة وسبعة وأربعين} مليون أونصة من الذهب،",
+        "وماذا عن فورت نوكس؟ / يضم {fortknox.million_oz|مئة وسبعة وأربعين} مليون أونصة من الذهب،",
         "ولا يُسمح لأحد بدخوله.",
-        "وآخر مرة فُتح فيها لنواب وصحفيين",
-        "كانت عام {fortknox.last_visit_year|ألف وتسعمئة وأربعة وسبعين}!"
+        "وآخر مرة فُتح فيها لنواب وصحفيين / كانت عام {fortknox.last_visit_year|ألف وتسعمئة وأربعة وسبعين}!"
       ],
       "cards": [
         "fortknox.million_oz",
@@ -64,7 +60,7 @@
       "id": "cta",
       "label": "CTA",
       "phrases": [
-        "تابعونا على [Miran Gold] لتعرفوا كيف يتحرك الذهب...",
+        "تابعونا على [Miran Gold] / لتعرفوا كيف يتحرك الذهب...",
         "والرابط في نبذة الحساب."
       ]
     }
