@@ -1,15 +1,19 @@
-"""Edit decision list for the Muay Thai pad-work reel.
+"""Edit decision list for "POV: boxers biggest fear": kicks and teeps only.
 
-Everything the renderer and the audio builder need lives here: shots, time
-remaps (speed ramps), impacts and kick arcs. Nothing is written on screen.
+Every strike in this cut is a kick or a teep, verified frame by frame. No punches, no knees.
+The only words on screen are the title, "POV: boxers biggest fear".
 
-Time grid: 150 BPM, so one beat = 0.4 s = 12 frames at 30 fps. Every cut
-falls on a beat; impacts land on a beat or an 8th (0.2 s) as noted.
+Time grid: 150 BPM, so one beat = 0.4 s = 12 frames at 30 fps. Every cut falls on a
+beat; contacts land on a beat or an 8th (0.2 s).
 
-Each shot is a list of anchors (source_time, local_out_time). Between anchors
-the source plays at a constant rate (slope), so the slope IS the speed:
-1.0 = real time, 0.33 = 33% slow motion, 0 = freeze frame. Anchors are joined
-with a short eased blend (RAMP_EASE) so speed changes read as ramps, not jumps.
+Each shot is a list of anchors (source_time, local_out_time). Between anchors the source
+plays at a constant rate (slope), so the slope IS the speed: 1.0 = real time,
+0.3 = 30% slow motion, 0 = freeze frame. Anchors are joined with a short eased blend
+(RAMP_EASE) so speed changes read as ramps, not jumps.
+
+Every impact gets a pose-tracked kick trail (ribbon from the foot plus the shin's sweep),
+a shockwave ripple at the contact point, a zoom blur and a short chromatic split. Slow-motion
+stretches around contact also get leg afterimages (ghost echoes).
 
 Clip A = outdoor ring, handheld, 720x1280 @ 60 fps (ac908166...mov)
 Clip B = indoor gym, static wide, 478x850 @ 24 fps (42715fec...mov)
@@ -18,50 +22,44 @@ Clip B = indoor gym, static wide, 478x850 @ 24 fps (42715fec...mov)
 FPS = 30
 W, H = 1080, 1920
 BEAT = 0.4
-RAMP_EASE = 0.06  # seconds of easing either side of a speed change
+RAMP_EASE = 0.06    # seconds of easing either side of a speed change
+TITLE = "POV: boxers biggest fear"
 
-# impact kinds: "heavy" = kicks/knees (shake + punch-in + bass hit),
-# "light" = punches (small punch-in + crack only)
-# No technique names or text are put on screen: the edit carries the reel.
+
+def showcase(id, clip, c, **kw):
+    """1.6 s slow-motion kick: full speed into the chamber, 30% through contact, easing back out.
+    Contact lands on the second beat (local 0.8)."""
+    return dict(id=id, clip=clip, dur=1.6,
+                anchors=[(c - 0.40, 0.0), (c - 0.12, 0.4), (c, 0.8), (c + 0.12, 1.2), (c + 0.30, 1.6)],
+                impacts=[(c, "heavy")], **kw)
+
+
+def montage(id, clip, c, start=None):
+    """0.8 s full-speed kick, contact on the first beat. `start` trims a lead-in that would show a punch."""
+    s = c - 0.40 if start is None else start
+    return dict(id=id, clip=clip, dur=0.8, anchors=[(s, 0.0), (c, 0.4), (c + 0.40, 0.8)], impacts=[(c, "heavy")])
+
 
 SHOTS = [
-    # 1. Hook: the hardest kick, slow motion with a traced arc and a sound hit, then a smash cut
-    dict(id="hook", clip="A", dur=2.0,
-         anchors=[(9.17, 0.0), (9.30, 0.4), (9.56, 1.2), (9.80, 2.0)],
-         impacts=[(9.30, "heavy", None)],
-         arc=dict(t0=9.02, t1=9.34)),
+    # Hook: the hardest kick in slow motion. The title builds word by word and "fear" lands on contact.
+    dict(id="hook", clip="A", dur=2.4,
+         anchors=[(9.02, 0.0), (9.30, 0.8), (9.50, 2.0), (9.62, 2.4)],
+         impacts=[(9.30, "heavy")]),
 
-    # 2. Smash cut to full speed on the drop: punches into a kick, kick slowed at contact
-    dict(id="a_combo1", clip="A", dur=2.0,
-         anchors=[(2.515, 0.0), (2.615, 0.1), (2.905, 0.4), (3.32, 0.8), (3.905, 1.4),
-                  (4.03, 1.75), (4.18, 2.0)],
-         impacts=[(2.615, "light", None), (2.905, "light", None), (3.32, "light", None),
-                  (3.905, "heavy", None)]),
+    # Showcase: one slow-motion kick per shot, alternating gyms
+    showcase("k_b1", "B", 3.23),
+    showcase("k_a1", "A", 3.905),
+    showcase("k_b2", "B", 10.78),
+    showcase("k_a2", "A", 14.88),
+    showcase("k_b3", "B", 25.40),
 
-    # 3. Hard cut to the indoor gym
-    dict(id="b_strike", clip="B", dur=1.6,
-         anchors=[(2.34, 0.0), (2.44, 0.1), (3.23, 0.8), (3.40, 1.25), (3.62, 1.6)],
-         impacts=[(2.44, "light", None), (3.23, "heavy", None)]),
-
-    # 4. Punch into a kick, with a traced kick arc
-    dict(id="a_combo2", clip="A", dur=2.4,
-         anchors=[(13.40, 0.0), (13.58, 0.2), (14.295, 1.0), (14.88, 1.6), (15.02, 2.0), (15.26, 2.4)],
-         impacts=[(14.295, "light", None), (14.88, "heavy", None)],
-         arc=dict(t0=14.62, t1=14.92)),
-
-    # 5. Indoor kick, slow motion with arc
-    dict(id="b_kick_slow", clip="B", dur=1.2,
-         anchors=[(10.40, 0.0), (10.78, 0.4), (10.92, 0.8), (11.12, 1.2)],
-         impacts=[(10.78, "heavy", None)],
-         arc=dict(t0=10.50, t1=10.82)),
-
-    # 6. Best kick: 2-frame freeze at peak extension + white flash
-    dict(id="freeze", clip="A", dur=1.6,
-         anchors=[(11.95, 0.0), (12.22, 0.28), (12.32, 0.6), (12.32, 0.6667), (12.48, 1.1), (12.80, 1.6)],
-         impacts=[(12.32, "heavy", None)],
+    # The cleanest kick: 2-frame freeze at full extension with one white flash
+    dict(id="freeze", clip="A", dur=2.0,
+         anchors=[(11.95, 0.0), (12.22, 0.28), (12.32, 0.6), (12.32, 0.6667), (12.48, 1.2), (12.80, 2.0)],
+         impacts=[(12.32, "heavy")],
          freeze=(0.6, 0.6667)),
 
-    # 7. Split screen: outdoor ring (top) vs indoor gym (bottom), kicks land on the same frame
+    # Split screen: outdoor ring (top) and indoor gym (bottom) land kicks on the same frame
     dict(id="split", clip="split", dur=2.4,
          top=dict(clip="A", parts=[
              [(20.42, 0.0), (20.82, 0.4), (20.95, 0.8), (21.20, 1.2)],
@@ -69,60 +67,79 @@ SHOTS = [
          bottom=dict(clip="B", parts=[
              [(16.00, 0.0), (16.385, 0.4), (16.52, 0.8), (16.75, 1.2)],
              [(37.64, 1.2), (38.025, 1.6), (38.16, 2.0), (38.40, 2.4)]]),
-         impacts_local=[(0.4, "heavy", None), (0.4, "heavy", None), (1.6, "heavy", None), (1.6, "heavy", None)]),
+         impacts_local=[(0.4, "heavy"), (1.6, "heavy")]),
 
-    # 8. Kick into the kick shield, slow at contact
-    dict(id="a_kick_slow", clip="A", dur=1.2,
-         anchors=[(16.87, 0.0), (17.27, 0.4), (17.40, 0.75), (17.62, 1.2)],
-         impacts=[(17.27, "heavy", None)]),
+    # Montage: full speed, one kick per beat-pair, switching gyms
+    montage("m_b1", "B", 13.76, start=13.50),   # starts after the punch at 13.43
+    montage("m_a1", "A", 17.27),
+    montage("m_b2", "B", 29.225),
+    montage("m_a2", "A", 1.19),
+    montage("m_b3", "B", 30.93),
+    montage("m_b4", "B", 32.28, start=31.98),   # starts after the knee at 31.86
 
-    # 9. Indoor kick, slow at contact
-    dict(id="b_kick_slow2", clip="B", dur=1.2,
-         anchors=[(25.00, 0.0), (25.40, 0.4), (25.55, 0.8), (25.80, 1.2)],
-         impacts=[(25.40, "heavy", None)]),
+    # Finale: the low kick at the camera (the boxer's POV). Two stutter hits, then the full kick at 18%.
+    dict(id="fin1", clip="A", dur=0.4, zoom=1.10,
+         anchors=[(25.40, 0.0), (25.52, 0.2), (25.58, 0.4)], impacts=[(25.52, "heavy")]),
+    dict(id="fin2", clip="A", dur=0.4, zoom=1.32,
+         anchors=[(25.40, 0.0), (25.52, 0.2), (25.58, 0.4)], impacts=[(25.52, "heavy")]),
+    dict(id="fin3", clip="A", dur=2.4,
+         anchors=[(25.30, 0.0), (25.52, 1.2), (25.62, 1.8), (25.80, 2.4)],
+         impacts=[(25.52, "heavy")]),
 
-    # 10-19. Montage: full speed, cut on the beat, switching gyms
-    dict(id="m_a_kick", clip="A", dur=0.8,
-         anchors=[(0.79, 0.0), (1.19, 0.4), (1.59, 0.8)],
-         impacts=[(1.19, "heavy", None)]),
-    dict(id="m_b_kick", clip="B", dur=0.8,
-         anchors=[(13.36, 0.0), (13.76, 0.4), (14.16, 0.8)],
-         impacts=[(13.76, "heavy", None)]),
-    dict(id="m_a_punch", clip="A", dur=1.2,
-         anchors=[(18.66, 0.0), (18.86, 0.2), (19.395, 0.8), (19.80, 1.2)],
-         impacts=[(18.86, "light", None), (19.395, "light", None)]),
-    dict(id="m_b_punch1", clip="B", dur=0.8,
-         anchors=[(14.94, 0.0), (15.34, 0.4), (15.74, 0.8)],
-         impacts=[(15.34, "light", None)]),
-    dict(id="m_b_punch2", clip="B", dur=1.0,
-         anchors=[(21.455, 0.0), (21.655, 0.2), (22.34, 0.8), (22.54, 1.0)],
-         impacts=[(21.655, "light", None), (22.34, "light", None)]),
-    dict(id="m_a_strike", clip="A", dur=0.8,
-         anchors=[(23.515, 0.0), (23.915, 0.4), (24.30, 0.8)],
-         impacts=[(23.915, "heavy", None)]),
-    dict(id="m_b_punch3", clip="B", dur=1.4,
-         anchors=[(40.43, 0.0), (40.63, 0.2), (41.185, 0.8), (41.52, 1.2), (41.70, 1.4)],
-         impacts=[(40.63, "light", None), (41.185, "light", None), (41.52, "light", None)]),
-    dict(id="m_a_combo", clip="A", dur=1.4,
-         anchors=[(7.49, 0.0), (7.69, 0.2), (8.385, 0.8), (8.745, 1.2), (8.95, 1.4)],
-         impacts=[(7.69, "light", None), (8.385, "light", None), (8.745, "light", None)]),
-    dict(id="m_b_kick2", clip="B", dur=0.8,
-         anchors=[(28.825, 0.0), (29.225, 0.4), (29.62, 0.8)],
-         impacts=[(29.225, "heavy", None)]),
-    dict(id="m_b_kick3", clip="B", dur=1.0,
-         anchors=[(30.53, 0.0), (30.93, 0.4), (31.07, 0.8), (31.25, 1.0)],
-         impacts=[(30.93, "heavy", None)]),
-
-    # 20. Finale: low kick toward the camera, music drops out, slow motion on contact
-    dict(id="finale", clip="A", dur=2.4,
-         anchors=[(24.92, 0.0), (25.30, 0.4), (25.52, 0.8), (25.70, 1.3), (26.10, 2.0), (26.30, 2.4)],
-         impacts=[(25.52, "heavy", None), (26.10, "light", None)]),
-
-    # 21. Closer: the trainer's grin to camera in slow motion
+    # Closer: the fighter grins into the lens in slow motion
     dict(id="grin", clip="A", dur=2.4,
          anchors=[(26.80, 0.0), (27.10, 1.6), (27.32, 2.4)],
          impacts=[], ending=True),
 ]
+
+
+# Kicks pose estimation can't follow are placed by hand: source-pixel positions of the knee and
+# the front of the foot, read off the frames. The finale swings past the lens too blurred to track;
+# on Clip B (478 px wide, 24 fps) fast kicks smear across 1-2 frames and the tracker locks onto the
+# standing leg instead.
+MANUAL_TRACKS = {
+    ("A", 25.52): dict(t=[25.30, 25.34, 25.38, 25.42, 25.46, 25.50, 25.56],
+                       knee=[(480, 820), (470, 830), (452, 858), (440, 880), (420, 900), (380, 940), (340, 980)],
+                       toe=[(400, 1060), (360, 1030), (300, 930), (225, 845), (140, 860), (60, 960), (0, 1060)]),
+    ("B", 13.76): dict(t=[13.50, 13.583, 13.625, 13.667, 13.708, 13.75, 13.792],
+                       knee=[(252, 464), (279, 440), (258, 432), (264, 429), (261, 428), (264, 432), (264, 432)],
+                       toe=[(239, 500), (284, 474), (310, 452), (335, 426), (342, 445), (342, 452), (335, 466)]),
+    ("B", 16.385): dict(t=[16.125, 16.208, 16.25, 16.292, 16.333, 16.375, 16.417],
+                        knee=[(298, 483), (329, 478), (337, 469), (340, 455), (342, 440), (339, 432), (346, 432)],
+                        toe=[(271, 527), (281, 515), (300, 511), (373, 483), (377, 425), (380, 428), (383, 423)]),
+    ("B", 38.025): dict(t=[37.792, 37.833, 37.875, 37.917, 37.958, 38.0, 38.042],
+                        knee=[(329, 457), (333, 440), (334, 428), (337, 431), (345, 433), (338, 435), (339, 440)],
+                        toe=[(304, 493), (335, 455), (365, 425), (373, 422), (376, 424), (371, 431), (374, 444)]),
+    ("B", 29.225): dict(t=[28.958, 29.042, 29.083, 29.125, 29.167, 29.208, 29.25],
+                        knee=[(285, 518), (275, 490), (293, 468), (268, 455), (273, 456), (275, 451), (273, 456)],
+                        toe=[(279, 586), (289, 530), (309, 490), (300, 440), (287, 417), (286, 417), (287, 423)]),
+    ("B", 30.93): dict(t=[30.667, 30.75, 30.792, 30.833, 30.875, 30.917, 30.958],
+                       knee=[(316, 507), (309, 502), (322, 482), (315, 462), (311, 436), (304, 446), (302, 451)],
+                       toe=[(321, 558), (319, 553), (325, 538), (341, 502), (332, 431), (330, 421), (333, 426)]),
+    ("B", 32.28): dict(t=[32.042, 32.125, 32.167, 32.208, 32.25, 32.292, 32.333],
+                       knee=[(282, 503), (306, 481), (309, 467), (308, 449), (305, 435), (306, 440), (316, 440)],
+                       toe=[(273, 558), (301, 544), (329, 503), (362, 476), (337, 413), (342, 413), (347, 427)]),
+}
+
+
+def src_to_local(anchors, st):
+    """Source time -> local output time (piecewise linear through the anchors)."""
+    for (s0, l0), (s1, l1) in zip(anchors, anchors[1:]):
+        if s0 <= st <= s1 and s1 > s0:
+            return l0 + (st - s0) / (s1 - s0) * (l1 - l0)
+    raise ValueError(f"{st} not inside anchors")
+
+
+def split_kicks(shot):
+    """Per split half: list of (clip, source contact time, local out time)."""
+    out = {}
+    for key in ("top", "bottom"):
+        half = shot[key]; ks = []
+        for lt, _ in shot["impacts_local"]:
+            part = next(p for p in half["parts"] if p[0][1] - 1e-6 <= lt <= p[-1][1] + 1e-6)
+            ks.append((half["clip"], next(a[0] for a in part if abs(a[1] - lt) < 1e-6), lt))
+        out[key] = ks
+    return out
 
 
 def timeline():
@@ -131,28 +148,21 @@ def timeline():
     for s in SHOTS:
         s = dict(s, start=round(t, 4))
         if s["clip"] == "split":
-            for lt, kind, label in s["impacts_local"]:
-                impacts.append(dict(t=t + lt, kind=kind, label=label, shot=s["id"], clip="split"))
+            for lt, kind in s["impacts_local"]:
+                impacts.append(dict(t=t + lt, kind=kind, shot=s["id"], clip="split"))
         else:
-            src = [a[0] for a in s["anchors"]]
-            loc = [a[1] for a in s["anchors"]]
-            for st, kind, label in s["impacts"]:
-                # map source impact time -> local out time via anchors (piecewise linear)
-                for i in range(len(src) - 1):
-                    if src[i] <= st <= src[i + 1] and src[i + 1] > src[i]:
-                        lt = loc[i] + (st - src[i]) / (src[i + 1] - src[i]) * (loc[i + 1] - loc[i])
-                        break
-                impacts.append(dict(t=t + lt, kind=kind, label=label, shot=s["id"], clip=s["clip"], src=st))
+            for st, kind in s["impacts"]:
+                impacts.append(dict(t=t + src_to_local(s["anchors"], st), kind=kind, shot=s["id"], clip=s["clip"], src=st))
         out.append(s)
         t += s["dur"]
-    return out, impacts, t
+    return out, impacts, round(t, 4)
 
 
 if __name__ == "__main__":
     shots, impacts, total = timeline()
     for s in shots:
-        print(f"{s['start']:6.2f}  {s['id']:<12} {s['clip']:<6} {s['dur']:.1f}s")
+        print(f"{s['start']:6.2f}  {s['id']:<8} {s['clip']:<6} {s['dur']:.1f}s")
     print("impacts:")
     for i in impacts:
-        print(f"  {i['t']:6.3f} {i['kind']:<6} {i['shot']:<12} {i['label'] or ''}")
+        print(f"  {i['t']:6.3f} {i['shot']:<8} {i.get('src', '')}")
     print("total", total)

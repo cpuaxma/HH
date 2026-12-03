@@ -1,23 +1,25 @@
-# Muay Thai pad-work reel
+# POV: boxers biggest fear (Muay Thai kicks reel)
 
-A 30-second, 9:16 (1080×1920, 30 fps) Instagram Reel cut from two phone clips of pad work. Clip A is an outdoor ring, filmed handheld. Clip B is an indoor gym, filmed as a static wide shot at low resolution. The output is `muay_thai_reel.mp4`.
+A 25-second, 9:16 (1080×1920, 30 fps) Instagram Reel made only of kicks and teeps, cut from two phone clips of pad work. Clip A is an outdoor ring, filmed handheld. Clip B is an indoor gym, filmed as a static wide shot at low resolution. Every strike was checked frame by frame, and punches and knees are cut out. The output is `muay_thai_reel.mp4`.
 
-There is no text on screen. The reel runs on the cutting, the speed ramps and the sound.
+The only words on screen are the title, **"POV: boxers biggest fear"**.
 
-`TIMELINE.md` is the full timestamped edit: every cut, speed ramp, sound and reframe, with the exact source moments. It is generated from `edl.py`, so the two always match.
+`TIMELINE.md` is the full timestamped edit: every cut, speed ramp, kick, effect and sound, with the exact source moments. It is generated from `edl.py`, so the two always match.
 
 ## What it does
 
-- **Hook (0-2 s).** One of the hardest kicks plays in slow motion, with a traced kick arc and a sound hit. It smash-cuts into full speed on the beat drop.
-- **Cuts on the strike.** All 36 strikes land on the 150 BPM grid. Each cut, punch-in, shake and sound hit is keyed to the strike's contact frame.
-- **Speed ramps.** Heavy strikes run at full speed into contact, drop to 30-38% at contact, then snap back. Slow motion uses optical-flow frame interpolation.
-- **Freeze.** The cleanest kick freezes for two frames at full extension, with a single white-frame flash.
-- **Kick arcs.** Thin white lines trace the foot's path, tracked with pose estimation.
-- **Split screen.** The outdoor ring (top) and indoor gym (bottom) land kicks on the same frame.
-- **Clip B upscaling.** Clip B is upscaled 4x with Real-ESRGAN, then reframed by a virtual camera that follows both fighters and crops out the empty ceiling and floor.
-- **Grade.** Clip A gets warm daylight with boosted contrast. Clip B has its red cast removed and skin matched to Clip A, but keeps the red LED accents as mood.
-- **Sound.** An original phonk/Thai-percussion beat (synthesized, no stock music) is ducked under louder, punchier real pad cracks with sub-bass hits, over the gym's own ambience.
-- **Closer.** The trainer's grin to camera plays in slow motion and fades out.
+- **Hook (0-2.4 s).** One of the hardest kicks plays in slow motion. The title builds word by word, and "fear" slams in on the contact frame. The beat drops on the cut at 2.40.
+- **Kick trails.** Every kick draws a glowing ribbon from the front of the foot: tapered, with a white-hot core and a red glow, over a translucent sweep of the shin. Trails come from pose tracking, plus hand-placed paths for the seven kicks the tracker can't follow.
+- **Afterimages.** In slow motion, ghost copies of the kicking leg trail behind it.
+- **Contact hits.** On each contact frame: a shockwave ripple with a thin ring, a zoom blur, a chromatic split, a punch-in and shake.
+- **Showcase.** Five slow-motion kicks (30% at contact) alternate between the two gyms.
+- **Freeze.** The cleanest kick freezes for two frames at full extension, with the reel's only white flash.
+- **Split screen.** The two gyms land kicks on the same frame.
+- **Montage.** Six kicks at full speed, one every 0.8 s.
+- **Finale.** The beat cuts out. The low kick at the camera (the boxer's POV) hits twice as a stutter, then plays in full at 18%. The beat comes back on contact.
+- **Closer.** The fighter grins into the lens in slow motion and fades out.
+- **Clip B upscaling and grade.** Clip B is upscaled 4x with Real-ESRGAN and reframed by a virtual camera. Clip A gets warm daylight with boosted contrast. Clip B has its red cast removed but keeps its red LEDs.
+- **Sound.** An original phonk/Thai-percussion beat (synthesized, no stock music) is ducked under louder real pad cracks, with sub hits, whooshes under the trails and the gym's own ambience.
 
 ## Rebuild
 
@@ -35,8 +37,8 @@ curl -L -o $W/models/yolov8s-pose.onnx https://huggingface.co/mobilint/YOLOv8s-p
 curl -L -o $W/models/realesr-general-x4v3.onnx https://huggingface.co/thisismert/real-esrgan-onnx/resolve/main/onnx/realesr-general-x4v3.onnx
 
 python3 analyze.py $W                  # pose for both clips + Clip A camera motion   (~6 min)
-python3 upscale.py $W 2                # Real-ESRGAN on the 286 Clip B frames used    (~15 min)
-python3 render.py  $W video $W/v.mp4 4 # picture                                      (~10 min, 4 cores)
+python3 upscale.py $W 2                # Real-ESRGAN on the ~200 Clip B frames used   (~15 min)
+python3 render.py  $W video $W/v.mp4 4 # picture (first run also runs pose on the upscaled Clip B frames)
 python3 audio.py   $W $W/mix.wav       # soundtrack                                   (seconds)
 ffmpeg -i $W/mix.wav -af "loudnorm=I=-13:TP=-2:LRA=7,alimiter=limit=0.75:level=disabled" -ar 48000 $W/mix_master.wav
 ffmpeg -i $W/v.mp4 -i $W/mix_master.wav -map 0:v -map 1:a -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p \
@@ -48,10 +50,13 @@ python3 make_timeline.py               # refresh TIMELINE.md
 
 ## Editing
 
-- **Cuts, ramps and strikes:** `SHOTS` in `edl.py`. Each shot is a list of `(source_time, reel_time)` anchors. The slope between two anchors is the playback speed. A repeated source time is a freeze. Impacts are given in source time with a weight: `heavy` gets a shake, a bigger punch-in and a sub hit; `light` gets a small punch-in. Their reel times are derived from the anchors.
-- **Look:** in `render.py`, `ACCENT` is the split-screen divider color. `LUT_A` and `LUT_B` hold the per-clip channel gains and contrast. `grade()` holds Clip B's red-accent mask.
-- **Music:** in `audio.py`, the bar patterns in `music()` (`kick_bar`, `bass_bar`, `bell_bar`) set the beat. Mix levels are at the bottom of the file.
+- **Cuts, ramps and kicks:** `SHOTS` in `edl.py`. Each shot is a list of `(source_time, reel_time)` anchors. The slope between two anchors is the playback speed, and a repeated source time is a freeze. `showcase()` and `montage()` build the standard slow and full-speed kick shots. Each kick's contact is given in source time, and its reel time is derived from the anchors.
+- **Title:** `TITLE` in `edl.py`. Its size, position and word timing are `TITLE_W`, `TITLE_Y` and `REVEAL` in `render.py`. The font is in `fonts/`.
+- **Trails:** `COMET` (trail length), `draw_trail()` (look) and `ghosts()` (afterimages), all in `render.py`. To fix a trail that follows the wrong leg, add a hand-placed path to `MANUAL_TRACKS` in `edl.py`.
+- **Contact effects:** `shockwave()`, `zoom_blur()`, `chroma()` and `impact_fx()` (punch-in and shake), in `render.py`.
+- **Look:** `ACCENT` (the red used for the trails, rings, divider and "POV:"), plus `LUT_A`, `LUT_B` and `grade()`.
+- **Music:** the bar patterns in `music()` in `audio.py`. Mix levels are at the bottom of the file.
 
 ## Notes
 
-Real-ESRGAN (BSD-3) and YOLOv8-pose (AGPL-3.0) are used as tools only. No model weights are committed.
+Real-ESRGAN (BSD-3) and YOLOv8-pose (AGPL-3.0) are used as tools only. No model weights are committed. `fonts/InterDisplay-ExtraBold.otf` is Inter, under the SIL Open Font License 1.1.

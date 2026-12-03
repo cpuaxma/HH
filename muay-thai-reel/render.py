@@ -324,109 +324,385 @@ def render_view(cl, ts, speed, cx, cy, cw, out_w, out_h, fx):
     return img, M_src
 
 
-# ----------------------------------------------------------------------------- kick arcs (pose-tracked ankle path)
+# ----------------------------------------------------------------------------- kicking-leg tracking (pose)
+
+LEAD, TAIL = 0.36, 0.06       # tracked window around each contact (source seconds)
+COMET = 0.24                  # how much of the foot's path the trail shows at once (source seconds)
+SIDE = {0: (11, 13, 15), 1: (12, 14, 16)}   # COCO hip, knee, ankle: left, right
+
+
+def dets_at(cl, f):
+    """Pose detections at source frame f, in source pixel coords. Clip B runs pose on the
+    Real-ESRGAN frames (the native 478 px frames are too small for reliable ankles), cached on disk."""
+    f = int(np.clip(f, 0, cl.n - 1))
+    if cl.name == "A":
+        return cl.pose[min(f, len(cl.pose) - 1)]
+    path = f"{WD}/cache/pose_Bup/{f:05d}.npy"
+    if os.path.exists(path):
+        return np.load(path)
+    import analyze
+    d = analyze.pose(cl._read(f))
+    d = np.array(d, np.float64).reshape(-1, 56)
+    d[:, [0, 2]] /= 4; d[:, [1, 3]] = d[:, [1, 3]] / 4 + BAND_Y0
+    k = d[:, 5:].reshape(-1, 17, 3); k[:, :, 0] /= 4; k[:, :, 1] = k[:, :, 1] / 4 + BAND_Y0
+    d[:, 5:] = k.reshape(-1, 51)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    np.save(path + ".tmp.npy", d); os.replace(path + ".tmp.npy", path)
+    return d
+
+
+def _center(d):
+    return np.array([(d[0] + d[2]) / 2, (d[1] + d[3]) / 2])
+
 
 @functools.lru_cache(maxsize=None)
-def arc_track(clip_name, t0, t1):
-    """Source-space points (t, x, y) of the kicking ankle between t0 and t1, tracked back from contact."""
+def leg_track(clip_name, c):
+    """Kicking leg around contact c: (times, P) with P[n, 3, 2] = hip, knee, ankle in source coords.
+    The kicking leg is the one whose ankle is raised highest (relative to body height) at contact."""
+    for (mc, mt), spec in edl.MANUAL_TRACKS.items():
+        if mc == clip_name and abs(mt - c) < 1e-6:
+            return manual_track(spec)
     cl = clip(clip_name)
-    f1 = int(round(t1 * cl.fps)); f0 = int(round(t0 * cl.fps))
+    fc = int(round(c * cl.fps))
     best = None
-    for p in cl.persons(t1):
-        k = p[5:].reshape(17, 3)
-        for j in (15, 16):
-            rel = (p[3] - k[j, 1]) / (p[3] - p[1])
-            if best is None or rel > best[0]:
-                best = (rel, j, p)
+    for f in (fc - 1, fc, fc + 1):
+        for d in dets_at(cl, f):
+            hgt = d[3] - d[1]
+            if hgt < (300 if cl.name == "A" else 120):
+                continue
+            k = d[5:].reshape(17, 3)
+            for side, (h, kn, an) in SIDE.items():
+                if k[an, 2] < 0.25 or k[kn, 2] < 0.25:
+                    continue
+                rel = (d[3] - k[an, 1]) / hgt
+                if best is None or rel > best[0]:
+                    best = (rel, side, f, d)
     if best is None:
-        return []
-    _, j, p = best
-    if clip_name == "B":
-        return arc_track_upscaled(t0, t1, j, p)
-    k = p[5:].reshape(17, 3)
-    pts = [(f1 / cl.fps, float(k[j, 0]), float(k[j, 1]))]
-    pc = np.array([(p[0] + p[2]) / 2, (p[1] + p[3]) / 2])
-    for f in range(f1 - 1, f0 - 1, -1):
-        ps = cl.pose[f]
-        if not len(ps):
-            continue
-        q = min(ps, key=lambda d: np.hypot((d[0] + d[2]) / 2 - pc[0], (d[1] + d[3]) / 2 - pc[1]))
-        pc = np.array([(q[0] + q[2]) / 2, (q[1] + q[3]) / 2])
-        kk = q[5:].reshape(17, 3)
-        if kk[j, 2] < 0.3:  # low confidence: skip, the spline bridges it
-            continue
-        pts.append((f / cl.fps, float(kk[j, 0]), float(kk[j, 1])))
-    pts = pts[::-1]
-    while len(pts) > 4 and np.hypot(pts[1][1] - pts[0][1], pts[1][2] - pts[0][2]) < 4:
-        pts.pop(0)
-    if len(pts) < 4:
-        return pts
-    arr = np.array(pts)
-    arr[:, 1] = gaussian_filter1d(arr[:, 1], 1.0, mode="nearest")
-    arr[:, 2] = gaussian_filter1d(arr[:, 2], 1.0, mode="nearest")
-    # densify with Catmull-Rom so the line is smooth at 1080p
-    dense = []
-    P = np.vstack([arr[0], arr, arr[-1]])
-    for i in range(1, len(P) - 2):
-        for u in np.linspace(0, 1, 8, endpoint=False):
-            p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
-            dense.append(0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3))
-    dense.append(arr[-1])
-    return [tuple(d) for d in dense]
+        return None
+    _, side, f_best, d0 = best
+    joints = SIDE[side]
+    f0, f1 = int(round((c - LEAD) * cl.fps)), int(round((c + TAIL) * cl.fps))
+    rows = {}
+    for direction in (-1, 1):
+        pc = _center(d0)
+        f = f_best
+        while f0 <= f <= f1:
+            ds = dets_at(cl, f)
+            if len(ds):
+                q = min(ds, key=lambda d: np.linalg.norm(_center(d) - pc))
+                if np.linalg.norm(_center(q) - pc) < 0.6 * (d0[3] - d0[1]):
+                    pc = _center(q)
+                    k = q[5:].reshape(17, 3)
+                    rows[f] = [(k[j, 0], k[j, 1]) if k[j, 2] > 0.25 else (np.nan, np.nan) for j in joints]
+            f += direction
+    fs = np.arange(f0, f1 + 1)
+    P = np.full((len(fs), 3, 2), np.nan)
+    for i, f in enumerate(fs):
+        if f in rows:
+            P[i] = rows[f]
+    ts = fs / cl.fps
+    for j in range(3):
+        for a in range(2):
+            v = P[:, j, a]; ok = ~np.isnan(v)
+            if ok.sum() < 5:
+                return None
+            P[:, j, a] = robust_curve(ts, v, ok)
+    return ts, P
 
 
-def arc_track_upscaled(t0, t1, j, p_contact):
-    """Clip B is too small for reliable ankles: re-run pose on the AI-upscaled band for the kick window."""
-    import analyze
-    cl = clip("B")
-    pts = []
-    pc = np.array([(p_contact[0] + p_contact[2]) / 2, (p_contact[1] + p_contact[3]) / 2])
-    for f in range(int(round(t0 * cl.fps)), int(round(t1 * cl.fps)) + 1):
-        dets = analyze.pose(cl._read(f))
-        if not len(dets):
-            continue
-        dets = dets.copy()
-        dets[:, [0, 2]] /= 4; dets[:, [1, 3]] = dets[:, [1, 3]] / 4 + BAND_Y0
-        k = dets[:, 5:].reshape(-1, 17, 3); k[:, :, 0] /= 4; k[:, :, 1] = k[:, :, 1] / 4 + BAND_Y0
-        q = min(range(len(dets)), key=lambda i: np.hypot((dets[i, 0] + dets[i, 2]) / 2 - pc[0], (dets[i, 1] + dets[i, 3]) / 2 - pc[1]))
-        if k[q, j, 2] > 0.3:
-            pts.append((f / cl.fps, float(k[q, j, 0]), float(k[q, j, 1])))
-    if len(pts) < 3:
-        return pts
-    arr = np.array(pts)
-    dense = []
-    P = np.vstack([arr[0], arr, arr[-1]])
-    for i in range(1, len(P) - 2):
-        for u in np.linspace(0, 1, 10, endpoint=False):
-            p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
-            dense.append(0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3))
-    dense.append(arr[-1])
-    return [tuple(d) for d in dense]
+def robust_curve(t, v, ok, deg=3, iters=4):
+    """A kick's path is one smooth sweep: fit a cubic in time, dropping outliers (pose jitter,
+    left/right ankle swaps) by iterative reweighting, instead of following every noisy keypoint."""
+    u = (t - t.mean()) / (np.ptp(t) / 2 + 1e-9)
+    w = ok.astype(float)
+    for _ in range(iters):
+        c = np.polyfit(u[w > 0], v[w > 0], deg, w=w[w > 0])
+        r = np.abs(np.polyval(c, u) - v)
+        r[~ok] = 0
+        mad = np.median(r[ok]) * 1.4826 + 1.0
+        w = np.where(ok, np.clip(1 - (r / (3 * mad)) ** 2, 0, 1) ** 2, 0)
+        if (w > 0).sum() <= deg + 1:
+            break
+    return np.polyval(c, u)
 
 
-def draw_arc(img, pts, ts, M, fade):
-    vis = [p for p in pts if p[0] <= ts + 1e-6]
-    if len(vis) < 2 or fade <= 0.01:
-        return
-    xy = np.array([[p[1], p[2], 1.0] for p in vis]) @ M.T
-    xy = xy[:, :2]
-    n = len(xy)
-    glow = np.zeros_like(img); core = np.zeros(img.shape[:2], np.float32); gm = np.zeros(img.shape[:2], np.float32)
+def manual_track(spec):
+    """Hand-placed path for a kick pose estimation can't follow (the finale: a blurred leg
+    swinging out of frame past the lens). Positions were read off the source frames."""
+    t = np.array(spec["t"]); knee = np.array(spec["knee"], float); toe = np.array(spec["toe"], float)
+    tt = np.linspace(t[0], t[-1], 40)
+    knee = np.stack([np.interp(tt, t, knee[:, a]) for a in range(2)], 1)
+    toe = np.stack([np.interp(tt, t, toe[:, a]) for a in range(2)], 1)
+    ok = np.ones(len(tt), bool)
+    knee = gaussian_filter1d(knee, 2.0, axis=0, mode='nearest')
+    toe = gaussian_filter1d(toe, 2.0, axis=0, mode='nearest')
+    ankle = (toe + 0.22 * knee) / 1.22
+    P = np.stack([knee, knee, ankle], 1)   # no thigh: the afterimage mask follows the shin only
+    return tt, P
+
+
+def leg_at(track, t):
+    ts, P = track
+    return np.stack([[np.interp(t, ts, P[:, j, a]) for a in range(2)] for j in range(3)])
+
+
+def toe_of(leg):
+    """Point a little past the ankle along the shin: where the foot meets the pad."""
+    return leg[2] + 0.22 * (leg[2] - leg[1])
+
+
+def to_out(M, pts):
+    pts = np.asarray(pts, np.float64).reshape(-1, 2)
+    return (np.hstack([pts, np.ones((len(pts), 1))]) @ M.T)[:, :2]
+
+
+# ----------------------------------------------------------------------------- kick trail: glowing ribbon + shin sweep
+
+HOT = (96, 112, 255)        # BGR: the accent pushed toward white, for the ribbon's hot edge
+
+
+def screen(f, color, a):
+    c = np.array(color, np.float32)
+    return 255 - (255 - f) * (1 - a[..., None] * c / 255)
+
+
+def draw_trail(img, track, c, ts, M, fade):
+    """Ribbon trail from the foot (tapered, white-hot core in a red glow) plus a translucent sweep
+    of the shin. Shows the last COMET seconds of the path; after contact it holds and fades."""
+    if track is None or fade <= 0.01:
+        return img
+    t_end = min(ts, c + 0.03, track[0][-1])
+    t_beg = max(track[0][0], t_end - COMET)
+    if t_end - t_beg < 0.02:
+        return img
+    tt = np.linspace(t_beg, t_end, 56)
+    legs = np.array([leg_at(track, t) for t in tt])
+    toe = to_out(M, [toe_of(l) for l in legs]); knee = to_out(M, legs[:, 1])
+    shin = float(np.linalg.norm(toe[-1] - knee[-1]))
+    wmax = float(np.clip(0.22 * shin, 10, 40))
+    h, w = img.shape[:2]
+    glow = np.zeros((h, w), np.float32); hot = np.zeros((h, w), np.float32)
+    core = np.zeros((h, w), np.float32); sweep = np.zeros((h, w), np.float32)
+    n = len(tt)
     for i in range(1, n):
-        age = (i / n)
-        a = (0.15 + 0.85 * age ** 1.6) * fade
-        p0 = tuple(np.round(xy[i - 1] * 4).astype(int)); p1 = tuple(np.round(xy[i] * 4).astype(int))
-        cv2.line(core, p0, p1, a, 5, cv2.LINE_AA, shift=2)
-        cv2.line(gm, p0, p1, a * 0.55, 18, cv2.LINE_AA, shift=2)
-    gm = cv2.GaussianBlur(gm, (0, 0), 6)
-    head = tuple(np.round(xy[-1]).astype(int))
-    if ts <= vis[-1][0] + 0.02:
-        cv2.circle(core, head, 7, fade, -1, cv2.LINE_AA)
+        age = i / (n - 1)
+        q = np.array([knee[i - 1], toe[i - 1], toe[i], knee[i]]) * 4
+        cv2.fillConvexPoly(sweep, np.round(q).astype(np.int32), 0.26 * age ** 1.6, cv2.LINE_AA, shift=2)
+    for i in range(1, n):
+        age = i / (n - 1)
+        wi = wmax * (0.12 + 0.88 * age ** 1.3)
+        p0 = tuple(np.round(toe[i - 1] * 4).astype(int)); p1 = tuple(np.round(toe[i] * 4).astype(int))
+        cv2.line(glow, p0, p1, age ** 0.8, max(int(wi * 2.6), 2), cv2.LINE_AA, shift=2)
+        cv2.line(hot, p0, p1, age ** 1.1, max(int(wi), 2), cv2.LINE_AA, shift=2)
+        cv2.line(core, p0, p1, age ** 1.4, max(int(wi * 0.38), 1), cv2.LINE_AA, shift=2)
+    glow = cv2.GaussianBlur(glow, (0, 0), 9) * 0.95 * fade
+    hot = cv2.GaussianBlur(hot, (0, 0), 1.6) * 0.85 * fade
+    core = cv2.GaussianBlur(core, (0, 0), 0.8) * fade
+    sweep = cv2.GaussianBlur(sweep, (0, 0), 2.5) * fade
     f = img.astype(np.float32)
-    acc = np.array(ACCENT, np.float32); wht = np.array(WHITE, np.float32)
-    f = f * (1 - gm[..., None] * 0.6) + acc * gm[..., None] * 0.6
-    f = f * (1 - core[..., None]) + wht * core[..., None]
-    img[:] = np.clip(f, 0, 255).astype(np.uint8)
+    f = screen(f, ACCENT, np.clip(sweep * 1.6, 0, 1) * 0.55)
+    f = screen(f, ACCENT, np.clip(glow, 0, 1))
+    f = f * (1 - hot[..., None]) + np.array(HOT, np.float32) * hot[..., None]
+    f = f * (1 - core[..., None]) + np.array(WHITE, np.float32) * core[..., None]
+    return np.clip(f, 0, 255).astype(np.uint8)
+
+
+# ----------------------------------------------------------------------------- leg afterimages (slow motion only)
+
+def capsule_mask(h, w, segs, thick):
+    m = np.zeros((h, w), np.float32)
+    for p0, p1 in segs:
+        cv2.line(m, tuple(np.round(p0 * 4).astype(int)), tuple(np.round(p1 * 4).astype(int)), 1.0, max(int(thick), 2), cv2.LINE_AA, shift=2)
+    return m
+
+
+def ghosts(view, cl, track, c, ts, speed, frame_args):
+    """Afterimages of the kicking leg trailing behind it: earlier source frames, warped with the same
+    camera, kept only where they differ from the current frame inside the leg's path (so the
+    background never doubles), tinted toward the accent and faded with age."""
+    if track is None or speed > 0.75 or not (c - 0.30 <= ts <= c + 0.20):
+        return view
+    cx, cy, cw, out_w, out_h, fx = frame_args
+    z, dx, dy, rot = fx
+    step = 0.03 if cl.name == "A" else 0.042
+    h, w = view.shape[:2]
+    Mnow = source_to_out(cl, cl.frame_index(ts), cx, cy, cw, out_w, out_h, z, dx, dy, rot)
+    leg_now = to_out(Mnow, leg_at(track, ts))
+    shin = float(np.linalg.norm(toe_of(leg_now) - leg_now[1]))
+    thick = max(0.55 * shin, 24)
+    cur_mask = cv2.GaussianBlur(capsule_mask(h, w, [(leg_now[0], leg_now[1]), (leg_now[1], toe_of(leg_now))], thick * 0.9), (0, 0), 6)
+    out = view.astype(np.float32)
+    cur = view.astype(np.int16)
+    for k in (4, 3, 2, 1):
+        te = ts - k * step
+        if te < track[0][0]:
+            continue
+        idx = int(round(cl.frame_index(te)))
+        M = source_to_out(cl, idx, cx, cy, cw, out_w, out_h, z, dx, dy, rot) @ image_to_source(cl)
+        echo = cv2.warpAffine(cl._read(idx), M[:2], (out_w, out_h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        leg = to_out(Mnow, leg_at(track, te))
+        dom = capsule_mask(h, w, [(leg[0], leg[1]), (leg[1], toe_of(leg))], thick)
+        dom = cv2.GaussianBlur(dom, (0, 0), 7)
+        diff = np.abs(echo.astype(np.int16) - cur).max(2).astype(np.float32)
+        diff = cv2.GaussianBlur(diff, (0, 0), 2)
+        m = np.clip((diff - 22) / 30, 0, 1) * dom * (1 - np.clip(cur_mask * 1.3, 0, 1))
+        a = (0.62 - 0.12 * (k - 1)) * m
+        tint = echo.astype(np.float32) * 0.62 + np.array(ACCENT, np.float32) * 0.38 + 18
+        out = out * (1 - a[..., None]) + tint * a[..., None]
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+# ----------------------------------------------------------------------------- impact effects
+
+_GRID = {}
+
+def grid(h, w):
+    if (h, w) not in _GRID:
+        gx, gy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+        _GRID[(h, w)] = (gx, gy)
+    return _GRID[(h, w)]
+
+
+SHOCK_DUR = 0.42
+
+def shockwave(img, center, age):
+    """A ripple that pushes the picture outward from the contact point, with a thin ring on its crest."""
+    if not (0 <= age < SHOCK_DUR):
+        return img
+    u = age / SHOCK_DUR
+    h, w = img.shape[:2]
+    R = 24 + 460 * ease_out_expo(u * 0.9)
+    amp = 17 * (1 - u) ** 1.6
+    width = 34 + 30 * u
+    gx, gy = grid(h, w)
+    ddx, ddy = gx - np.float32(center[0]), gy - np.float32(center[1])
+    r = np.sqrt(ddx * ddx + ddy * ddy) + 1e-3
+    g = np.exp(-((r - R) / width) ** 2) * amp
+    out = cv2.remap(img, (gx - g * ddx / r).astype(np.float32), (gy - g * ddy / r).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    ring = np.exp(-((r - R) / 2.2) ** 2) * 0.55 * (1 - u) ** 2
+    halo = np.exp(-((r - R) / 12) ** 2) * 0.35 * (1 - u) ** 2
+    f = out.astype(np.float32)
+    f = screen(f, ACCENT, halo.astype(np.float32))
+    f = screen(f, WHITE, ring.astype(np.float32))
+    return np.clip(f, 0, 255).astype(np.uint8)
+
+
+def zoom_blur(img, center, strength):
+    """Radial blur out of the contact point for the first frames of an impact."""
+    if strength <= 0.01:
+        return img
+    acc = img.astype(np.float32)
+    n = 5
+    for j in range(1, n):
+        s = 1 + 0.009 * strength * j
+        M = np.array([[s, 0, center[0] * (1 - s)], [0, s, center[1] * (1 - s)]], np.float32)
+        acc += cv2.warpAffine(img, M, (img.shape[1], img.shape[0]), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return np.clip(acc / n, 0, 255).astype(np.uint8)
+
+
+def chroma(img, amt):
+    """Red and blue channels pulled apart radially by amt pixels at the frame edge."""
+    if amt < 0.3:
+        return img
+    h, w = img.shape[:2]
+    out = img.copy()
+    for ch, sgn in ((2, 1), (0, -1)):
+        s = 1 + sgn * amt / (w / 2)
+        M = np.array([[s, 0, w / 2 * (1 - s)], [0, s, h / 2 * (1 - s)]], np.float32)
+        out[..., ch] = cv2.warpAffine(img[..., ch], M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return out
+
+
+def impact_layer(img, kicks, t, ts, M):
+    """Trails and contact effects for one view. kicks: list of (clip, src_contact, out_contact, track)."""
+    for clip_name, c, t_imp, track in kicks:
+        age = t - t_imp
+        if age < -2.0 or age > 1.2:
+            continue
+        fade = 1.0 if age <= 0 else math.exp(-age / 0.42)
+        img = draw_trail(img, track, c, ts, M, fade)
+        if track is not None and 0 <= age < SHOCK_DUR:
+            ctr = to_out(M, toe_of(leg_at(track, c)))[0]
+            img = shockwave(img, ctr, age)
+            k = age * FPS
+            if k < 2:
+                img = zoom_blur(img, ctr, 1.0 - k / 2)
+    return img
+
+
+def chroma_amount(kicks, t):
+    a = 0.0
+    for _, _, t_imp, _ in kicks:
+        age = t - t_imp
+        if -0.5 / FPS <= age < 6 / FPS:
+            a = max(a, 9 * math.exp(-max(age, 0) * FPS / 2.0))
+    return a
+
+
+# ----------------------------------------------------------------------------- title: "POV: boxers biggest fear"
+
+FONT = os.path.join(HERE, "fonts", "InterDisplay-ExtraBold.otf")
+TITLE_Y = 330            # centre line, clear of the Reels header and the caption area
+TITLE_W = 880            # line width the font is sized to
+REVEAL = (0.05, 0.25, 0.45, 0.80)   # out times each word lands; "fear" lands on the hook's contact
+
+
+@functools.lru_cache(maxsize=1)
+def title_words():
+    """Each word as a premultiplied (BGR float, alpha) sprite plus its resting centre."""
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    words = edl.TITLE.split(" ")
+    size = 100
+    font = ImageFont.truetype(FONT, size)
+    space = font.getlength(" ")
+    total = sum(font.getlength(wd) for wd in words) + space * (len(words) - 1)
+    size = int(size * TITLE_W / total)
+    font = ImageFont.truetype(FONT, size)
+    space = font.getlength(" ")
+    total = sum(font.getlength(wd) for wd in words) + space * (len(words) - 1)
+    x = W / 2 - total / 2
+    out = []
+    for i, wd in enumerate(words):
+        wl = font.getlength(wd)
+        pad = 40
+        bbox = font.getbbox(wd)
+        sw, sh = int(wl) + 2 * pad, bbox[3] + 2 * pad
+        txt = Image.new("L", (sw, sh), 0)
+        ImageDraw.Draw(txt).text((pad, pad), wd, font=font, fill=255)
+        shadow = txt.filter(ImageFilter.GaussianBlur(10))
+        a_txt = np.asarray(txt, np.float32) / 255
+        a_sh = np.roll(np.asarray(shadow, np.float32) / 255, 5, axis=0) * 0.62
+        color = np.array(ACCENT if i == 0 else WHITE, np.float32)
+        alpha = a_txt + a_sh * (1 - a_txt)
+        rgb = a_txt[..., None] * color            # shadow is black: contributes alpha only
+        cy_glyph = pad + (bbox[1] + bbox[3]) / 2
+        cx = x + wl / 2
+        out.append(dict(rgb=rgb, alpha=alpha, anchor=(pad + wl / 2, cy_glyph), center=(cx, TITLE_Y)))
+        x += wl + space
+    return out
+
+
+def draw_title(img, t, shake):
+    for i, wd in enumerate(title_words()):
+        u = (t - REVEAL[i]) / 0.18
+        if u < 0:
+            continue
+        e = ease_out_expo(u)
+        big = 1.45 if i == len(REVEAL) - 1 else 1.22   # the last word slams in harder
+        s = big + (1 - big) * e
+        a = clamp01(u * 2.2)
+        cx = wd["center"][0] + 0.35 * shake[0]; cy = wd["center"][1] + 0.35 * shake[1] + 14 * (1 - e)
+        ax, ay = wd["anchor"]
+        M = np.array([[s, 0, cx - s * ax], [0, s, cy - s * ay]], np.float32)
+        rgb = cv2.warpAffine(wd["rgb"], M, (W, H), flags=cv2.INTER_LINEAR)
+        al = cv2.warpAffine(wd["alpha"], M, (W, H), flags=cv2.INTER_LINEAR) * a
+        x0, y0, x1, y1 = cv2.boundingRect((al > 0.002).astype(np.uint8)) if al.max() > 0.002 else (0, 0, 0, 0)
+        if x1 == 0:
+            continue
+        sl = (slice(y0, y0 + y1), slice(x0, x0 + x1))
+        f = img[sl].astype(np.float32)
+        img[sl] = np.clip(f * (1 - al[sl][..., None]) + rgb[sl] * a, 0, 255).astype(np.uint8)
+    return img
 
 
 # ----------------------------------------------------------------------------- main frame function
@@ -438,6 +714,12 @@ def shot_at(t):
     return SHOTS[-1]
 
 
+def shot_kicks(shot):
+    """(clip, source contact, out contact, leg track) for every kick in a single-view shot."""
+    return [(i["clip"], i["src"], i["t"], leg_track(i["clip"], i["src"]))
+            for i in IMPACTS if i["shot"] == shot["id"] and "src" in i]
+
+
 def render_frame(n):
     t = n / FPS
     shot = shot_at(t)
@@ -447,6 +729,8 @@ def render_frame(n):
 
     if shot["clip"] == "split":
         img = np.zeros((H, W, 3), np.uint8)
+        halves = []
+        sk = edl.split_kicks(shot)
         for key, y0, hh in (("top", 0, 958), ("bottom", 962, 958)):
             half = shot[key]; cl = clip(half["clip"])
             part = next((p for p in half["parts"] if p[0][1] - 1e-6 <= lt < p[-1][1] + 1e-6), half["parts"][-1])
@@ -454,10 +738,18 @@ def render_frame(n):
             ts = rm(lt)
             path = framing_path(shot["id"], key, W, hh)
             cx, cy, cw = path[fi_local]
-            view, _ = render_view(cl, ts, rm.speed(lt), cx, cy, cw, W, hh, fx)
+            kicks = [(cn, c, shot["start"] + klt, leg_track(cn, c)) for cn, c, klt in sk[key]
+                     if part[0][1] - 1e-6 <= klt <= part[-1][1] + 1e-6]
+            view, M = render_view(cl, ts, rm.speed(lt), cx, cy, cw, W, hh, fx)
+            for _, c, _, tr in kicks:
+                view = ghosts(view, cl, tr, c, ts, rm.speed(lt), (cx, cy, cw, W, hh, fx))
             img[y0:y0 + hh] = grade(view, cl.name)
+            halves.append((y0, hh, kicks, ts, M))
         img = finish(img)
+        for y0, hh, kicks, ts, M in halves:
+            img[y0:y0 + hh] = impact_layer(img[y0:y0 + hh].copy(), kicks, t, ts, M)
         img[958:962] = ACCENT
+        img = chroma(img, chroma_amount([k for h in halves for k in h[2]], t))
     else:
         cl = clip(shot["clip"])
         rm = Remap(shot["anchors"], shot.get("freeze"))
@@ -469,34 +761,23 @@ def render_frame(n):
             fx = (1.0 + 0.06 * ease_in_out(lt / shot["dur"]), 0, 0, 0)
             cx, cy, cw = 360, 640, 720 / 1.03
         view, M = render_view(cl, ts, rm.speed(lt), cx, cy, cw, W, H, fx)
-        img = grade(view, cl.name)
-        img = finish(img)
-        if "arc" in shot:
-            a = shot["arc"]
-            pts = arc_track(cl.name, a["t0"], a["t1"])
-            # after contact the trail lingers through the slow motion, then fades
-            fade = 1.0
-            if ts > a["t1"]:
-                # local time when ts crossed t1
-                lo, hi = 0.0, lt
-                for _ in range(30):
-                    mid = (lo + hi) / 2
-                    if rm(mid) < a["t1"]:
-                        lo = mid
-                    else:
-                        hi = mid
-                fade = math.exp(-(lt - hi) / 0.3)
-            draw_arc(img, pts, ts, M, fade)
+        kicks = shot_kicks(shot)
+        for _, c, _, tr in kicks:
+            view = ghosts(view, cl, tr, c, ts, rm.speed(lt), (cx, cy, cw, W, H, fx))
+        img = finish(grade(view, cl.name))
+        img = impact_layer(img, kicks, t, ts, M)
+        img = chroma(img, chroma_amount(kicks, t))
         if shot.get("freeze"):
             f0 = shot["freeze"][0]
             k = int(round((lt - f0) * FPS))
             if 0 <= k < 4:
                 a = (0.82, 0.45, 0.18, 0.06)[k]
-                img[:] = np.clip(img.astype(np.float32) * (1 - a) + 255 * a, 0, 255).astype(np.uint8)
-        if shot.get("ending"):  # short fade to black on the last frames
-            k = int(round((shot["dur"] - lt) * FPS))
-            if k < 8:
-                img[:] = (img.astype(np.float32) * (k / 8)).astype(np.uint8)
+                img = np.clip(img.astype(np.float32) * (1 - a) + 255 * a, 0, 255).astype(np.uint8)
+    img = draw_title(img, t, fx[1:3])
+    if shot.get("ending"):  # short fade to black on the last frames
+        k = int(round((shot["dur"] - lt) * FPS))
+        if k < 8:
+            img = (img.astype(np.float32) * (k / 8)).astype(np.uint8)
     return img
 
 

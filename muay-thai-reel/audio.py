@@ -14,7 +14,7 @@ WD, OUT = sys.argv[1], sys.argv[2]
 SHOTS, IMPACTS, TOTAL = edl.timeline()
 N = int((TOTAL + 0.6) * SR)
 STEP = edl.BEAT / 4          # 16th note = 0.1 s
-DROP = 2.0                   # beat drops on the smash cut out of the hook
+DROP = edl.SHOTS[0]["dur"]   # beat drops on the cut out of the hook
 rng = np.random.default_rng(42)
 
 
@@ -142,19 +142,22 @@ E1, G1, A1, B1, D1, C2, D2 = 41.20, 49.00, 55.00, 61.74, 36.71, 65.41, 73.42
 def music():
     m = np.zeros((N, 2)); drums = np.zeros((N, 2))
     # hook: sub drone + reverse-cymbal swell into the drop
-    d = bass808(E1, 2.0, drive=1.2) * 0.6
+    d = bass808(E1, DROP, drive=1.2) * 0.6
     add(m, d, 0.0, 0.5)
     add(m, riser(1.55), DROP - 1.55, 0.55)
-    # frame 1 must not be silent: an air swell straight into the hook kick at 0.40
-    add(m, riser(0.4, 1200, 9000), 0.0, 0.9)
+    # frame 1 must not be silent: an air swell straight into the hook kick at 0.80
+    add(m, riser(0.8, 1200, 9000), 0.0, 0.8)
     add(m, glong(70) * 0.8, 0.0, 0.7)
     add(m, hp(rng.standard_normal(int(0.6 * SR)), 5000) * np.linspace(0, 1, int(0.6 * SR)) ** 3 * 0.4, DROP - 0.6, 0.6)
 
-    finale = next(s for s in SHOTS if s["id"] == "finale")
+    fin1 = next(s for s in SHOTS if s["id"] == "fin1")
+    fin3 = next(s for s in SHOTS if s["id"] == "fin3")
+    finale = fin1
     grin = next(s for s in SHOTS if s["id"] == "grin")
     freeze = next(s for s in SHOTS if s["id"] == "freeze")
-    montage0 = next(s for s in SHOTS if s["id"] == "m_a_kick")["start"]
-    mute = (finale["start"] + 0.4, finale["start"] + 0.8)  # silence into the finale kick, back on contact
+    montage0 = next(s for s in SHOTS if s["id"].startswith("m_"))["start"]
+    fin_hit = next(i["t"] for i in IMPACTS if i["shot"] == "fin3")
+    mute = (fin1["start"], fin_hit)  # the beat drops out for the stutter hits and the slow approach, back on contact
     outro = grin["start"]
 
     bass_bar = [(0, E1, 6), (6, G1, 4), (10, E1, 4), (14, D1, 2)]
@@ -202,8 +205,8 @@ def music():
         x = np.linspace(0, 1, b - a)[:, None]
         mixw = np.clip(np.minimum(x / 0.15, (1 - x) / 0.25), 0, 1)
         buf[a:b] = seg * (1 - mixw) + muff * mixw
-    # finale: riser into the silence
-    add(m, riser(0.8, 500, 9000), finale["start"], 0.45)
+    # finale: riser through the silent slow approach into the kick at the lens
+    add(m, riser(fin_hit - fin3["start"], 300, 9000), fin3["start"], 0.5)
     # outro: fade the loop away over the grin
     fade_a = int((outro + 0.6) * SR)
     fade = np.ones(N); fade[fade_a:] = np.clip(1 - (np.arange(N - fade_a) / SR) / 1.8, 0, 1)
@@ -246,7 +249,7 @@ def synth_crack():
 def impacts(duck):
     fx = np.zeros((N, 2))
     ir = reverb_ir(1.4, 0.35)
-    slow_heavy = {"hook", "freeze", "finale", "a_combo1", "a_combo2", "b_kick_slow", "b_strike", "a_kick_slow", "b_kick_slow2", "split"}
+    slow_heavy = {s["id"] for s in SHOTS if s["id"].startswith("k_")} | {"hook", "freeze", "split", "fin3"}
     for imp in IMPACTS:
         t = imp["t"]; heavy = imp["kind"] == "heavy"
         clip = imp["clip"]
@@ -259,7 +262,6 @@ def impacts(duck):
                 part = next(p for p in half["parts"] if p[0][1] - 1e-6 <= lt <= p[-1][1] + 1e-6)
                 st = next(a[0] for a in part if abs(a[1] - lt) < 1e-6)
                 srcs.append((half["clip"], st))
-            srcs = srcs[: 1] if IMPACTS.index(imp) % 2 else srcs[1:]
         else:
             srcs = [(clip, imp["src"])]
         for c, st in srcs:
@@ -273,8 +275,10 @@ def impacts(duck):
                 tail = np.zeros((int(1.4 * SR), 2)); seg, off = pad_crack(srcs[0][0], srcs[0][1])
                 wet = np.stack([fftconvolve(seg, ir[:, 0])[: len(tail)], fftconvolve(seg, ir[:, 1])[: len(tail)]], 1)
                 fx[int((t - off) * SR): int((t - off) * SR) + len(wet)] += wet[: N - int((t - off) * SR)] * 0.25
-            if imp["shot"] in ("hook", "freeze", "finale"):
-                add(fx, boom(1.8, 55 if imp["shot"] != "finale" else 48), t, 0.55)
+            else:  # full-speed kicks: a short air whoosh under the trail
+                add(fx, whoosh(0.18), t - 0.18, 0.28)
+            if imp["shot"] in ("hook", "freeze", "fin3"):
+                add(fx, boom(1.8, 55 if imp["shot"] != "fin3" else 46), t, 0.55 if imp["shot"] != "fin3" else 0.7)
         # duck the music under every impact
         i = int(t * SR); a = int(0.008 * SR); r = int((0.26 if heavy else 0.16) * SR)
         depth = 0.55 if heavy else 0.32
