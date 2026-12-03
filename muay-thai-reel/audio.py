@@ -150,11 +150,11 @@ def music():
     add(m, glong(70) * 0.8, 0.0, 0.7)
     add(m, hp(rng.standard_normal(int(0.6 * SR)), 5000) * np.linspace(0, 1, int(0.6 * SR)) ** 3 * 0.4, DROP - 0.6, 0.6)
 
-    spin = next(s for s in SHOTS if s["id"] == "spin")
+    finale = next(s for s in SHOTS if s["id"] == "finale")
     grin = next(s for s in SHOTS if s["id"] == "grin")
     freeze = next(s for s in SHOTS if s["id"] == "freeze")
     montage0 = next(s for s in SHOTS if s["id"] == "m_a_kick")["start"]
-    mute = (spin["start"] + 0.4, spin["start"] + 0.8)      # silence for the spin, back on the backfist
+    mute = (finale["start"] + 0.4, finale["start"] + 0.8)  # silence into the finale kick, back on contact
     outro = grin["start"]
 
     bass_bar = [(0, E1, 6), (6, G1, 4), (10, E1, 4), (14, D1, 2)]
@@ -170,7 +170,7 @@ def music():
         if mute[0] - 1e-6 <= t < mute[1] - 1e-6:
             continue
         outro_mode = t >= outro
-        dense = montage0 <= t < spin["start"]
+        dense = montage0 <= t < finale["start"]
         # drums
         if st in kick_bar or (dense and st == 13):
             add(drums, kick(), t, 0.75 if not outro_mode else 0.5)
@@ -202,15 +202,12 @@ def music():
         x = np.linspace(0, 1, b - a)[:, None]
         mixw = np.clip(np.minimum(x / 0.15, (1 - x) / 0.25), 0, 1)
         buf[a:b] = seg * (1 - mixw) + muff * mixw
-    # spin: riser into the silence
-    add(m, riser(0.8, 500, 9000), spin["start"], 0.45)
-    # outro: fade the loop away under the CTA
-    fade_a = int((outro + 2.6) * SR)
-    fade = np.ones(N); fade[fade_a:] = np.clip(1 - (np.arange(N - fade_a) / SR) / 2.4, 0, 1)
-    out = (m + drums) * fade[:, None]
-    # final hit with the last line
-    add(out, boom(2.0, 52), outro + 0.4 + 0.8, 0.55)
-    return out
+    # finale: riser into the silence
+    add(m, riser(0.8, 500, 9000), finale["start"], 0.45)
+    # outro: fade the loop away over the grin
+    fade_a = int((outro + 0.6) * SR)
+    fade = np.ones(N); fade[fade_a:] = np.clip(1 - (np.arange(N - fade_a) / SR) / 1.8, 0, 1)
+    return (m + drums) * fade[:, None]
 
 # ----------------------------------------------------------------------------- impacts + ambience
 
@@ -249,9 +246,9 @@ def synth_crack():
 def impacts(duck):
     fx = np.zeros((N, 2))
     ir = reverb_ir(1.4, 0.35)
-    slow_heavy = {"hook", "freeze", "spin", "combo1", "combo2", "b_round", "b_knee", "bodykick", "teep", "split"}
+    slow_heavy = {"hook", "freeze", "finale", "a_combo1", "a_combo2", "b_kick_slow", "b_strike", "a_kick_slow", "b_kick_slow2", "split"}
     for imp in IMPACTS:
-        t = imp["t"]; heavy = imp["kind"] in ("kick", "knee", "teep")
+        t = imp["t"]; heavy = imp["kind"] == "heavy"
         clip = imp["clip"]
         if clip == "split":  # crack from both gyms, same frame
             sh = next(s for s in SHOTS if s["id"] == "split")
@@ -276,8 +273,8 @@ def impacts(duck):
                 tail = np.zeros((int(1.4 * SR), 2)); seg, off = pad_crack(srcs[0][0], srcs[0][1])
                 wet = np.stack([fftconvolve(seg, ir[:, 0])[: len(tail)], fftconvolve(seg, ir[:, 1])[: len(tail)]], 1)
                 fx[int((t - off) * SR): int((t - off) * SR) + len(wet)] += wet[: N - int((t - off) * SR)] * 0.25
-            if imp["shot"] in ("hook", "freeze", "spin"):
-                add(fx, boom(1.8, 55 if imp["shot"] != "spin" else 48), t, 0.55)
+            if imp["shot"] in ("hook", "freeze", "finale"):
+                add(fx, boom(1.8, 55 if imp["shot"] != "finale" else 48), t, 0.55)
         # duck the music under every impact
         i = int(t * SR); a = int(0.008 * SR); r = int((0.26 if heavy else 0.16) * SR)
         depth = 0.55 if heavy else 0.32
@@ -309,17 +306,10 @@ def ambience():
         v = np.interp(st * SR, np.arange(len(x)), x)
         spd = np.gradient(st) * SR
         g = np.clip((spd - 0.25) / 0.6, 0.12, 1.0)  # quieter when slowed
-        if s.get("ending"):
-            g = np.where(spd < 0.05, 0.0, g)       # freeze frame = room tone only (added below)
         seg = v * g
         # 6 ms fades at every cut so splices never click
         f = int(0.006 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
         out[a:b] += seg
-    # room tone under the freeze, from the clip's quietest moment
-    x = SRC["A"]; rt = x[int(28.2 * SR): int(28.9 * SR)]
-    grin = next(s for s in SHOTS if s["id"] == "grin")
-    for k in range(int(grin["dur"] / 0.6) + 1):
-        add_mono(out, rt * np.hanning(len(rt)) * 0.5, grin["start"] + 1.0 + k * 0.35)
     return out
 
 

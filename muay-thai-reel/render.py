@@ -9,7 +9,6 @@ analyze.py (pose + camera motion) and upscale.py (Real-ESRGAN Clip B band).
 """
 import sys, os, math, subprocess, functools
 import numpy as np, cv2
-from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import gaussian_filter1d
 import edl
 from remap import Remap
@@ -23,9 +22,6 @@ NFRAMES = int(round(TOTAL * FPS))
 
 ACCENT = (28, 38, 232)          # BGR of #E8261C, a red pulled from the pads and the LED strips
 WHITE = (234, 241, 244)         # warm off-white
-ANTON = f"{HERE}/fonts/Anton-Regular.ttf"
-INTER_BLACK = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
-INTER_SEMI = "/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf"
 
 # ----------------------------------------------------------------------------- easing
 
@@ -203,7 +199,7 @@ def impact_fx(t, shot_id):
         if dt < -0.5 / FPS or dt > 0.6:
             continue
         seen.add(imp["t"])
-        heavy = imp["kind"] in ("kick", "knee", "teep")
+        heavy = imp["kind"] == "heavy"
         amp_z = 0.065 if heavy else 0.022
         z += amp_z * math.exp(-max(dt, 0) / 0.14)
         if heavy:
@@ -328,126 +324,6 @@ def render_view(cl, ts, speed, cx, cy, cw, out_w, out_h, fx):
     return img, M_src
 
 
-# ----------------------------------------------------------------------------- text sprites
-
-@functools.lru_cache(maxsize=256)
-def font(path, size):
-    return ImageFont.truetype(path, size)
-
-@functools.lru_cache(maxsize=512)
-def text_sprite(text, path, size, color=WHITE, tracking=0, stroke=0, stroke_only=False, shadow=False):
-    """RGBA sprite (numpy, BGRA premultiplied-free) for a single line of text."""
-    f = font(path, size)
-    chars = list(text)
-    widths = [f.getlength(ch) for ch in chars]
-    tw = int(sum(widths) + tracking * (len(chars) - 1)) + 2 * stroke + 8
-    asc, desc = f.getmetrics()
-    th = asc + desc + 2 * stroke + 8
-    im = Image.new("RGBA", (max(tw, 1), th), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    x = stroke + 4
-    rgb = (color[2], color[1], color[0])
-    for ch, w_ in zip(chars, widths):
-        if stroke_only:
-            d.text((x, stroke + 4), ch, font=f, fill=(0, 0, 0, 0), stroke_width=stroke, stroke_fill=rgb + (255,))
-        else:
-            d.text((x, stroke + 4), ch, font=f, fill=rgb + (255,))
-        x += w_ + tracking
-    a = np.array(im)
-    if shadow:  # soft dark halo so small type holds up over bright, busy backgrounds
-        pad = max(6, size // 5)
-        a = np.pad(a, ((pad, pad), (pad, pad), (0, 0)))
-        sh = cv2.GaussianBlur(a[..., 3].astype(np.float32), (0, 0), max(2, size / 14)) * 0.55
-        sh = np.roll(sh, (max(1, size // 30), 0), axis=(0, 1))
-        al = a[..., 3].astype(np.float32) / 255
-        out_a = al + sh / 255 * (1 - al)
-        rgb = a[..., :3].astype(np.float32) * (al / np.maximum(out_a, 1e-6))[..., None]
-        a = np.dstack([np.clip(rgb, 0, 255), np.clip(out_a * 255, 0, 255)]).astype(np.uint8)
-    # crop to ink
-    ys, xs = np.where(a[..., 3] > 0)
-    if len(ys):
-        a = a[max(ys.min() - 2, 0):ys.max() + 3, max(xs.min() - 2, 0):xs.max() + 3]
-    return cv2.cvtColor(a, cv2.COLOR_RGBA2BGRA)
-
-
-def fit_size(text, path, width, tracking=0):
-    lo, hi = 10, 1200
-    while lo < hi:
-        mid = (lo + hi + 1) // 2
-        f = font(path, mid)
-        w_ = sum(f.getlength(c) for c in text) + tracking * (len(text) - 1)
-        if w_ <= width:
-            lo = mid
-        else:
-            hi = mid - 1
-    return lo
-
-
-def paste(dst, spr, cx, cy, scale=1.0, alpha=1.0, mask=None, anchor="center"):
-    """Alpha-composite sprite onto dst (in place). mask (HxW float, 1 = person) hides the sprite behind people."""
-    if alpha <= 0.003:
-        return
-    if abs(scale - 1) > 1e-3:
-        spr = cv2.resize(spr, (max(1, int(spr.shape[1] * scale)), max(1, int(spr.shape[0] * scale))), interpolation=cv2.INTER_LINEAR)
-    h, w = spr.shape[:2]
-    if anchor == "center":
-        x0, y0 = int(round(cx - w / 2)), int(round(cy - h / 2))
-    elif anchor == "left":
-        x0, y0 = int(round(cx)), int(round(cy - h / 2))
-    else:  # right
-        x0, y0 = int(round(cx - w)), int(round(cy - h / 2))
-    X0, Y0 = max(x0, 0), max(y0, 0); X1, Y1 = min(x0 + w, dst.shape[1]), min(y0 + h, dst.shape[0])
-    if X1 <= X0 or Y1 <= Y0:
-        return
-    s = spr[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0].astype(np.float32)
-    a = s[..., 3:4] / 255.0 * alpha
-    if mask is not None:
-        a = a * (1 - mask[Y0:Y1, X0:X1, None])
-    roi = dst[Y0:Y1, X0:X1].astype(np.float32)
-    dst[Y0:Y1, X0:X1] = np.clip(roi * (1 - a) + s[..., :3] * a, 0, 255).astype(np.uint8)
-
-
-def gradient(dst, y0, y1, strength, top_dark=True):
-    h = y1 - y0
-    g = np.linspace(strength, 0, h) if top_dark else np.linspace(0, strength, h)
-    roi = dst[y0:y1].astype(np.float32)
-    dst[y0:y1] = (roi * (1 - g[:, None, None])).astype(np.uint8)
-
-
-# ----------------------------------------------------------------------------- rotoscoping (U^2-Net human segmentation)
-
-_u2 = None
-
-def person_mask(img, cy):
-    """Soft person matte for the 1080-wide square around output row cy, refined with a guided filter."""
-    global _u2
-    import onnxruntime as ort
-    if _u2 is None:
-        so = ort.SessionOptions(); so.intra_op_num_threads = 2
-        _u2 = ort.InferenceSession(f"{WD}/models/u2net_human_seg.onnx", so, providers=["CPUExecutionProvider"])
-    side = W
-    y0 = int(np.clip(cy - side / 2, 0, H - side))
-    sq = img[y0:y0 + side]
-    x = cv2.resize(sq, (320, 320), interpolation=cv2.INTER_AREA)[:, :, ::-1].astype(np.float32) / 255.0
-    x = (x - [0.485, 0.456, 0.406]) / [0.229, 0.224, 0.225]
-    pred = _u2.run(None, {"input.1": x.transpose(2, 0, 1)[None].astype(np.float32)})[0][0, 0]
-    pred = (pred - pred.min()) / (pred.max() - pred.min() + 1e-8)
-    # guided filter at half resolution, guided by the frame itself, for crisp hair/limb edges
-    gs = 540
-    guide = cv2.cvtColor(cv2.resize(sq, (gs, gs), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
-    p = cv2.resize(pred.astype(np.float32), (gs, gs), interpolation=cv2.INTER_LINEAR)
-    r, eps = 5, 2e-3
-    mean = lambda z: cv2.boxFilter(z, -1, (2 * r + 1, 2 * r + 1))
-    mI, mp = mean(guide), mean(p)
-    a = (mean(guide * p) - mI * mp) / (mean(guide * guide) - mI * mI + eps)
-    b = mp - a * mI
-    q = mean(a) * guide + mean(b)
-    q = np.clip((q - 0.35) / 0.3, 0, 1)
-    full = np.zeros((H, W), np.float32)
-    full[y0:y0 + side] = cv2.resize(q, (side, side), interpolation=cv2.INTER_LINEAR)
-    return full
-
-
 # ----------------------------------------------------------------------------- kick arcs (pose-tracked ankle path)
 
 @functools.lru_cache(maxsize=None)
@@ -553,142 +429,6 @@ def draw_arc(img, pts, ts, M, fade):
     img[:] = np.clip(f, 0, 255).astype(np.uint8)
 
 
-# ----------------------------------------------------------------------------- overlays
-
-def counter_value(t):
-    return sum(1 for i in IMPACTS if i["shot"] != "hook" and i["t"] <= t + 1e-6)
-
-TOTAL_STRIKES = sum(1 for i in IMPACTS if i["shot"] != "hook")
-GRIN_START = next(s["start"] for s in SHOTS if s["id"] == "grin")
-
-
-def draw_counter(img, t):
-    if t < 2.0 or t > GRIN_START + 0.25:
-        return
-    a = clamp01((t - 2.0) / 0.15) * clamp01((GRIN_START + 0.25 - t) / 0.25)
-    n = counter_value(t)
-    last = max([i["t"] for i in IMPACTS if i["shot"] != "hook" and i["t"] <= t + 1e-6] or [-9])
-    pop = math.exp(-(t - last) / 0.09) if t - last < 0.5 else 0
-    xr, y = 1010, 205
-    paste(img, text_sprite("STRIKES", INTER_SEMI, 28, WHITE, tracking=5, shadow=True), xr, y, alpha=0.78 * a, anchor="right")
-    col = tuple(int(WHITE[c] + (ACCENT[c] - WHITE[c]) * min(1, pop * 1.2)) for c in range(3))
-    paste(img, text_sprite(f"{n:02d}", ANTON, 110, col, shadow=True), xr, y + 78, scale=1 + 0.22 * pop, alpha=a, anchor="right")
-    # round progress bar: one round, compressed into the edit
-    prog = clamp01((t - 2.0) / (GRIN_START - 2.0))
-    x0, x1, yb = 790, 1010, y + 150
-    ov = img.copy()
-    cv2.rectangle(ov, (x0, yb), (x1, yb + 4), (255, 255, 255), -1)
-    cv2.addWeighted(ov, 0.25 * a, img, 1 - 0.25 * a, 0, img)
-    cv2.rectangle(img, (x0, yb), (x0 + int((x1 - x0) * prog), yb + 4), ACCENT, -1)
-    paste(img, text_sprite("RD 1", INTER_SEMI, 24, WHITE, tracking=4, shadow=True), x0, yb + 26, alpha=0.7 * a, anchor="left")
-
-
-def draw_combo(img, shot, lt):
-    words = [(imp[0], imp[2]) for imp in shot.get("impacts", []) if imp[2]]
-    if not words:
-        return
-    # labelled impacts sit on anchors: use the anchor's reel time so the word lands on the contact frame
-    loc = []
-    for st, label in words:
-        lt0 = next(a[1] for a in shot["anchors"] if abs(a[0] - st) < 1e-6)
-        loc.append((lt0, label))
-    size = 58
-    sep = "  –  "
-    shown = [(lt0, lab) for lt0, lab in loc if lt >= lt0 - 0.5 / FPS]
-    if not shown:
-        return
-    fade = clamp01((shot["dur"] - lt) / 0.12)
-    x, y = 80, 1420
-    gap = font(INTER_BLACK, size).getlength("  ")
-    for k, (lt0, lab) in enumerate(shown):
-        p = ease_out_expo((lt - lt0 + 1 / FPS) / 0.16)
-        spr = text_sprite(lab, INTER_BLACK, size, WHITE, tracking=2, shadow=True)
-        dash = text_sprite("\u2013", INTER_BLACK, size, ACCENT, shadow=True)
-        if k > 0:
-            if x + 2 * gap + dash.shape[1] + spr.shape[1] > 1000:  # wrap the whole "- WORD" to the next line
-                x, y = 80, y + 80
-            else:
-                paste(img, dash, x + gap, y, alpha=fade * p, anchor="left")
-                x += 2 * gap + dash.shape[1]
-        sc = 1 + 0.35 * (1 - p)
-        paste(img, spr, x + spr.shape[1] * (1 - sc) / 2, y, scale=sc, alpha=fade * p, anchor="left")
-        x += spr.shape[1]
-
-
-def draw_hook_text(img, lt):
-    gradient(img, 0, 980, 0.55)
-    l1 = text_sprite("THIS IS WHAT", INTER_BLACK, 66, WHITE, tracking=6)
-    paste(img, l1, W / 2, 360, alpha=1.0)
-    if lt >= 0.4 - 0.5 / FPS:
-        p = ease_out_expo((lt - 0.4 + 1 / FPS) / 0.14)
-        big = text_sprite("1 ROUND", ANTON, fit_size("1 ROUND", ANTON, 900), WHITE)
-        paste(img, big, W / 2, 590, scale=1 + 0.45 * (1 - p), alpha=p)
-    if lt >= 0.8 - 0.5 / FPS:
-        p = ease_out_expo((lt - 0.8 + 1 / FPS) / 0.14)
-        l3 = text_sprite("LOOKS LIKE", INTER_BLACK, 66, WHITE, tracking=6)
-        paste(img, l3, W / 2, 820, scale=1 + 0.3 * (1 - p), alpha=p)
-
-
-def draw_keyword(img, shot, lt, mask, anchor_xy):
-    kw = shot["keyword"]
-    if lt < kw["t_in"]:
-        return
-    lines = kw["text"]
-    width = 900
-    size = min(fit_size(l, ANTON, width) for l in lines)
-    size = min(size, 560)
-    hit = lt >= kw["t_hit"] - 0.5 / FPS
-    pin = ease_out_expo((lt - kw["t_in"] + 1 / FPS) / 0.2)
-    phit = ease_out_expo((lt - kw["t_hit"] + 1 / FPS) / 0.2) if hit else 0
-    sc = (1 + 0.25 * (1 - pin)) * (1 + 0.07 * (1 - phit) if hit else 1)
-    fade = clamp01((shot["dur"] - lt) / 0.1)
-    cx, cy = anchor_xy
-    lh = size * 0.98
-    cy = max(cy, 400 + lh * len(lines) / 2)
-    y0 = cy - lh * (len(lines) - 1) / 2
-    for k, l in enumerate(lines):
-        col = ACCENT if kw.get("color") == "accent" else WHITE
-        if hit:
-            spr = text_sprite(l, ANTON, size, col)
-        else:  # outline until the strike lands, then it fills solid
-            spr = text_sprite(l, ANTON, size, col, stroke=5, stroke_only=True)
-        paste(img, spr, cx, y0 + k * lh * sc, scale=sc, alpha=0.96 * pin * fade, mask=mask)
-
-
-def draw_split_labels(img, labels):
-    for (lab, y) in ((labels[0], 70), (labels[1], 962 + 70)):
-        spr = text_sprite(lab, INTER_BLACK, 34, WHITE, tracking=6, shadow=True)
-        cv2.rectangle(img, (60, int(y - 22)), (66, int(y + 22)), ACCENT, -1)
-        paste(img, spr, 84, y, anchor="left")
-
-
-def draw_ending(img, lt, shot):
-    """Line on top (over the background), payoff under the chin, CTA pill - the grin stays clear."""
-    gradient(img, 0, 760, 0.6)
-    gradient(img, 1380, H, 0.7, top_dark=False)
-    size = 128
-    for k, (t0, txt) in enumerate([(0.0, "1 ROUND."), (0.4, f"{TOTAL_STRIKES} STRIKES.")]):
-        if lt < t0 - 0.5 / FPS:
-            continue
-        p = ease_out_expo((lt - t0 + 1 / FPS) / 0.16)
-        spr = text_sprite(txt, ANTON, size, WHITE, shadow=True)
-        paste(img, spr, 80, 330 + k * 140, scale=1 + 0.3 * (1 - p), alpha=p, anchor="left")
-    if lt >= 0.8 - 0.5 / FPS:
-        p = ease_out_expo((lt - 0.8 + 1 / FPS) / 0.16)
-        spr = text_sprite("STILL SMILING.", ANTON, size, ACCENT, shadow=True)
-        paste(img, spr, 80, 1500, scale=1 + 0.3 * (1 - p), alpha=p, anchor="left")
-    if lt >= 2.0:
-        p = ease_out_expo((lt - 2.0 + 1 / FPS) / 0.2)
-        txt = text_sprite("FOLLOW FOR ROUND 2", INTER_BLACK, 44, WHITE, tracking=3)
-        pw, ph = txt.shape[1] + 130, 92
-        x0, y0 = 80, 1600
-        cv2.rectangle(img, (x0, y0), (x0 + int(pw * p), y0 + ph), ACCENT, -1)
-        if p > 0.6:
-            paste(img, txt, x0 + 40, y0 + ph / 2, alpha=clamp01((p - 0.6) / 0.3), anchor="left")
-            ax = x0 + 40 + txt.shape[1] + 26
-            cv2.arrowedLine(img, (ax, y0 + ph // 2), (ax + 40, y0 + ph // 2), WHITE, 6, cv2.LINE_AA, tipLength=0.45)
-
-
 # ----------------------------------------------------------------------------- main frame function
 
 def shot_at(t):
@@ -696,28 +436,6 @@ def shot_at(t):
         if s["start"] - 1e-6 <= t < s["start"] + s["dur"] - 1e-6:
             return s
     return SHOTS[-1]
-
-
-def keyword_anchor(shot, cl, rm, k_frames):
-    """Where the keyword sits: across the fighter's chest/shoulders, so he occludes part of it."""
-    ts = rm(shot["keyword"]["t_hit"])
-    ps = cl.persons(ts)
-    path = framing_path(shot["id"], None, W, H)
-    fi = int(round(shot["keyword"]["t_hit"] * FPS)); fi = min(fi, len(path) - 1)
-    cx, cy, cw = path[fi]
-    M = source_to_out(cl, cl.frame_index(ts), cx, cy, cw, W, H, 1, 0, 0, 0)
-    if ps:
-        p = max(ps, key=lambda d: d[3] - d[1])
-        k = p[5:].reshape(17, 3)
-        sh_y = (k[5, 1] + k[6, 1]) / 2
-        if len(shot["keyword"]["text"]) > 1:   # two lines: centre on the torso
-            sy = 0.6 * (k[5, 1] + k[6, 1] + k[11, 1] + k[12, 1]) / 4 + 0.4 * sh_y
-        else:                                   # one word: sit on the shoulder line, top half clears the heads
-            sy = sh_y
-        y = (M @ [0, sy, 1])[1]
-    else:
-        y = H * 0.42
-    return W / 2, float(np.clip(y, 520, 1250))
 
 
 def render_frame(n):
@@ -738,10 +456,8 @@ def render_frame(n):
             cx, cy, cw = path[fi_local]
             view, _ = render_view(cl, ts, rm.speed(lt), cx, cy, cw, W, hh, fx)
             img[y0:y0 + hh] = grade(view, cl.name)
-        img[958:962] = ACCENT
         img = finish(img)
         img[958:962] = ACCENT
-        draw_split_labels(img, shot["labels"])
     else:
         cl = clip(shot["clip"])
         rm = Remap(shot["anchors"], shot.get("freeze"))
@@ -749,18 +465,12 @@ def render_frame(n):
         path = framing_path(shot["id"], None, W, H)
         cx, cy, cw = path[fi_local]
         if shot.get("ending"):
-            # freeze on the grin with a slow push-in
-            z0 = 1.0 + 0.06 * ease_in_out((lt - 1.0) / 4.2) if lt > 1.0 else 1.0
-            fx = (z0, 0, 0, 0)
+            # the grin: locked framing with a slow push-in
+            fx = (1.0 + 0.06 * ease_in_out(lt / shot["dur"]), 0, 0, 0)
             cx, cy, cw = 360, 640, 720 / 1.03
-        view, M = render_view(cl, ts, rm.speed(lt) if not shot.get("ending") or lt < 1.0 else 0, cx, cy, cw, W, H, fx)
+        view, M = render_view(cl, ts, rm.speed(lt), cx, cy, cw, W, H, fx)
         img = grade(view, cl.name)
         img = finish(img)
-        if "keyword" in shot and lt >= shot["keyword"]["t_in"]:
-            ax, ay = keyword_anchor(shot, cl, rm, None)
-            ax += fx[1]; ay += fx[2]  # the word lives in the background plane: it shakes with the camera
-            mask = person_mask(img, ay)
-            draw_keyword(img, shot, lt, mask, (ax, ay))
         if "arc" in shot:
             a = shot["arc"]
             pts = arc_track(cl.name, a["t0"], a["t1"])
@@ -783,12 +493,10 @@ def render_frame(n):
             if 0 <= k < 4:
                 a = (0.82, 0.45, 0.18, 0.06)[k]
                 img[:] = np.clip(img.astype(np.float32) * (1 - a) + 255 * a, 0, 255).astype(np.uint8)
-        if shot.get("hook_text"):
-            draw_hook_text(img, lt)
-        draw_combo(img, shot, lt)
-        if shot.get("ending"):
-            draw_ending(img, lt - 0.4, shot)
-    draw_counter(img, t)
+        if shot.get("ending"):  # short fade to black on the last frames
+            k = int(round((shot["dur"] - lt) * FPS))
+            if k < 8:
+                img[:] = (img.astype(np.float32) * (k / 8)).astype(np.uint8)
     return img
 
 
