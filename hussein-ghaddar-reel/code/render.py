@@ -21,13 +21,16 @@ C_WHITE = np.array(WHITE, np.float32) / 255
 # ------------------------------------------------------------------ source access
 @functools.lru_cache(maxsize=48)
 def load(clip, idx):
-    cands = [f'{S}/frames/{clip}u/{idx:05d}.jpg', f'{S}/frames/{clip}/{idx:05d}.png']
-    if clip in ('c1', 'c2'): cands = cands[:1]  # upscaled only: never mix in low-res frames
-    for p in cands:
+    """Native-resolution source frame (the AI upscale happens per output frame on the crop)."""
+    for d in (0, 1, -1, 2, -2, 3, -3):
+        p = f'{S}/frames/{clip}/{idx + d:05d}.png'
         if os.path.exists(p):
             im = cv2.imread(p, cv2.IMREAD_COLOR)[:, :, ::-1]
             return np.ascontiguousarray(im)
     raise FileNotFoundError(clip, idx)
+
+
+import sr as SR
 
 
 def nearest_pick(clip, fidx, role='h', maxd=6):
@@ -184,8 +187,7 @@ def base_frame(s, t, cam):
     st = src_time(s, t); fidx = st * fps
     sp = speed_at(s, t)
     def get(i):
-        img = load(clip, i); H, W = img.shape[:2]
-        return warp(img, affine(*cam, W, H))
+        return SR.render_crop(load(clip, i), cam, OW, OH, key=(clip, i))
     if abs(sp) > 2.0:  # rewind / fast: temporal blur over the step
         step = sp * fps / FPS
         acc = None; nsub = 4
@@ -201,6 +203,12 @@ def base_frame(s, t, cam):
         return get(i0 + 1).astype(np.float32) / 255, i0 + 1
     A = get(i0); B = get(i0 + 1)
     return flow_interp(A, B, a) / 255, fidx
+
+
+def sharpen(img, amt=0.55, sig=1.2):
+    """Luminance-only unsharp mask (no colour fringing on the upscaled edges)."""
+    d = (img - cv2.GaussianBlur(img, (0, 0), sig)).mean(2, keepdims=True)
+    return np.clip(img + amt * d, 0, 1)
 
 
 # ------------------------------------------------------------------ matte
@@ -537,7 +545,7 @@ def texts(s, t, behind, bx=None):
         w = 260 * ease_out((u - 0.3) / 0.4)
         it += [dict(text='', size=1, color=C_GREEN, x=0, y=0, alpha=a1, rect=(OW / 2 - w, 1296, OW / 2, 1301)),
                dict(text='', size=1, color=C_RED, x=0, y=0, alpha=a1, rect=(OW / 2, 1296, OW / 2 + w, 1301)),
-               dict(text='MUAY CLUBBING', font=INTER, size=40, color=C_WHITE, x=OW / 2, y=1326, alpha=a1, track=14, shadow=True),
+               dict(text='THE STUBBORNS', font=INTER, size=40, color=C_WHITE, x=OW / 2, y=1326, alpha=a1, track=14, shadow=True),
                dict(text='FOLLOW FOR THE NEXT FIGHT NIGHT', font=INTER, size=34, color=C_WHITE, x=OW / 2, y=1418, alpha=a2, track=4, shadow=True)]
         it.append(dict(text='', size=1, color=C_RED, x=0, y=0, alpha=a2, rect=(OW / 2 - 330 * a2, 1470, OW / 2 + 330 * a2, 1474)))
     return it
@@ -579,6 +587,7 @@ def render_shot(s, t, xoff=0.0):
     tt = min(max(t, s['t0']), s['t1'] - 1e-4)
     cam = camera(s, tt, punch(s, tt), xoff)
     img, fidx = base_frame(s, tt, cam)
+    if s['id'] != 'H2': img = sharpen(img)
     sec = s['section']
     # colour
     desat = 0.0; crush = 0.0; warmth = 0.0
@@ -660,7 +669,7 @@ GRAIN = np.random.default_rng(3)
 
 def finish(img, i):
     n = GRAIN.standard_normal((OH // 2, OW // 2)).astype(np.float32)
-    n = cv2.resize(n, (OW, OH), interpolation=cv2.INTER_LINEAR) * 0.014
+    n = cv2.resize(n, (OW, OH), interpolation=cv2.INTER_LINEAR) * 0.005
     img = np.clip(img + n[..., None] * (0.4 + 0.6 * (1 - img)), 0, 1)
     return (img * 255 + 0.5).astype(np.uint8)
 

@@ -30,9 +30,9 @@ def strike(D, c, at, slow=0.4, zone=(0.10, 0.14)):
 SHOTS = [
     # ---- 0:00-0:03 HOOK: flash-forward to his knockdown, slow-mo, freeze, rewind
     dict(id='H1', clip='c1', t0=0.00, t1=2.35, kf=[(0, 123.00), (0.35, 123.333), (1.95, 123.733), (2.35, 123.734)],
-         focus='pair', zoom=(2.35, 2.75), section='hook'),
+         focus='pair', zoom=(1.9, 2.1), section='hook'),
     dict(id='H2', clip='c1', t0=2.35, t1=3.00, kf=[(0, 123.733), (0.65, 121.00)],
-         focus='pair', zoom=(2.75, 2.2), section='hook', rewind=True),
+         focus='pair', zoom=(2.1, 1.8), section='hook', rewind=True),
     # ---- 0:03-0:07 HERO INTRO
     dict(id='I1', clip='c3', t0=3.00, t1=4.50, kf=[(0, 0.40), (1.5, 1.75)],
          focus='hero', zoom=(1.25, 1.4), section='hero'),
@@ -41,9 +41,9 @@ SHOTS = [
     # ---- 0:07-0:16 THE WORK (cuts on the beat, ramps into every impact)
     dict(id='W1', clip='c1', t0=7.00, t1=9.00, kf=strike(2.0, 5.53, 0.83, slow=0.3, zone=(0.22, 0.25)), focus='pair', zoom=(1.45, 1.6),
          section='work', label='KICK', contact=5.53, arc=True, roto=True),
-    dict(id='W2', clip='c1', t0=9.00, t1=10.50, kf=strike(1.5, 91.65, 0.5), focus='pair', zoom=(2.3, 2.5),
+    dict(id='W2', clip='c1', t0=9.00, t1=10.50, kf=strike(1.5, 91.65, 0.5), focus='pair', zoom=(1.95, 2.05),
          section='work', label='KNEE', contact=91.65, arc=True, roto=True),
-    dict(id='W3', clip='c1', t0=10.50, t1=12.50, kf=strike(2.0, 115.40, 1.0), focus='pair', zoom=(2.0, 2.2),
+    dict(id='W3', clip='c1', t0=10.50, t1=12.50, kf=strike(2.0, 115.40, 1.0), focus='pair', zoom=(1.8, 1.95),
          section='work', label='KICK', contact=115.40, arc=True, roto=True),
     dict(id='W4', clip='c2', t0=12.50, t1=14.00, kf=strike(1.5, 17.55, 0.5), focus='pair', zoom=(1.3, 1.4),
          section='work', label='CLINCH', contact=17.55, roto=True),
@@ -65,19 +65,19 @@ SHOTS = [
     dict(id='P1', clip='c3', t0=25.00, t1=26.00, kf=strike(1.0, 5.20, 0.5, slow=0.6, zone=(0.06, 0.08)), focus='pair',
          zoom=(1.4, 1.55), section='response', contact=5.20, arc=True),
     dict(id='P2', clip='c1', t0=26.00, t1=27.00, kf=strike(1.0, 118.20, 0.5, slow=0.6, zone=(0.06, 0.08)), focus='pair',
-         zoom=(2.0, 2.2), section='response', contact=118.20),
+         zoom=(1.75, 1.9), section='response', contact=118.20),
     dict(id='P3', clip='c2', t0=27.00, t1=28.00, kf=strike(1.0, 53.75, 0.5, slow=0.6, zone=(0.06, 0.08)), focus='pair',
-         zoom=(2.0, 2.2), section='response', contact=53.75),
+         zoom=(1.8, 1.95), section='response', contact=53.75),
     dict(id='P4', clip='c1', t0=28.00, t1=29.00, kf=strike(1.0, 3.95, 0.5, slow=0.6, zone=(0.06, 0.08)), focus='pair',
          zoom=(1.25, 1.35), section='response', contact=3.95),
     # ---- 0:29-0:36 THE FINISH
     dict(id='F1', clip='c1', t0=29.00, t1=36.00,
          kf=[(0, 121.70), (1.5, 123.20), (3.8, 123.80), (7.0, 126.80)],
-         focus='pair', zoom=(2.3, 2.7), section='finish', contact=123.367, roto=True),
+         focus='pair', zoom=(1.9, 2.1), section='finish', contact=123.367, roto=True),
     # ---- 0:36-0:40 CELEBRATION
-    dict(id='C1', clip='c1', t0=36.00, t1=38.10, kf=[(0, 126.80), (2.1, 128.50)], focus='face', zoom=(1.6, 2.4),
+    dict(id='C1', clip='c1', t0=36.00, t1=38.10, kf=[(0, 126.80), (2.1, 128.50)], focus='face', zoom=(1.5, 2.05),
          section='celebration', roto=True),
-    dict(id='C2', clip='c1', t0=38.10, t1=40.00, kf=[(0, 128.50), (1.9, 128.501)], focus='face', zoom=(2.4, 2.6),
+    dict(id='C2', clip='c1', t0=38.10, t1=40.00, kf=[(0, 128.50), (1.9, 128.501)], focus='face', zoom=(2.05, 2.15),
          section='celebration', roto=True, freeze=True),
 ]
 
