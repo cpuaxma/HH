@@ -1,6 +1,8 @@
 # Hussein Ghaddar: "Not Out" comeback reel (Muay Clubbing)
 
-Vertical 9:16, 1080 × 1920, 30 fps, exactly 40.000 s (1200 frames). H.264 High at CRF 15, with 320 kbps AAC stereo audio at 48 kHz.
+Vertical 9:16, 1080 × 1920, 30 fps, exactly 40.000 s (1200 frames). H.264 High (CRF 17, capped at 15 Mbps), with 320 kbps AAC stereo audio at 48 kHz.
+
+Export: [`hussein_ghaddar_comeback_reel.mp4`](hussein_ghaddar_comeback_reel.mp4). The pipeline that produced it is in [`code/`](code/README.md).
 
 The hero is **Hussein Ghaddar**, the fighter in **black shorts with green/red trim**. The opponent wears white shorts. The story: he goes down, he gets up, and he finishes it.
 
@@ -26,12 +28,12 @@ Times are reel time. Source timecodes are m:ss.mmm.
 | **HERO INTRO** |||||||
 | I1 | 0:03.00–0:04.50 | C3 0:00.400 → 0:01.750 | 0.9× | 1.25× → 1.4×, over his shoulder looking across the ring | "MUAY CLUBBING" kicker with a split green/red rule, then "THE COMEBACK". A subtle anamorphic **light flare** sweeps across. | **Heartbeat** at 3.0, 4.0, 5.0 and 6.0 s, over a dark pad | **Ring-rope wipe** (a rope sweeps top to bottom, edged green and red) |
 | I2 | 0:04.50–0:07.00 | C2 0:48.700 → 0:50.550 (corner close-up) | 0.74× slow push | 1.65× → 1.9×, centred on him | **Rotoscoped.** An oversized "**HUSSEIN**" (green) and "**GHADDAR**" (red) sit **behind** him: his head and body cut through the type. The two words drift apart, and a second flare passes. | A filtered cowbell riff teases in. A riser and reverse cymbal lead into the drop, with a pre-drop gap at 0:06.88. | **Whip-pan** (offset plus a horizontal motion blur of up to 160 px) |
-| **THE WORK** (every cut lands on a beat at 120 BPM; every strike ramps 1× → **0.4× at contact** → 1×) |||||||
-| W1 | 0:07.00–0:09.00 | C1 0:04.680 → 0:06.320 | Contact at 0:05.53 lands at reel **0:08.00** | 1.45× → 1.6×, plus a 7% punch-in and camera shake on impact | "**KICK**" (red) slams in behind him (roto), with his head breaking the type. Counter "01" and a rule. A **tracked green arc** traces his kicking ankle through the slow-motion window. | The beat drops at 0:07.00: distorted 808, clap, trap hats, cowbell riff. A punch hit and sub kick on contact. | Hard cut on the drop |
+| **THE WORK** (every cut lands on a beat at 120 BPM; every strike ramps 1× → **0.4× at contact** (0.3× on the two big kicks) → 1×) |||||||
+| W1 | 0:07.00–0:09.00 | C1 0:05.213 → 0:06.117 | Deeper ramp to **0.3×**. Contact at 0:05.53 lands at reel **0:07.77** (on the eighth note). | 1.45× → 1.6×, plus a 7% punch-in and camera shake on impact | "**KICK**" (red) slams in behind him (roto), with his head breaking the type. Counter "01" and a rule. A **tracked green arc** traces his kicking ankle through the slow-motion window. | The beat drops at 0:07.00: distorted 808, clap, trap hats, cowbell riff. A punch hit and sub kick on contact. | Hard cut on the drop |
 | W2 | 0:09.00–0:10.50 | C1 1:31.300 → 1:32.440 | Contact at 1:31.65 lands at reel **0:09.50** | 2.3× → 2.5× (capped so he is never cropped) | "**KNEE**" (green) behind him, with the ankle/knee arc | Hit on contact | Hard cut |
 | W3 | 0:10.50–0:12.50 | C1 1:54.550 → 1:56.190 | Kick contact at 1:55.40 lands at reel **0:11.50** | 2.0× → 2.2× | "**KICK**" behind him, with the arc | Whoosh and hit | Whip-pan |
 | W4 | 0:12.50–0:14.00 | C2 0:17.200 → 0:18.340 | Clinch and knee at 0:17.55 land at reel **0:13.00** | 1.3× → 1.4× | "**CLINCH**" (green) behind him | Hit | Whip-pan |
-| W5 | 0:14.00–0:16.00 | C1 0:27.350 → 0:28.990 | Body kick at 0:28.20 lands at reel **0:15.00** | 1.7× → 1.85× | "**KICK**" behind him, with the arc | Hit | Whip-pan |
+| W5 | 0:14.00–0:16.00 | C1 0:27.883 → 0:28.787 | Deeper ramp to **0.3×**. Body kick at 0:28.20 lands at reel **0:14.77**. | 1.7× → 1.85× | "**KICK**" behind him, with the arc | Hit | Whip-pan |
 | **THE DROP** |||||||
 | D1 | 0:16.00–0:17.00 | C3 0:23.500 → 0:24.250 | 0.75× | 1.5× → 1.6× | — | The beat still plays | Ring-rope wipe |
 | D2 | 0:17.00–0:19.60 | C3 0:24.250 → 0:25.000 (he falls at about 0:24.5) | **~0.29× slow motion** | 1.6× → 1.8× | Colour drains to **near black-and-white** (92% desaturation, crushed blacks) over 0.5 s. | **Music cut to silence at 0:17.00.** A dull impact. **Underwater crowd** (C3 crowd audio low-passed at 380 Hz, played at half speed). A slow heartbeat (17.45, 18.65, 19.85, 21.05). A faint tinnitus tone. | Hard cut |
