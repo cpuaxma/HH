@@ -17,14 +17,13 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 .en{font-family:Mont;font-weight:500;font-size:34px;letter-spacing:3px;color:#F5F1E8;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .rule{position:absolute;left:470px;width:140px;height:2px;background:linear-gradient(90deg,transparent,#E9C36A,transparent)}
 .wm-ar{font-family:Plex;font-weight:600;font-size:58px;direction:rtl;color:#F3D27A;text-shadow:0 2px 12px rgba(0,0,0,.5)}
-.wm-en{font-family:Mont;font-weight:600;font-size:28px;letter-spacing:9px;color:#F5F1E8;text-shadow:0 2px 12px rgba(0,0,0,.5);padding-left:9px}
+.wm-en{font-family:Mont;font-weight:600;font-size:40px;letter-spacing:10px;color:#F5F1E8;text-shadow:0 2px 12px rgba(0,0,0,.5);padding-left:10px}
 `;
 const layers={
-  ar:`<div class="l ar" style="top:1268px">ميران جولد في SVS مصر 2026</div>`,
+  ar:`<div class="l ar" style="top:1268px">Miran Gold في SVS مصر 2026</div>`,
   rule:`<div class="rule" style="top:1392px"></div>`,
   en:`<div class="l en" style="top:1418px">Miran Gold at SVS Egypt 2026</div>`,
-  wm_ar:`<div class="l wm-ar" style="top:1110px">ميران جولد</div>`,
-  wm_en:`<div class="l wm-en" style="top:1210px">MIRAN GOLD</div>`,
+  wm_en:`<div class="l wm-en" style="top:1118px">MIRAN GOLD</div>`,
 };
 (async()=>{
   const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});

@@ -15,9 +15,9 @@ Output times. Walkthrough source = the 19 s 1080×1920 expo clip; music is 120 B
 | 7.50 cut | | | 0.2 s dissolve on beat. Drops the soft, flared section at 9.6–12.2 s. |
 | 7.40–14.50 | 12.17–18.93 s, then last frame held | 1.3× | Busy walkway with crowd. |
 | 11.60–12.30 | | | Blur-in to a soft, darkened version of the last shot, with a slow 5% push. |
-| 12.10–14.50 | | | End frame: Miran Gold logo fades and scales 0.96→1.0, then "ميران جولد" and "MIRAN GOLD". |
+| 12.10–14.50 | | | End frame: Miran Gold logo fades and scales 0.96→1.0, then "MIRAN GOLD". |
 
-**Text:** "ميران جولد في SVS مصر 2026" (IBM Plex Sans Arabic 600, gold gradient), a thin gold rule, and "Miran Gold at SVS Egypt 2026" (Montserrat 500, off-white). It fades in with a 22 px slide-up at 0.9–1.75 s and fades out at 4.9–5.4 s, before the first cut. A soft dark gradient sits under it while it shows. All text sits between y = 1108 and 1471, clear of the top 250 px and bottom 340 px.
+**Text:** "Miran Gold في SVS مصر 2026" (IBM Plex Sans Arabic 600, gold gradient), a thin gold rule, and "Miran Gold at SVS Egypt 2026" (Montserrat 500, off-white). It fades in with a 22 px slide-up at 0.9–1.75 s and fades out at 4.9–5.4 s, before the first cut. A soft dark gradient sits under it while it shows. All text sits between y = 1117 and 1471, clear of the top 250 px and bottom 340 px.
 
 **Reframe:** the footage is cropped 800×1422 from x 140, y 470 (1.35×, bottom-weighted) to cut most of the ceiling. Speed changes blend neighbouring frames, so the 1.3× footage doesn't judder.
 

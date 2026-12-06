@@ -79,7 +79,7 @@ def sharpen(img,a=0.4):
 def load_rgba(path):
     im=cv2.imread(path,cv2.IMREAD_UNCHANGED); im=cv2.cvtColor(im,cv2.COLOR_BGRA2RGBA)
     return im.astype(np.float32)/255
-L={k:load_rgba(f'{S}/layers/{k}.png') for k in ['ar','rule','en','wm_ar','wm_en']}
+L={k:load_rgba(f'{S}/layers/{k}.png') for k in ['ar','rule','en','wm_en']}
 def over(dst,layer,alpha,dy=0.0):
     if alpha<=0.001: return dst
     lay=layer
@@ -134,8 +134,7 @@ def render(i):
     f=over(f,L['en'],ease(ramp(t,1.15,1.75))*(1-eio(ramp(t,4.9,5.4))),18*(1-ease(ramp(t,1.15,1.75))))
     # end frame logo + wordmark
     la=ease(ramp(t,12.1,12.8)); f=place_logo(f,la,0.96+0.04*ease(ramp(t,12.1,12.9)))
-    f=over(f,L['wm_ar'],ease(ramp(t,12.4,13.0)),14*(1-ease(ramp(t,12.4,13.0))))
-    f=over(f,L['wm_en'],ease(ramp(t,12.55,13.15)),14*(1-ease(ramp(t,12.55,13.15))))
+    f=over(f,L['wm_en'],ease(ramp(t,12.4,13.0)),14*(1-ease(ramp(t,12.4,13.0))))
     return np.clip(f,0,255).astype(np.uint8)
 
 if only:
