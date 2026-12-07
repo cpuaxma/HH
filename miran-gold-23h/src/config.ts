@@ -43,10 +43,10 @@ export const SCENES = {
     beats: {
       clockIn: 0.15,
       fillStart: 0.6, // first gold segment
-      fillEnd: 3.4, // 23rd gold segment
-      pop23: 3.3, // big "23" + "ساعة يوميًا"
-      pop5: 4.9, // "5 أيام أسبوعيًا" badge
-      tags: 6.3, // ناسداك + NYSE Arca paper tags
+      fillEnd: 2.8, // 23rd gold segment
+      pop23: 2.7, // big "23" + "ساعة يوميًا"
+      pop5: 4.3, // "5 أيام أسبوعيًا" badge
+      tags: 6.2, // ناسداك + NYSE Arca paper tags
     },
   },
   pause: {
@@ -56,7 +56,7 @@ export const SCENES = {
     beats: {
       darkPulse: 0.5, // the one dark segment pulses
       watch: 0.9, // character checks the watch
-      closeCard: 2.6, // red "8:00" card + closed sign
+      closeCard: 2.5, // red "8:00" card + closed sign
       openCard: 3.9, // green "9:00" card + open sign
       nyLabel: 5.0, // "بتوقيت نيويورك"
     },
@@ -67,17 +67,17 @@ export const SCENES = {
     transition: 'fold' as TransitionKind,
     beats: {
       question: 0.2, // "ماذا يتغير؟"
-      flexTag: 2.35, // banner flips to "مرونة أكبر"
+      flexTag: 2.3, // banner flips to "مرونة أكبر"
       news: 2.9, // news flash pops up
       phoneUp: 3.4, // phone comes up
       tap: 3.9, // taps begin
       react: 5.5, // instant reaction (grin)
-      nowTag: 6.0, // "فور صدورها" stamp
+      nowTag: 4.6, // "فور صدورها" stamp
     },
   },
   caution: {
     start: 30,
-    end: 38,
+    end: 37.5,
     transition: 'slideRight' as TransitionKind,
     beats: {
       hand: 0.25, // cautious raised hand
@@ -88,8 +88,8 @@ export const SCENES = {
     },
   },
   risk: {
-    start: 38,
-    end: 42,
+    start: 37.5,
+    end: 41.8,
     transition: 'tearDown' as TransitionKind,
     beats: {
       shield: 0.0,
@@ -100,7 +100,7 @@ export const SCENES = {
     },
   },
   cta: {
-    start: 42,
+    start: 41.8,
     end: 45,
     transition: 'fold' as TransitionKind,
     beats: {
@@ -119,27 +119,26 @@ export const TOTAL_SEC = SCENES.cta.end;
 
 /** Burned-in subtitles (absolute seconds). Split long lines here. */
 export const SUBTITLES: {start: number; end: number; text: string}[] = [
-  {start: 0.2, end: 4.9, text: 'هل تعلم أن وول ستريت لم تعد تنام؟'},
+  {start: 0.2, end: 4.8, text: 'هل تعلم أن وول ستريت لم تعد تنام؟'},
 
-  {start: 5.15, end: 8.0, text: 'من الآن، أصبحت الأسهم الأميركية متاحة للتداول'},
-  {start: 8.0, end: 11.1, text: 'لمدة 23 ساعة يوميًا، على مدار 5 أيام أسبوعيًا،'},
-  {start: 11.1, end: 13.9, text: 'في بورصتي ناسداك و NYSE Arca.'},
+  {start: 5.2, end: 9.2, text: 'الأسهم الأميركية تُتداول الآن 23 ساعة يوميًا،'},
+  {start: 9.2, end: 13.8, text: '5 أيام أسبوعيًا، في ناسداك و NYSE Arca.'},
 
-  {start: 14.15, end: 16.6, text: 'ويتوقف التداول ساعة واحدة فقط يوميًا:'},
-  {start: 16.6, end: 20.9, text: 'من الساعة 8:00 مساءً حتى 9:00 مساءً بتوقيت نيويورك.'},
+  {start: 14.2, end: 16.4, text: 'مع توقف لساعة واحدة فقط:'},
+  {start: 16.4, end: 20.8, text: 'من 8:00 حتى 9:00 مساءً بتوقيت نيويورك.'},
 
-  {start: 21.15, end: 23.3, text: 'فماذا يتغير بالنسبة للمتداولين؟'},
-  {start: 23.3, end: 26.8, text: 'مرونة أكبر: يمكنك التفاعل مع الأخبار والتقارير الاقتصادية'},
-  {start: 26.8, end: 29.9, text: 'فور صدورها، دون انتظار جرس الافتتاح.'},
+  {start: 21.2, end: 24.0, text: 'ما الذي يتغير؟ مرونة أكبر:'},
+  {start: 24.0, end: 26.8, text: 'تفاعل مع الأخبار فور صدورها،'},
+  {start: 26.8, end: 29.8, text: 'دون انتظار جرس الافتتاح.'},
 
-  {start: 30.15, end: 33.9, text: 'لكن انتبه: ففي ساعات التداول الممتدة قد تقل السيولة،'},
-  {start: 33.9, end: 37.9, text: 'وقد تتسع فروق الأسعار، وتزداد حدة التقلبات.'},
+  {start: 30.2, end: 33.6, text: 'لكن انتبه: في الساعات الممتدة قد تقل السيولة،'},
+  {start: 33.6, end: 37.4, text: 'وتتسع فروق الأسعار، وتزداد التقلبات.'},
 
-  {start: 38.1, end: 40.5, text: 'لذلك، إدارة المخاطر وحجم الصفقة ووقف الخسارة'},
-  {start: 40.5, end: 41.9, text: 'أهم من أي وقت مضى.'},
+  {start: 37.6, end: 40.3, text: 'لذا، إدارة المخاطر وحجم الصفقة ووقف الخسارة'},
+  {start: 40.3, end: 41.7, text: 'أهم من أي وقت.'},
 
-  {start: 42.05, end: 43.9, text: 'تابع Miran Gold للمزيد من المحتوى التعليمي عن الأسواق المالية.'},
-  {start: 43.9, end: 45.0, text: 'الرابط في البايو.'},
+  {start: 41.9, end: 43.5, text: 'تابع Miran Gold للمزيد،'},
+  {start: 43.5, end: 45.0, text: 'والرابط في البايو.'},
 ];
 
 /**

@@ -28,10 +28,7 @@ export const S7Cta: React.FC = () => {
   const keys: PoseKey[] = [
     [0, {shR: 60, elR: -100, handR: 'thumb', mouth: 'grin', eye: 1.15, brow: 6, pupilX: -0.6, pupilY: -0.4, head: -6}],
     [40, {}],
-    [52, {shL: 150, elL: -10, handL: 'open', head: 4}],
-    [60, {shL: 135, elL: 20}],
-    [68, {shL: 150, elL: -10}],
-    [76, {shL: 135, elL: 20}],
+    [54, {head: 6, pupilX: 0, pupilY: 0}],
     [DUR, {}],
   ];
   const pose = poseAt(frame, keys);

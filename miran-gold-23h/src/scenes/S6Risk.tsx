@@ -117,7 +117,7 @@ export const S6Risk: React.FC = () => {
       </Layer>
       {thumbsT > 0 ? (
         <ArText x={600} y={1235} size={54} color={C.gold} weight={900} width={760} style={{transform: `scale(${0.6 + 0.4 * thumbsT})`, opacity: Math.min(1, thumbsT * 2)}}>
-          أهم من أي وقت مضى
+          أهم من أي وقت
         </ArText>
       ) : null}
       <Layer cam={cam} depth={1}>
