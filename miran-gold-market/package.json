@@ -1,0 +1,16 @@
+{
+  "name": "miran-gold-market",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Miran Gold: A day in the global market (40s, 9:16, Arabic VO)",
+  "scripts": {
+    "vo": "python3 scripts/make-vo.py",
+    "timeline": "python3 scripts/build-timeline.py",
+    "render": "node scripts/render.js",
+    "frames": "node scripts/check-frames.js"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "^5.1.0",
+    "three": "0.169.0"
+  }
+}
