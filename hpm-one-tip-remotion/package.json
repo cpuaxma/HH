@@ -1,0 +1,28 @@
+{
+  "name": "hpm-one-tip-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hot Pepper Media 'One Tip' series: 1080x1920 Remotion reels driven by src/config.ts",
+  "scripts": {
+    "studio": "remotion studio",
+    "prepare-assets": "python3 scripts/prepare-assets.py",
+    "render": "remotion render OneTip out/one-tip-01.mp4 --codec=h264 --x264-preset=veryfast --crf=18",
+    "stills": "node --no-warnings scripts/qa.mjs out/qa",
+    "qa": "node --no-warnings scripts/qa.mjs out/qa",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "5.3.0",
+    "@remotion/bundler": "4.0.537",
+    "@remotion/cli": "4.0.537",
+    "@remotion/layout-utils": "4.0.537",
+    "@remotion/renderer": "4.0.537",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.537"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
