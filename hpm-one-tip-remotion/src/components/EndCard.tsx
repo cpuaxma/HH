@@ -13,14 +13,16 @@ export const EndCard: React.FC<{cfg: EndCardCfg; local: number}> = ({cfg, local}
   const logoO = prog(local, T.logo, 10);
   const ctaS = springAt(local, T.cta, MOTION.popSpring);
   const ctaO = prog(local, T.cta, 6);
-  const handle = prog(local, T.handle, 12);
-  const email = prog(local, T.email, 12);
+  const hasCta = !!cfg.cta;
+  const handle = prog(local, hasCta ? T.handle : T.handleNoCta, 12);
+  const email = prog(local, hasCta ? T.email : T.emailNoCta, 12);
   const logoW = 540;
   const logoH = logoW / BRAND.logoAspect;
-  const logoTop = 350;
+  // Without the pill the block is shorter; drop it to stay optically centred.
+  const logoTop = hasCta ? 350 : 420;
   const headTop = logoTop + logoH + 70;
   const headSize = 104;
-  const ctaTop = headTop + headSize * LAYOUT.headline.lineHeight * 2 + 60;
+  const ctaTop = headTop + headSize * LAYOUT.headline.lineHeight * 2 + (hasCta ? 60 : 50);
   const ctaH = 104;
   return (
     <div style={{position: 'absolute', inset: 0}}>
@@ -42,6 +44,7 @@ export const EndCard: React.FC<{cfg: EndCardCfg; local: number}> = ({cfg, local}
       />
       <Headline lines={cfg.headline} frame={local - T.headline} top={headTop} align="center" maxSize={headSize} hotColor={cfg.highlightColor} />
       <div style={{position: 'absolute', left: 0, width: '100%', top: ctaTop, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        {hasCta ? (
         <div
           data-qa="end-cta"
           data-qa-block=""
@@ -64,10 +67,11 @@ export const EndCard: React.FC<{cfg: EndCardCfg; local: number}> = ({cfg, local}
         >
           {cfg.cta}
         </div>
+        ) : null}
         <div
           data-qa="end-handle"
           data-qa-block=""
-          style={{marginTop: 40, fontFamily: FONT.family, fontWeight: FONT.headline, fontSize: 44, color: COLORS.cream, opacity: handle, transform: `translateY(${(1 - handle) * 8}px)`}}
+          style={{marginTop: hasCta ? 40 : 0, fontFamily: FONT.family, fontWeight: FONT.headline, fontSize: 44, color: COLORS.cream, opacity: handle, transform: `translateY(${(1 - handle) * 8}px)`}}
         >
           {BRAND.instagram}
         </div>

@@ -147,7 +147,7 @@ export type Scene = {
 export type EndCard = {
   durationInFrames: number;
   headline: [string, string];
-  cta: string;
+  cta?: string; // optional pill (e.g. "DM us 'KICK'"); omit for none
   highlightColor: string; // headline highlight on the red ground
   stemOpacity: number;
   sfx?: SceneSfx[];
@@ -164,7 +164,6 @@ export type Episode = {
 // --------------------------------------------------------------------------
 // Episode 01
 // --------------------------------------------------------------------------
-const FIX_STEPS = ['Start mid-action', 'Hook on screen', 'Promise a payoff'];
 const CAPTION = '3 mistakes killing your reels';
 
 export const EPISODE: Episode = {
@@ -248,27 +247,19 @@ export const EPISODE: Episode = {
       headline: ['Same content.', '*Better first 2 seconds.*'],
       sfx: [{at: 0, sound: 'whoosh'}],
     },
-    {
-      id: '10-recap',
-      durationInFrames: 135,
-      label: 'RECAP',
-      hero: {kind: 'checklist', items: FIX_STEPS},
-      headline: ['Hook first.', '*Logo last.*'],
-      sfx: [{at: 0, sound: 'whoosh'}, {at: 14, sound: 'pop'}, {at: 36, sound: 'pop'}, {at: 58, sound: 'pop'}],
-    },
   ],
   endCard: {
     durationInFrames: 150,
     headline: ['Marketing', '*with a kick.*'],
-    cta: "DM us 'KICK'",
     highlightColor: COLORS.charcoal,
     stemOpacity: 0.15,
-    sfx: [{at: 0, sound: 'whoosh'}, {at: 44, sound: 'pop'}],
+    sfx: [{at: 0, sound: 'whoosh'}],
   },
 };
 
-// Check-tick timing for the recap card (frames after the scene starts).
+// Check-tick timing for a checklist hero (frames after the scene starts).
 export const CHECKLIST = {firstTick: 14, tickGap: 22} as const;
 
 // End-card beats (frames after the end card starts).
-export const END_CARD_TIMING = {logo: 10, headline: 24, cta: 44, handle: 56, email: 64, stem: 4} as const;
+// Without a CTA pill, the handle and email come in at `handleNoCta` / `emailNoCta`.
+export const END_CARD_TIMING = {logo: 10, headline: 24, cta: 44, handle: 56, email: 64, handleNoCta: 44, emailNoCta: 52, stem: 4} as const;

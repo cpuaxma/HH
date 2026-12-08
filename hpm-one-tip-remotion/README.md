@@ -1,7 +1,7 @@
 # HPM "One Tip" reels (Remotion)
 
 1080x1920 · 30fps vertical motion-graphics series for Hot Pepper Media.
-Episode 01: "Your first 2 seconds are everything." (44.0s, 11 scenes).
+Episode 01: "Your first 2 seconds are everything." (39.5s: 9 scenes + end card).
 
 ## Edit
 Everything (text, colours, layout, motion and audio timings, scene list) is in

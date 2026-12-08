@@ -23,8 +23,9 @@ const cuts = raw.map((f, i) => (i ? snap(f) : 0));
 const shots = EPISODE.scenes.map((s, i) => ({name: s.id, frame: Math.floor((cuts[i] + cuts[i + 1]) / 2)}));
 const ecStart = cuts[EPISODE.scenes.length];
 const total = cuts.at(-1);
-shots.push({name: '11-end-card-mid', frame: Math.floor((ecStart + total) / 2)});
-shots.push({name: '11-end-card-final', frame: total - 1});
+const ecId = String(EPISODE.scenes.length + 1).padStart(2, '0');
+shots.push({name: `${ecId}-end-card-mid`, frame: Math.floor((ecStart + total) / 2)});
+shots.push({name: `${ecId}-end-card-final`, frame: total - 1});
 
 const [outDir = 'out/qa', ...extra] = process.argv.slice(2);
 for (const f of extra) shots.push({name: `extra-${f}`, frame: Number(f)});
