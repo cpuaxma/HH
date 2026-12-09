@@ -46,45 +46,71 @@ const PEAK = P.london.clone().lerp(P.newyork, 0.5).add(V(0, 2.4, 0));
 const DEPTH = { ring: 30, cal: 34, fade: 38, logo: 40, coinCta: 43 };
 
 // ======================================================================================
-// camera: keyframes [t, target, zoom, azimuth°]; eased per segment, zoom in log space
+// camera: keyframes [t, target, zoom, azimuth°, elevation°, follow]
+// Every channel runs through a monotone cubic spline: velocity is continuous (no stop-go at
+// keys) and nothing overshoots. `follow` is how strongly the camera drifts toward the coin.
 // ======================================================================================
 const CUP = CENTER.clone().addScaledVector(ISO_UP, -2.9);
+const ISO_EL = EL / DEG;
 const CAM_KEYS = [
-  [0.0, S(-1.4, -4.6), 0.62, 33],
-  [2.15, S(-3.05, -8.15, 0.2), 2.3, 45, 'outCubic'],
-  [2.95, S(-2.95, -8.0, 0.2), 2.42, 46.5],
-  [4.75, S(0.1, 0.9), 1.45, 45],
-  [9.9, S(0.3, 1.25), 1.64, 53],
-  [11.35, S(2.5, 4.6, 1.2), 1.2, 49],
-  [12.95, S(4.7, 8.7), 1.5, 45],
-  [17.95, S(4.5, 9.0), 1.72, 37],
-  [19.25, S(0.7, 12.3, 1.2), 1.22, 41],
-  [20.65, S(-3.4, 16.6), 1.34, 45],
-  [22.75, S(0.6, 12.6, 1.2), 0.98, 46],
-  [28.7, S(0.6, 12.8, 1.2), 1.07, 53],
-  [30.5, CENTER, 0.8, 45],
-  [32.2, CENTER, 0.84, 40],
-  [34.9, CENTER, 0.94, 44],
-  [36.7, CUP, 1.0, 45],
-  [40.0, CUP, 1.08, 45],
+  [0.0, S(-1.0, -3.6), 0.6, 12, 40, 0],
+  [1.95, S(-3.05, -8.2, 0.2), 2.2, 36, 33, 0],
+  [3.05, S(-2.9, -8.0, 0.2), 2.3, 47, 32, 0.35],
+  [4.3, S(-1.5, -4.2, 0.8), 1.55, 46, 35, 0.55],
+  [5.7, S(0, 0.6), 1.9, 38, 32, 0.45],
+  [7.3, S(0.1, 1.0), 1.55, 54, 36, 0.25],
+  [9.9, S(0.4, 1.4), 1.45, 66, 34, 0.25],
+  [11.35, S(2.5, 4.6, 1.2), 1.25, 55, 37, 0.55],
+  [13.0, S(4.7, 8.7), 1.55, 41, 35, 0.3],
+  [15.6, S(4.6, 8.9), 1.75, 29, 32, 0.25],
+  [17.9, S(4.4, 9.1), 1.62, 26, 34, 0.35],
+  [19.3, S(0.8, 12.2, 1.2), 1.25, 38, 36, 0.55],
+  [20.75, S(-3.4, 16.4), 1.4, 53, 33, 0.3],
+  [22.85, S(0.6, 12.6, 1.2), 0.98, 50, 38, 0.12],
+  [25.8, S(0.6, 12.7, 1.2), 1.04, 40, 36, 0.12],
+  [28.7, S(0.6, 12.8, 1.2), 1.08, 31, 35, 0.08],
+  [30.5, CENTER, 0.8, 45, ISO_EL, 0],
+  [32.3, CENTER, 0.84, 61, ISO_EL, 0],
+  [34.9, CENTER, 0.94, 50, ISO_EL, 0],
+  [36.7, CUP, 1.0, 45, ISO_EL, 0],
+  [40.0, CUP, 1.07, 45, ISO_EL, 0],
 ];
-export function camAt(t) {
+const KT = CAM_KEYS.map(k => k[0]);
+const CHANNELS = [k => k[1].x, k => k[1].y, k => k[1].z, k => Math.log(k[2]), k => k[3], k => k[4], k => k[5]]
+  .map(get => {
+    const y = CAM_KEYS.map(get), n = y.length;
+    const d = [], m = [];
+    for (let i = 0; i < n - 1; i++) d.push((y[i + 1] - y[i]) / (KT[i + 1] - KT[i]));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) {
+      const h0 = KT[i] - KT[i - 1], h1 = KT[i + 1] - KT[i];
+      m[i] = d[i - 1] * d[i] <= 0 ? 0 : 3 * (h0 + h1) / ((2 * h1 + h0) / d[i - 1] + (h1 + 2 * h0) / d[i]);
+    }
+    // endpoints: keep the start brisk (hook zoom) but never faster than the first secant allows
+    return { y, m };
+  });
+function spline(ch, t) {
+  t = clamp(t, KT[0], KT[KT.length - 1]);
   let i = 0;
-  while (i < CAM_KEYS.length - 2 && t > CAM_KEYS[i + 1][0]) i++;
-  const a = CAM_KEYS[i], b = CAM_KEYS[i + 1];
-  const e = (E[b[4]] || E.inOutCubic)(seg(t, a[0], b[0]));
-  const target = a[1].clone().lerp(b[1], e);
-  const zoom = Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), e)) * (1 + 0.012 * Math.sin(t * 0.55));
-  const az = lerp(a[3], b[3], e) + 1.2 * Math.sin(t * 0.31 + 0.7);
-  const azr = az * DEG;
-  const dir = V(Math.cos(EL) * Math.sin(azr), Math.sin(EL), Math.cos(EL) * Math.cos(azr));
+  while (i < KT.length - 2 && t > KT[i + 1]) i++;
+  const h = KT[i + 1] - KT[i], s = (t - KT[i]) / h, s2 = s * s, s3 = s2 * s;
+  return (2 * s3 - 3 * s2 + 1) * ch.y[i] + (s3 - 2 * s2 + s) * h * ch.m[i] + (-2 * s3 + 3 * s2) * ch.y[i + 1] + (s3 - s2) * h * ch.m[i + 1];
+}
+// the camera before it follows the coin (the coin's own path only ever uses this one)
+export function camBase(t) {
+  const [x, y, z, lz, azd, eld, follow] = CHANNELS.map(ch => spline(ch, t));
+  const target = V(x, y, z);
+  const zoom = Math.exp(lz) * (1 + 0.01 * Math.sin(t * 0.55));
+  const az = azd + 1.0 * Math.sin(t * 0.31 + 0.7);
+  const azr = az * DEG, elr = eld * DEG;
+  const dir = V(Math.cos(elr) * Math.sin(azr), Math.sin(elr), Math.cos(elr) * Math.cos(azr));
   const right = V(Math.cos(azr), 0, -Math.sin(azr));
   const up = dir.clone().cross(right).normalize();
-  return { target, zoom, az, dir, right, up };
+  return { target, zoom, az, dir, right, up, follow: clamp(follow, 0, 1) };
 }
 // the coin keeps a steady size on screen as the camera zooms
-const coinScale = t => clamp(1.5 / camAt(t).zoom, 0.85, 2.0);
-const R0 = 0.5;          // coin radius at scale 1
+const coinScale = t => clamp(1.55 / camBase(t).zoom, 0.8, 2.0);
+const R0 = 0.56;         // coin radius at scale 1
 
 // ======================================================================================
 // textures
@@ -620,7 +646,7 @@ export async function createWorld(canvas) {
   sun.add(sunHalo, sunGlow, sunCore);
   scene.add(sun);
   const moonG = new THREE.Group();
-  const moonDisc = new THREE.Mesh(new THREE.CircleGeometry(1.05, 40), new THREE.MeshBasicMaterial({ color: '#e9e6da', transparent: true }));
+  const moonDisc = new THREE.Mesh(new THREE.CircleGeometry(0.7, 40), new THREE.MeshBasicMaterial({ color: '#d9dceb', transparent: true }));
   const moonGlow = new THREE.Sprite(spriteM('#9fb3ff', 0.5)); moonGlow.scale.setScalar(7);
   moonG.add(moonGlow, moonDisc);
   scene.add(moonG);
@@ -787,7 +813,19 @@ export async function createWorld(canvas) {
   const logoHalo = new THREE.Sprite(spriteM(C.gold, 0)); logoHalo.scale.setScalar(LOGO_SIZE * 1.9);
   const logoFlash = new THREE.Sprite(spriteM('#fff2c4', 0)); logoFlash.scale.setScalar(4);
   const logoWave = new THREE.Mesh(new THREE.RingGeometry(1, 1.06, 96), additive(new THREE.Color('#ffd36b'), 0));
-  logo.add(logoHalo, logoPlane, logoWave, logoFlash);
+  // a light sweep across the metal of the logo (brighter where the logo is brighter)
+  const glintMat = new THREE.ShaderMaterial({
+    uniforms: { map: { value: logoTex }, pos: { value: -1 }, amt: { value: 0 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D map; uniform float pos; uniform float amt; varying vec2 vUv;
+      void main(){ vec4 c = texture2D(map, vUv); float lum = dot(c.rgb, vec3(.3, .59, .11));
+        float d = (vUv.x + vUv.y * 0.6) - pos; float b = exp(-d * d / 0.0035);
+        gl_FragColor = vec4(vec3(1.0, 0.86, 0.55) * b * lum * amt * c.a, 1.0); }`,
+    transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false,
+  });
+  const logoGlint = new THREE.Mesh(new THREE.PlaneGeometry(LOGO_SIZE, LOGO_SIZE), glintMat);
+  logoGlint.position.z = 0.01;
+  logo.add(logoHalo, logoPlane, logoGlint, logoWave, logoFlash);
   logo.traverse(o => { if (o.material) { o.material.depthTest = false; } o.renderOrder = 9; });
   scene.add(logo);
   const LOGO_P = CENTER.clone().addScaledVector(ISO_DIR, DEPTH.logo);
@@ -821,8 +859,8 @@ export async function createWorld(canvas) {
   const edgeTex = canvasTex(1024, 32, (g, w, h) => {
     for (let x = 0; x < w; x += 8) { g.fillStyle = (x / 8) % 2 ? '#a17a1f' : '#e8c460'; g.fillRect(x, 0, 8, h); }
   });
-  const coinFace = new THREE.MeshStandardMaterial({ map: faceTex, bumpMap: faceTex, bumpScale: 1.6, metalness: 1, roughness: 0.27,
-    envMap, envMapIntensity: 1.4, emissive: new THREE.Color('#ffcf5a'), emissiveMap: faceTex, emissiveIntensity: 0.45 });
+  const coinFace = new THREE.MeshStandardMaterial({ map: faceTex, bumpMap: faceTex, bumpScale: 2.2, metalness: 1, roughness: 0.24,
+    envMap, envMapIntensity: 1.9, emissive: new THREE.Color('#ffcf5a'), emissiveMap: faceTex, emissiveIntensity: 0.3 });
   const coinEdge = new THREE.MeshStandardMaterial({ map: edgeTex, metalness: 1, roughness: 0.3, envMap, envMapIntensity: 1.4,
     emissive: new THREE.Color('#ffcf5a'), emissiveMap: edgeTex, emissiveIntensity: 0.4 });
   // rendered in the transparent pass so that, in the CTA, it draws over the fade-to-black layer
@@ -855,12 +893,15 @@ export async function createWorld(canvas) {
   const sideT = toBed.clone().cross(UP).normalize();
   const BOUNCE = [
     [4.95, PLAZA_T.clone().addScaledVector(toBed, 1.05)],
-    [5.75, PLAZA_T.clone().addScaledVector(toBed, 0.15).addScaledVector(sideT, 0.6)],
-    [6.4, PLAZA_T.clone().addScaledVector(toBed, -0.45).addScaledVector(sideT, 0.35)],
-    [6.85, PLAZA_T.clone().addScaledVector(toBed, -0.7).addScaledVector(sideT, -0.05)],
+    [5.85, PLAZA_T.clone().addScaledVector(toBed, 0.15).addScaledVector(sideT, 0.6)],
+    [6.55, PLAZA_T.clone().addScaledVector(toBed, -0.45).addScaledVector(sideT, 0.35)],
+    [7.0, PLAZA_T.clone().addScaledVector(toBed, -0.7).addScaledVector(sideT, -0.05)],
   ];
-  const BOUNCE_H = [1.7, 0.75, 0.3];
-  const circleT0 = 6.85;
+  const BOUNCE_H = [2.4, 1.2, 0.5];
+  const circleT0 = 7.0;
+  const FLOOR1 = P.bed.clone().add(V(0.78, 0.08, -0.32));
+  const FLOOR2 = P.bed.clone().add(V(1.45, 0.1, 0.95));
+  const mixQ = (a, b, w) => a.clone().slerp(b, w);
   const circAng0 = Math.atan2(BOUNCE[3][1].z - P.tokyo.z, BOUNCE[3][1].x - P.tokyo.x);
   const circRad = BOUNCE[3][1].clone().sub(PLAZA_T).setY(0).length();
   const TOWER_ORB = P.london.clone().add(CLOCK).add(V(0, 3.5, 0));
@@ -875,22 +916,39 @@ export async function createWorld(canvas) {
   }
 
   const segments = [
-    // 1. spinning on the nightstand, then sliding to its edge
-    [0, 2.95, t => {
+    // 1. spinning like a top on the nightstand, hops down, rolls across the floor
+    [0, 3.05, t => {
       const s = coinScale(t);
-      const th = t * 7.5 + 0.4;
-      const slide = E.inOutSine(seg(t, 1.2, 2.9));
-      const p = NIGHTSTAND_TOP.clone().add(V(0, R0 * s, 0)).add(V(0.12, 0, 0.18).multiplyScalar(slide));
-      return { p, a: V(Math.cos(th), 0, Math.sin(th)), spin: 0 };
+      const r = V(0, R0 * s, 0);
+      // spin speeds up, with a slight precessing wobble
+      const th = 0.4 + t * 6.5 + t * t * 1.6;
+      const wob = 0.18 * Math.sin(t * 2.3);
+      const spinA = V(Math.cos(th), wob, Math.sin(th)).normalize();
+      const onStand = { p: NIGHTSTAND_TOP.clone().add(r), q: qFrom(spinA, 0) };
+      const hopDir = FLOOR1.clone().sub(NIGHTSTAND_TOP);
+      const hopU = E.inOutSine(seg(t, 1.55, 2.15));
+      const hop = { p: arc(NIGHTSTAND_TOP.clone().add(r), FLOOR1.clone().add(r), 0.55, hopU), q: qFrom(horizAxle(hopDir), -hopU * 7) };
+      const rollD = FLOOR2.clone().sub(FLOOR1);
+      const rollU = E.inOutSine(seg(t, 2.15, 3.05));
+      const roll = { p: FLOOR1.clone().lerp(FLOOR2, rollU).add(r), q: qFrom(horizAxle(rollD), -7 - rollU * rollD.length() / (R0 * s)) };
+      if (t < 1.55) {
+        const w = smooth(seg(t, 1.4, 1.55));
+        return { p: onStand.p, q: mixQ(onStand.q, hop.q, w) };
+      }
+      if (t < 2.15) {
+        const w = smooth(seg(t, 1.55, 1.75));
+        return { p: hop.p, q: mixQ(onStand.q, hop.q, w).slerp(roll.q, smooth(seg(t, 2.0, 2.15))) };
+      }
+      return roll;
     }],
     // 2. leap from the bedroom into Tokyo
-    [2.95, 4.95, t => {
+    [3.05, 4.95, t => {
       const s = coinScale(t);
-      const u = E.inOutSine(seg(t, 2.95, 4.95));
-      const p0 = NIGHTSTAND_TOP.clone().add(V(0.12, R0 * s, 0.18));
+      const u = E.inOutSine(seg(t, 3.05, 4.95));
+      const p0 = FLOOR2.clone().add(V(0, R0 * s, 0));
       const p1 = BOUNCE[0][1].clone().add(V(0, R0 * s, 0));
       const d = p1.clone().sub(p0);
-      return { p: arc(p0, p1, 4.2, u), a: horizAxle(d), spin: -u * 22 };
+      return { p: arc(p0, p1, 4.4, u), a: horizAxle(d), spin: -u * 24 };
     }],
     // 3. bounces across the Tokyo plaza, then rolls around it
     [4.95, 9.95, t => {
@@ -944,7 +1002,7 @@ export async function createWorld(canvas) {
     }],
     // 8. rides the 24-hour ring
     [29.0, 32.3, t => {
-      const c = camAt(t);
+      const c = camBase(t);
       const ctr = CENTER.clone().addScaledVector(c.dir, DEPTH.ring + 1);
       const ringPt = ang => ctr.clone().addScaledVector(c.right, Math.sin(ang) * RING_R).addScaledVector(c.up, Math.cos(ang) * RING_R);
       const s = coinScale(t);
@@ -958,7 +1016,7 @@ export async function createWorld(canvas) {
     }],
     // 9. hovers on top of the calendar, hopping with each page flip
     [32.3, 35.0, t => {
-      const c = camAt(t);
+      const c = camBase(t);
       const top = CENTER.clone().addScaledVector(c.dir, DEPTH.cal + 2).addScaledVector(c.up, PH * 0.775 + 1.6);
       let hop = 0;
       for (const f of FLIPS) { const u = seg(t, f - 0.05, f + 0.4); hop += 4 * u * (1 - u) * 0.8; }
@@ -972,7 +1030,7 @@ export async function createWorld(canvas) {
     }],
     // 10. flies onto the logo, lands, then glides out and circles the logo's gold rim
     [35.0, 40.01, t => {
-      const c = camAt(t);
+      const c = camBase(t);
       const lc = LOGO_P.clone().addScaledVector(c.dir, DEPTH.coinCta - DEPTH.logo);
       if (t < 36.25) {
         const top = CENTER.clone().addScaledVector(c.dir, DEPTH.cal + 2).addScaledVector(c.up, PH * 0.775 + 1.6);
@@ -995,7 +1053,8 @@ export async function createWorld(canvas) {
     if (i < 0) i = segments.length - 1;
     const cur = segments[i];
     const st = cur[2](t);
-    let q = qFrom(st.a, st.spin);
+    const toQ = x => x.q || qFrom(x.a, x.spin);
+    let q = toQ(st);
     let p = st.p;
     // blend into the previous segment around the boundary so nothing ever jumps
     const prev = segments[i - 1];
@@ -1003,16 +1062,106 @@ export async function createWorld(canvas) {
       const w = smooth(clamp((t - (cur[0] - BLEND)) / (2 * BLEND)));
       const ps = prev[2](t);
       p = ps.p.clone().lerp(p, w);
-      q = qFrom(ps.a, ps.spin).slerp(q, w);
+      q = toQ(ps).slerp(q, w);
     }
     const next = segments[i + 1];
     if (next && t > cur[1] - BLEND) {
       const w = smooth(clamp((t - (cur[1] - BLEND)) / (2 * BLEND)));
       const ns = next[2](t);
       p = p.clone().lerp(ns.p, w);
-      q = q.clone().slerp(qFrom(ns.a, ns.spin), w);
+      q = q.clone().slerp(toQ(ns), w);
     }
     return { p, q };
+  }
+
+  // ======================================================================================
+  // ambient life: market-open light waves, landing rings, traffic, track pulses
+  // ======================================================================================
+  const flatRing = (w = 0.04) => {
+    const m = new THREE.Mesh(new THREE.RingGeometry(1, 1 + w, 96), additive(new THREE.Color('#ffcf6a'), 0));
+    m.rotation.x = -Math.PI / 2;
+    scene.add(m);
+    return m;
+  };
+  const OPEN_WAVES = [['tokyo', 6.3], ['london', 12.3], ['newyork', 19.25]].flatMap(([city, t0]) =>
+    [0, 1].map(k => ({ m: flatRing(k ? 0.025 : 0.05), p: P[city].clone().add(V(0, 0.13, 0)), t0: t0 + k * 0.2 })));
+  const HITS = [2.15, 4.95, 5.85, 6.55, 7.0, 12.75, 21.35, 22.05].map(h => ({ h, m: flatRing(0.06), p: null }));
+  const TRAFFIC = ['tokyo', 'london', 'newyork'].map((city, ci) => {
+    const n = 30;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 5, map: dotTex, color: '#ffe0a0', transparent: true, opacity: 0,
+      depthWrite: false, sizeAttenuation: false, blending: THREE.AdditiveBlending }));
+    scene.add(pts);
+    const R = rng(500 + ci);
+    const cars = [...Array(n)].map((_, i) => ({ lane: i % 2, ph: R() * Math.PI * 2, sp: 0.35 + R() * 0.25 }));
+    return { city, pts, cars };
+  });
+  const PULSES = [[TRACK_TL, 9.6, 12.4], [TRACK_LN, 17.7, 20.2]].map(([tr, a, b]) => ({
+    tr, a, b,
+    head: (() => { const s2 = new THREE.Sprite(spriteM('#fff0c0', 0)); scene.add(s2); return s2; })(),
+    dots: [0, 1, 2, 3].map(() => { const s2 = new THREE.Sprite(spriteM('#ffd27a', 0)); scene.add(s2); return s2; }),
+  }));
+
+  function ambient(t, lvl, cam) {
+    for (const w of OPEN_WAVES) {
+      const u = seg(t, w.t0, w.t0 + 1.4);
+      w.m.visible = u > 0 && u < 1;
+      w.m.position.copy(w.p);
+      w.m.scale.setScalar(1.25 + 5.0 * E.outCubic(u));
+      w.m.material.opacity = 0.95 * (1 - u) * smooth(clamp(u * 8));
+    }
+    for (const hit of HITS) {
+      const u = seg(t, hit.h, hit.h + 0.65);
+      hit.m.visible = u > 0 && u < 1;
+      if (!hit.m.visible) continue;
+      if (!hit.p) { const c = coinAt(hit.h); hit.p = c.p.clone().add(V(0, -R0 * coinScale(hit.h) + 0.03, 0)); }
+      hit.m.position.copy(hit.p);
+      hit.m.scale.setScalar(0.25 + 1.5 * E.outCubic(u) * coinScale(hit.h));
+      hit.m.material.opacity = 0.85 * (1 - u);
+    }
+    for (const tf of TRAFFIC) {
+      const a = tf.pts.geometry.attributes.position;
+      const c = P[tf.city];
+      tf.cars.forEach((car, i) => {
+        const r = car.lane ? 1.73 : 1.57;
+        const ang = car.ph + (car.lane ? -1 : 1) * car.sp * t;
+        a.setXYZ(i, c.x + Math.cos(ang) * r, c.y + 0.12, c.z + Math.sin(ang) * r);
+      });
+      a.needsUpdate = true;
+      tf.pts.material.opacity = 0.9 * clamp(lvl[tf.city]) * (1 - seg(t, 35.3, 36.5));
+    }
+    for (const pl of PULSES) {
+      const rev = seg(t, pl.a, pl.b);
+      pl.head.visible = rev > 0 && rev < 1;
+      if (pl.head.visible) {
+        pl.head.position.copy(pl.tr.curve.getPointAt(rev));
+        pl.head.scale.setScalar(1.3 + 0.3 * Math.sin(t * 20));
+        pl.head.material.opacity = 0.95;
+      }
+      pl.dots.forEach((d, k) => {
+        const u = ((t - pl.b) * 0.3 + k / 4) % 1;
+        const on = t > pl.b ? smooth(clamp((t - pl.b) * 2)) * (1 - seg(t, 34.8, 35.6)) : 0;
+        d.visible = on > 0;
+        if (!d.visible) return;
+        d.position.copy(pl.tr.curve.getPointAt(clamp(u)));
+        d.scale.setScalar(0.9);
+        d.material.opacity = 0.75 * on * Math.sin(Math.PI * clamp(u));
+      });
+    }
+  }
+
+  // the live camera: the base camera plus a soft, lagging follow of the coin (across the screen only)
+  function camAt(t) {
+    const c = camBase(t);
+    if (c.follow > 0.001) {
+      const avg = V();
+      for (let i = 0; i < 10; i++) avg.add(coinAt(t - i * 0.07).p);
+      const off = avg.multiplyScalar(0.1).sub(c.target);
+      off.addScaledVector(c.dir, -off.dot(c.dir));
+      c.target.addScaledVector(off, c.follow);
+    }
+    return c;
   }
 
   // ======================================================================================
@@ -1053,9 +1202,10 @@ export async function createWorld(canvas) {
       else L.mat.color.copy(L.mat.userData.base).multiplyScalar(L.off + (L.k - L.off) * k);
     }
     // stagger: override per building for the "one by one" switch-on
-    for (const b of tokyoB) { const m = b.obj.material[0]; m.emissiveIntensity = 1.35 * lvl.tokyo * E.outCubic(seg(t, 6.3 + b.dist * 0.45, 6.8 + b.dist * 0.45)) / Math.max(0.2, E.inOutSine(seg(t, 6.3, 8.6))); }
-    for (const b of londonB) { const m = b.obj.material[0]; m.emissiveIntensity = 1.35 * lvl.london * E.outCubic(seg(t, 12.3 + b.dist * 0.42, 12.8 + b.dist * 0.42)) / Math.max(0.2, E.inOutSine(seg(t, 12.3, 14.4))); }
-    for (const b of nyB) { const m = b.obj.material[0]; m.emissiveIntensity = 1.35 * lvl.newyork * E.outCubic(seg(t, b.at + 0.35, b.at + 0.85)) / Math.max(0.2, E.inOutSine(seg(t, 19.2, 21.4))); }
+    const flash = u => E.outCubic(u) + 0.7 * Math.sin(Math.PI * u) * (1 - u);   // switch-on with a brief flare
+    for (const b of tokyoB) { const m = b.obj.material[0]; m.emissiveIntensity = 1.35 * lvl.tokyo * flash(seg(t, 6.3 + b.dist * 0.45, 7.0 + b.dist * 0.45)) / Math.max(0.2, E.inOutSine(seg(t, 6.3, 8.6))); }
+    for (const b of londonB) { const m = b.obj.material[0]; m.emissiveIntensity = 1.35 * lvl.london * flash(seg(t, 12.3 + b.dist * 0.42, 13.0 + b.dist * 0.42)) / Math.max(0.2, E.inOutSine(seg(t, 12.3, 14.4))); }
+    for (const b of nyB) { const m = b.obj.material[0]; m.emissiveIntensity = 1.35 * lvl.newyork * flash(seg(t, b.at + 0.35, b.at + 1.05)) / Math.max(0.2, E.inOutSine(seg(t, 19.2, 21.4))); }
     for (const k of ['tokyo', 'london', 'newyork']) islands[k].rimMat.color.copy(C.gold).multiplyScalar(0.22 + 1.5 * lvl[k]);
     islands.bed.rimMat.color.copy(C.gold).multiplyScalar(0.3 + 0.4 * (1 - seg(t, 3, 5)));
 
@@ -1127,7 +1277,7 @@ export async function createWorld(canvas) {
       const k1 = E.inOutSine(seg(t, 4.2, 8.2)), k2 = E.inOutSine(seg(t, 10.3, 13.5)), k3 = E.inOutSine(seg(t, 18.2, 21.0));
       const anchor = P.tokyo.clone().lerp(P.london, k2).lerp(P.newyork, k3);
       const rise = lerp(-3.0, 4.2, k1) + 0.6 * k2 + 0.4 * k3;
-      sun.position.copy(anchor).addScaledVector(ISO_DIR, -45).addScaledVector(ISO_RIGHT, -1.2).add(V(0, rise * 1.22, 0));
+      sun.position.copy(anchor).addScaledVector(cam.dir, -45).addScaledVector(cam.right, -1.2).add(V(0, rise * 1.22, 0));
       sun.quaternion.copy(camera.quaternion);
       const vis = E.inOutSine(seg(t, 4.2, 6.0)) * (1 - 0.55 * E.inOutSine(seg(t, 10.5, 13.0))) * (1 - E.inOutSine(seg(t, 19.0, 22.0)));
       sunCore.material.opacity = vis;
@@ -1135,15 +1285,15 @@ export async function createWorld(canvas) {
       sunHalo.material.opacity = 0.3 * vis;
       sunLight.intensity = 1.6 * vis;
       hemi.intensity = 1.05 + 0.35 * vis;
-      moonG.position.copy(P.bed).addScaledVector(ISO_DIR, -45).addScaledVector(ISO_RIGHT, 2.4).add(V(0, 7.6 * 1.22, 0));
+      moonG.position.copy(P.bed).addScaledVector(cam.dir, -45).addScaledVector(cam.right, -3.7).add(V(0, 1.6 * 1.22, 0));
       moonG.quaternion.copy(camera.quaternion);
       const mv = 1 - E.inOutSine(seg(t, 5.0, 8.0));
-      moonDisc.material.opacity = mv; moonGlow.material.opacity = 0.5 * mv;
+      moonDisc.material.opacity = 0.62 * mv; moonGlow.material.opacity = 0.3 * mv;
     }
 
     // stars: parallax and slow twinkle
     {
-      const r = cam.target.dot(ISO_RIGHT), u = cam.target.dot(ISO_UP);
+      const r = cam.target.dot(cam.right) + cam.az * 0.25, u = cam.target.dot(cam.up);
       stars.position.set(-r * 0.08, -u * 0.08, 0);
       stars.scale.setScalar(Math.pow(cam.zoom, -0.75));
       stars.children.forEach((p, i) => { p.material.opacity = p.userData.op * (0.8 + 0.2 * Math.sin(t * (1.1 + i * 0.7) + i)); });
@@ -1233,7 +1383,7 @@ export async function createWorld(canvas) {
       logo.visible = show > 0.001;
       logo.position.copy(LOGO_P);
       logo.quaternion.copy(camera.quaternion);
-      logo.rotateY((1 - E.outCubic(seg(t, 35.15, 36.2))) * 0.5);
+      logo.rotateY((1 - E.outBack(seg(t, 35.15, 36.3))) * 1.45);
       logo.scale.setScalar(Math.max(0.001, show));
       logoPlane.material.opacity = clamp(seg(t, 35.15, 35.6) * 1.2);
       const land = seg(t, 36.25, 37.1);
@@ -1241,6 +1391,9 @@ export async function createWorld(canvas) {
       logoFlash.scale.setScalar(4 + 10 * E.outCubic(land));
       logoWave.material.opacity = t > 36.25 ? 0.8 * (1 - land) : 0;
       logoWave.scale.setScalar(1 + (LOGO_RIM + 0.6) * E.outCubic(land));
+      const sw = t < 38 ? seg(t, 36.45, 37.3) : seg(t, 38.5, 39.35);
+      glintMat.uniforms.pos.value = -0.35 + 2.3 * E.inOutSine(sw);
+      glintMat.uniforms.amt.value = (sw > 0 && sw < 1 ? 2.6 : 0) * clamp(show);
       logoHalo.material.opacity = (0.12 + 0.1 * E.inOutSine(seg(t, 36.25, 37.0)) + 0.03 * Math.sin(t * 2)) * clamp(show);
     }
 
@@ -1258,10 +1411,10 @@ export async function createWorld(canvas) {
       const pulse = 0.5 + 0.5 * Math.sin(t * 3.4);
       const hookGlow = 1 + 0.5 * (1 - seg(t, 2.5, 4)) * pulse;
       coinGlow.position.copy(p);
-      coinGlow.scale.setScalar(3.4 * s * hookGlow);
-      coinGlow.material.opacity = 0.75;
-      coinLight.position.copy(p).add(V(0, 0.4, 0));
-      coinLight.intensity = (14 + 6 * pulse) * (1 - seg(t, 35.2, 36.2));
+      coinGlow.scale.setScalar(2.5 * s * hookGlow);
+      coinGlow.material.opacity = 0.5;
+      coinLight.position.copy(p).add(V(0, 1.1, 0));
+      coinLight.intensity = (9 + 4 * pulse) * (1 - seg(t, 35.2, 36.2));
       // trail: past positions, brighter when moving fast
       const pp = coinAt(t - 0.05).p;
       const speed = p.distanceTo(pp) / 0.05;
@@ -1275,7 +1428,7 @@ export async function createWorld(canvas) {
         sp.material.depthTest = !cta; sp.renderOrder = cta ? 10 : 0;
       });
       // sparks when it lands
-      const hits = [4.95, 5.75, 6.4, 12.75, 21.35, 22.05, 36.25];
+      const hits = [2.15, 4.95, 5.85, 6.55, 12.75, 21.35, 22.05, 36.25];
       sparks.forEach((sp, i) => {
         let best = null;
         for (const h of hits) if (t >= h && t < h + 0.8) best = h;
@@ -1291,8 +1444,9 @@ export async function createWorld(canvas) {
       });
     }
 
+    ambient(t, lvl, cam);
     composer.render();
   }
 
-  return { render, renderer };
+  return { render, renderer, camAt, coinAt };
 }

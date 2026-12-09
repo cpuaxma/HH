@@ -1,6 +1,8 @@
 // Renders the 40 s video: frames are stepped in headless Chromium (Three.js + HTML text),
 // split across WORKERS parallel browsers, encoded to H.264 and muxed with audio/mix.wav.
-// Usage: node scripts/render.js [out/miran-gold-market.mp4]     env: WORKERS=3 FPS=30
+// Motion blur: each frame averages SUB subframes spread over a SHUTTER fraction of the frame
+// (default 4 subframes, 180° shutter), so fast moves blur like a real camera instead of strobing.
+// Usage: node scripts/render.js [out/miran-gold-market.mp4]     env: WORKERS=3 FPS=30 SUB=4 SHUTTER=0.5
 const { chromium } = require('playwright');
 const { spawn, execFileSync } = require('child_process');
 const serve = require('./serve');
@@ -10,6 +12,7 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'out', 'miran-gold-market.mp4'));
 const FPS = +(process.env.FPS || 30), DURATION = 40, FRAMES = FPS * DURATION;
 const WORKERS = +(process.env.WORKERS || 3);
+const SUB = +(process.env.SUB || 4), SHUTTER = +(process.env.SHUTTER || 0.5);
 const TMP = path.join(ROOT, 'out', 'parts');
 
 async function worker(port, k, from, to, progress) {
@@ -21,13 +24,18 @@ async function worker(port, k, from, to, progress) {
   const err = await page.evaluate(() => window.BOOT_ERROR);
   if (err) throw new Error(err);
   const file = path.join(TMP, `part${k}.mp4`);
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
+  const blur = SUB > 1 ? ['-vf', `tmix=frames=${SUB},select='not(mod(n+1\\,${SUB}))',setpts=N/(${FPS}*TB)`, '-r', String(FPS)] : [];
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS * SUB), '-i', '-', ...blur,
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '12', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
     '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', file], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = from; f < to; f++) {
-    await page.evaluate(t => window.renderFrame(t), f / FPS);
-    const png = await page.screenshot({ type: 'png' });
-    if (!ff.stdin.write(png)) await new Promise(r => ff.stdin.once('drain', r));
+    for (let k = 0; k < SUB; k++) {
+      const off = SUB > 1 ? ((k + 0.5) / SUB - 0.5) * SHUTTER : 0;
+      const t = Math.min(DURATION - 1e-3, Math.max(0, (f + off) / FPS));
+      await page.evaluate(t => window.renderFrame(t), t);
+      const png = await page.screenshot({ type: 'png' });
+      if (!ff.stdin.write(png)) await new Promise(r => ff.stdin.once('drain', r));
+    }
     progress();
   }
   ff.stdin.end();

@@ -11,6 +11,15 @@ A 40-second vertical educational reel (1080×1920, 30fps, H.264 MP4) with an Ara
 ## How it's built
 
 - **3D:** Three.js r169 with an orthographic camera at the true isometric angle (`src/world.js`): low-poly floating islands, windowed buildings, soft PCF shadows, an emissive gold coin with an environment map, a light trail, bloom, and a tilt-shift blur at the top and bottom for a subtle depth of field. Every frame is a pure function of `t`, so frames render in any order, in parallel, with no jitter.
+- **Motion:**
+  - **Camera:** a monotone cubic spline through every channel (target, zoom, azimuth, elevation), so moves never stop and start at keyframes and never overshoot. The camera also orbits (up to about 35° around the world) and softly follows the coin with a small lag.
+  - **Ambient motion:**
+    - Each city's opening sends a light wave across its island, and each window flares as it switches on.
+    - The coin leaves a ring wherever it lands.
+    - Traffic lights circle the lit plazas.
+    - A bright head draws each gold track, and pulses keep travelling along it afterwards.
+    - The logo flips in and gets two light sweeps.
+- **Motion blur:** every output frame averages 4 subframes over a 180° shutter (`SUB`, `SHUTTER` in `scripts/render.js`).
 - **Text:** HTML/CSS in Cairo (bundled through `@fontsource/cairo`), RTL (`src/overlay.js`). Words animate whole, never letter by letter, so Arabic letters always stay joined. The subtitle pill highlights the word being spoken, using edge-tts word timings.
 - **Voice:** edge-tts, `ar-SA-HamedNeural` (`scripts/make-vo.py`). The TTS input carries diacritics and spells out the numbers, and "Miran Gold" is read as "ميران جولد" for pronunciation. Everything on screen still uses English digits and the English brand name. The lines run at +8% speed, and the recap and CTA lines at +14% and +16%, so the whole voice-over fits in 40 seconds.
 - **Audio mix:** `scripts/build-timeline.py` places each line, writes `src/timeline.js` (the subtitle cues and word times) and `out/subtitles.srt`, synthesises the ding, chime, whoosh and page-flip sounds with numpy (quiet, under the voice) and writes `audio/mix.wav`. The final mux normalises the mix to -15 LUFS.
@@ -21,7 +30,7 @@ A 40-second vertical educational reel (1080×1920, 30fps, H.264 MP4) with an Ara
 npm install
 python3 scripts/make-vo.py          # only if you change the voice lines (needs network); writes audio/vo-*.wav
 python3 scripts/build-timeline.py   # subtitles, SRT, audio mix
-node scripts/render.js              # about 5 minutes with 3 workers (WORKERS=3); writes out/miran-gold-market.mp4
+node scripts/render.js              # about 20 minutes with 3 workers (SUB=1 for a 5-minute draft without blur)
 python3 scripts/check-frames.py     # 6 check frames with the safe zones drawn on
 ```
 
@@ -48,6 +57,6 @@ No opening hours or clock times appear on screen. The London clock faces have ti
 - **Voice-over text:** `scripts/lines.json` (`tts` is what is spoken, `sub` is what is shown).
 - **Subtitle chunking, line starts and sound-effect cues:** the top of `scripts/build-timeline.py`.
 - **Headlines:** `TITLES` in `src/overlay.js`.
-- **Camera moves:** `CAM_KEYS` in `src/world.js`.
+- **Camera moves:** `CAM_KEYS` in `src/world.js`: `[time, target, zoom, azimuth, elevation, follow]`.
 - **The coin's path:** `segments` in `src/world.js`.
 - **Safe zones:** the headline starts at 270px from the top. The subtitle pill ends 330px above the bottom, and the disclaimer ends 262px above it.

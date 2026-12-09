@@ -13,6 +13,7 @@ const stage = document.getElementById('stage');
   const world = await createWorld(document.getElementById('gl'));
   const overlay = createOverlay();
   window.renderFrame = t => { world.render(t); overlay.update(t); };
+  window.WORLD = world;
 
   const q = new URLSearchParams(location.search);
   const fit = () => {
