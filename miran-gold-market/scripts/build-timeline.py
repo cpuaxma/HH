@@ -13,25 +13,36 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 48000
 DURATION = 40.0
 
-# when each line starts (seconds); scenes are timed around these
-VO_START = {"hook": 0.25, "tokyo": 4.25, "london": 10.25, "newyork": 18.15, "recap": 29.1, "cta": 35.15}
+# where each line sits: ("start", t) puts the line's start at t; (i, t) lands its i-th word at t,
+# so the key word hits its visual beat (the city appearing, the countdown, the calendar)
+ANCHOR = {
+    "hook": ("start", 0.25),
+    "tokyo": (3, 5.1),        # طوكيو as Tokyo comes into view
+    "london": (3, 11.95),     # لندن as London's buildings pop up
+    "ny1": (2, 18.95),        # نيويورك as New York rises
+    "ny2": (4, 23.95),        # أربع as the 4-hour countdown starts
+    "recap1": (2, 30.45),     # أربعًا (24) as the ring completes its first turn
+    "recap2": ("start", 33.1),
+    "cta": ("start", 35.3),
+}
 
 # subtitle chunks: (first TTS word index, text). "\n" = line break (max 2 short lines)
 CHUNKS = {
-    "hook":    [(0, "وأنت نائم..."), (2, "من يحرّك سعر الذهب؟")],
-    "tokyo":   [(0, "تبدأ الرحلة من طوكيو."), (4, "تضيء أولى الأضواء،\nويبدأ التداول.")],
-    "london":  [(0, "بعد ساعات، تستيقظ لندن،"), (4, "أكبر مركز لتداول\nالعملات في العالم،"), (10, "فتشتعل الحركة.")],
-    "newyork": [(0, "ثم تفتح نيويورك،\nويلتقي السوقان معًا."), (6, "هنا ذروة التداول:"),
-                (9, "نحو 4 ساعات من أقوى\nحركة وأعلى سيولة.")],
-    "recap":   [(0, "هكذا يعمل الذهب:"), (3, "24 ساعة يوميًا،"), (7, "5 أيام أسبوعيًا.")],
-    "cta":     [(0, "تابع Miran Gold"), (3, "لتتعلم متى تتداول... وكيف.")],
+    "hook":   [(0, "وأنت نائم..."), (2, "من يحرّك الذهب؟")],
+    "tokyo":  [(0, "تبدأ الرحلة من طوكيو...\nويبدأ التداول.")],
+    "london": [(0, "بعد ساعات، تستيقظ لندن،"), (4, "أكبر مركز تداول في العالم.")],
+    "ny1":    [(0, "ثم تفتح نيويورك،\nويلتقي السوقان.")],
+    "ny2":    [(0, "هنا ذروة التداول:"), (3, "نحو 4 ساعات من أعلى سيولة.")],
+    "recap1": [(0, "يُتداول الذهب 24 ساعة يوميًا،")],
+    "recap2": [(0, "5 أيام أسبوعيًا.")],
+    "cta":    [(0, "تابع Miran Gold..."), (3, "لتعرف متى تتداول.")],
 }
-# which subtitle word gets highlighted when each TTS word is spoken (the recap reads "24" as two words)
-WORD_MAP = {"recap": [0, 1, 2, 3, 3, 4, 5, 6, 7, 8]}
+# which subtitle word lights up for each spoken word (recap1 says "24" as two words)
+WORD_MAP = {"recap1": [0, 1, 2, 2, 3, 4]}
 
 # sound effects: (time, kind, gain)
 SFX = [
-    (2.95, "whoosh", 0.16), (4.95, "ding", 0.10), (6.6, "chime", 0.05),
+    (3.05, "whoosh", 0.16), (4.95, "ding", 0.10), (6.6, "chime", 0.05),
     (10.05, "whoosh", 0.14), (12.75, "ding", 0.09),
     (18.05, "whoosh", 0.14), (20.55, "ding", 0.08), (22.15, "chime", 0.07),
     (29.0, "whoosh", 0.15), (32.45, "flip", 0.05), (32.9, "flip", 0.05), (33.35, "flip", 0.05),
@@ -84,8 +95,9 @@ def synth(kind, rng):
 def main():
     raw = {l["id"]: l for l in json.load(open(os.path.join(ROOT, "audio", "vo-raw.json"), encoding="utf-8"))}
     lines, cues = [], []
-    for lid, start in VO_START.items():
+    for lid, (wi_a, ta) in ANCHOR.items():
         r = raw[lid]
+        start = ta if wi_a == "start" else round(ta - max(0.0, r["words"][wi_a]["t"]), 3)
         end = start + r["duration"]
         wmap = WORD_MAP.get(lid, list(range(len(r["words"]))))
         words_abs = [round(start + max(0.0, w["t"]), 3) for w in r["words"]]
@@ -107,6 +119,8 @@ def main():
             cues.append({"line": lid, "t0": round(c0, 3), "t1": round(c1, 3), "text": text, "words": wt})
         lines.append({"id": lid, "start": start, "end": round(end, 3)})
         assert end < DURATION - 0.3, (lid, end)
+        if len(lines) > 1:
+            assert lines[-2]["end"] + 0.15 <= start, ("lines overlap", lines[-2]["id"], lid)
     for a, b in zip(cues, cues[1:]):  # no overlaps
         a["t1"] = round(min(a["t1"], b["t0"]), 3)
 

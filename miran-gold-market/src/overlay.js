@@ -17,10 +17,15 @@ const TITLES = [
 const WORD_STAGGER = 0.09, IN = 0.5, OUT = 0.38;
 
 // subtitle lines (for the pill's fade in/out between lines)
+// voice lines closer than 0.6s share one pill, so it doesn't dip between them
 const LINES = VO.map(v => {
   const cs = CUES.filter(c => c.line === v.id);
   return { t0: cs[0].t0, t1: cs[cs.length - 1].t1 };
-});
+}).reduce((acc, l) => {
+  const last = acc[acc.length - 1];
+  if (last && l.t0 - last.t1 < 0.6) last.t1 = l.t1; else acc.push({ ...l });
+  return acc;
+}, []);
 
 export function createOverlay() {
   const $ = id => document.getElementById(id);
