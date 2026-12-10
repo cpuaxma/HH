@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, spring, useCurrentFrame} from 'remotion';
 import {CAPTION_STYLE, CaptionChunk, SCENES} from '../config';
 import {COLORS, EASE, FONT, GOLD_GRADIENT} from '../theme';
-import {FPS, parseCaption, ramp, tokenTimes} from '../timing';
+import {FPS, parseCaption, ramp, tokenTimes, TOTAL_FRAMES} from '../timing';
 
 const EXIT = 7; // frames
 
@@ -18,7 +18,8 @@ const Chunk: React.FC<{chunk: CaptionChunk}> = ({chunk}) => {
   const tokens = parseCaption(chunk.text);
   const times = tokenTimes(chunk);
   const endF = chunk.end * FPS;
-  const exit = ramp(frame, endF - EXIT, endF, [0, 1], EASE.in);
+  // the last caption holds to the final frame instead of fading out
+  const exit = endF >= TOTAL_FRAMES ? 0 : ramp(frame, endF - EXIT, endF, [0, 1], EASE.in);
 
   return (
     <div
@@ -121,7 +122,7 @@ export const Captions: React.FC = () => {
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       {SCENES.flatMap((s) => s.captions)
-        .filter((c) => t >= c.start - 0.05 && t < c.end)
+        .filter((c) => t >= c.start - 0.05 && (t < c.end || frame >= TOTAL_FRAMES - 1))
         .map((c) => (
           <Chunk key={`${c.start}-${c.text}`} chunk={c} />
         ))}

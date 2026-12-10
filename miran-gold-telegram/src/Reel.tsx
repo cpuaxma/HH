@@ -5,6 +5,13 @@ import {Captions} from './components/Captions';
 import {SceneShell} from './components/SceneShell';
 import {SCENES, TRANSITION_SECONDS} from './config';
 import {Scene01Hook} from './scenes/Scene01Hook';
+import {Scene02Snap} from './scenes/Scene02Snap';
+import {Scene03Copy} from './scenes/Scene03Copy';
+import {Scene04News} from './scenes/Scene04News';
+import {Scene05Reports} from './scenes/Scene05Reports';
+import {Scene06Community} from './scenes/Scene06Community';
+import {Scene07Support} from './scenes/Scene07Support';
+import {RiskFooter, Scene08Cta} from './scenes/Scene08Cta';
 import {Placeholder} from './scenes/Placeholder';
 import {COLORS} from './theme';
 import {sec, TOTAL_FRAMES} from './timing';
@@ -12,13 +19,13 @@ import {sec, TOTAL_FRAMES} from './timing';
 /** One component per scene, keyed by the scene id in config.ts. */
 const SCENE_COMPONENTS: Record<string, React.FC> = {
   hook: Scene01Hook,
-  snap: Placeholder,
-  copy: Placeholder,
-  news: Placeholder,
-  reports: Placeholder,
-  community: Placeholder,
-  support: Placeholder,
-  cta: Placeholder,
+  snap: Scene02Snap,
+  copy: Scene03Copy,
+  news: Scene04News,
+  reports: Scene05Reports,
+  community: Scene06Community,
+  support: Scene07Support,
+  cta: Scene08Cta,
 };
 
 export const Reel: React.FC = () => {
@@ -41,6 +48,9 @@ export const Reel: React.FC = () => {
       })}
       <Vignette />
       <Grain />
+      <Sequence from={sec(SCENES[SCENES.length - 1].start)} name="Risk footer">
+        <RiskFooter />
+      </Sequence>
       <Captions />
     </AbsoluteFill>
   );

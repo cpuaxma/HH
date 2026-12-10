@@ -6,7 +6,6 @@
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render MiranGoldTelegram out/miran-gold-telegram.mp4 --codec=h264 --crf=18 --muted",
-    "preview:scene1": "remotion render MiranGoldTelegram out/preview-scene1.mp4 --codec=h264 --crf=20 --muted --frames=0-119",
     "still": "remotion still MiranGoldTelegram",
     "subs": "node --no-warnings scripts/build-subs.mjs",
     "typecheck": "tsc --noEmit"

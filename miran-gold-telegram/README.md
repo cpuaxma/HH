@@ -2,7 +2,18 @@
 
 A silent, 40-second, 1080×1920, 30fps 2.5D explainer reel in Arabic that invites viewers to join the Miran Gold Telegram channel (https://t.me/Mirangold1).
 
-**Status:** scaffold and scene 1 (hook) are finished. Scenes 2–8 currently render a placeholder background (captions already run for the full 40 seconds).
+Final render: `out/miran-gold-telegram.mp4` (H.264, 1200 frames = 40.0s, no audio track).
+
+| # | Time | Scene | Component |
+|---|------|-------|-----------|
+| 1 | 0–4s | Hook: trader alone, six red screens, alerts, flying papers, coffee tipping, spinning clock, shake + fast push-in | `Scene01Hook.tsx` (+ `HookRoom.tsx`) |
+| 2 | 4–7s | Finger snap freezes the chaos, screens shut off, logo with gold light sweep | `Scene02Snap.tsx` |
+| 3 | 7–15s | Dashboard trades fly into the phone and are copied; toggle switches automatic → manual (finger taps "نسخ") → automatic | `Scene03Copy.tsx` |
+| 4 | 15–20s | Spinning newspapers, "عاجل" banner and alert pop-ups, live chart spikes on the news | `Scene04News.tsx` |
+| 5 | 20–25s | Calendar pages flip through the week, weekly report slides in, 3D gold bars rise (no figures) | `Scene05Reports.tsx` |
+| 6 | 25–30s | Silhouettes around a glowing table, network links, lightbulb moment, book/chart/cap/target icons | `Scene06Community.tsx` |
+| 7 | 30–33.5s | Spinning 24-hour clock with 24/7, headset badge, chat bubbles with late-night timestamps | `Scene07Support.tsx` |
+| 8 | 33.5–40s | Gift box opens (coins, light beam, copy icon), paper plane flies into the Telegram button, end card with logo, t.me/Mirangold1, "الرابط في البايو" and the risk footer | `Scene08Cta.tsx` |
 
 ## Edit timings and text
 
@@ -21,7 +32,6 @@ After editing, run `npm run subs` to rebuild `captions.srt` and `voiceover-scrip
 npm install
 npm run studio          # live preview
 npm run render          # out/miran-gold-telegram.mp4 (no audio track)
-npm run preview:scene1  # out/preview-scene1.mp4, frames 0-119
 npm run subs            # captions.srt + voiceover-script.txt
 ```
 
@@ -34,6 +44,7 @@ If Remotion can't download its Chromium (offline or firewalled), point it at an 
 - `src/theme.ts`: colors (gold `#D4AF37`, navy night palette), font (Cairo), easings
 - `src/timing.ts`: seconds↔frames, beats, caption parsing and word timing
 - `src/components/`: `Camera` (2.5D parallax stage and layers), `Atmosphere` (glow, dust, light rays, vignette, grain), `Captions`, `SceneShell` (transitions), `Logo`
+- `src/components/Kit.tsx`: shared pieces (drifting camera, night backdrop with floor grid, glass panels, coins, logo reveal)
 - `src/scenes/`: one component per scene; `HookRoom` is the trader's office, shared by scenes 1 and 2
 
 ## Logo
