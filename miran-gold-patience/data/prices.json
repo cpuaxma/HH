@@ -1,0 +1,55 @@
+{
+  "_note": "Every price the film uses. verify.py computes all on-screen values from these; nothing is typed by hand. USD per troy ounce.",
+  "investment_usd": 1000,
+  "base": {
+    "label": "1971 purchase (year-end 1970 LBMA PM)",
+    "date": "1970-12-31", "price": 37.38, "status": "verified",
+    "sources": [
+      {"name": "Macrotrends, gold prices 100-year table (1970 year close $37.38)", "url": "https://pro.macrotrends.net/1333/historical-gold-prices-100-year-chart"},
+      {"name": "SimianX, gold price by year (end-1970 $37.38, last LBMA PM)", "url": "https://www.simianx.ai/stories/gold-price-by-year-every-year-1971-2026-table"}
+    ]
+  },
+  "years": [
+    {"year": 1980, "brief_price": 589.75, "price": 589.75, "date": "1980-12-30", "status": "verified, date corrected",
+     "note": "Last PM fix of 1980 was 30 Dec, not 31 Dec (31 Dec had only an AM fix, $589.50).",
+     "sources": [
+       {"name": "SDBullion 1980 table (30 Dec 1980: AM 587.00, PM 589.75)", "url": "https://sdbullion.com/gold-prices-1980"},
+       {"name": "gold.de 1980 (Letzter Kurs 30.12.1980: 589,75 USD)", "url": "https://www.gold.de/kurse/goldpreis/entwicklung/1980/"}
+     ]},
+    {"year": 2000, "brief_price": 274.45, "price": 272.65, "date": "2000-12-29", "status": "FLAG: brief figure not confirmed",
+     "note": "274.45 appears on 28 Dec 2000 (AM/PM unclear). The last listed fix of the year is 272.65 on 29 Dec. Using the lower 272.65. The on-screen claim (about $7,300) holds for both: 7,294 vs 7,342.",
+     "sources": [
+       {"name": "SDBullion 2000 table (28 Dec 274.45/274.60, 29 Dec 272.65)", "url": "https://sdbullion.com/gold-prices-2000"},
+       {"name": "Metalcharts 2000 (year-end close about $272)", "url": "https://metalcharts.org/gold-price-history/2000"}
+     ]},
+    {"year": 2010, "brief_price": 1405.50, "price": 1405.50, "date": "2010-12-30", "status": "verified, date corrected",
+     "note": "Last PM fix of 2010 was 30 Dec; 31 Dec had an AM fix only (1,410.25).",
+     "sources": [
+       {"name": "World Gold Council press release, gold price in 2010 (US$1,405.50 on the 30 Dec London PM fix)", "url": "https://www.gold.org/news-and-events/press-releases/gold-price-2010-driven-recovery-key-sectors-demand-and-continued"},
+       {"name": "SDBullion 2010 table (30 Dec: AM 1,411.50, PM 1,405.50)", "url": "https://sdbullion.com/gold-prices-2010"}
+     ]},
+    {"year": 2020, "brief_price": 1887.60, "price": 1887.60, "date": "2020-12-30", "status": "verified, date corrected",
+     "note": "LBMA published no PM price on 31 Dec 2020; 1,887.60 is the 30 Dec PM.",
+     "sources": [
+       {"name": "CoinNews, 30 Dec 2020 (London PM up $13.30 to $1,887.60)", "url": "https://www.coinnews.net/2020/12/30/gold-ends-near-2-month-high"},
+       {"name": "gold.ge year-end LBMA PM table (2020: 1,888 rounded)", "url": "https://gold.ge/gold-price-chart-history/"}
+     ]},
+    {"year": 2025, "brief_price": 4367.80, "price": 4367.80, "date": "2025-12-30", "status": "verified (secondary sources only)",
+     "note": "LBMA held no PM auction on 31 Dec 2025, so 30 Dec is the last PM of the year. No primary LBMA/ICE table reachable. A 31 Dec spot close of 4,339.65 still gives more than $116,000.",
+     "sources": [
+       {"name": "SimianX (2025 year-end LBMA PM 30 Dec: $4,367.80)", "url": "https://www.simianx.ai/stories/gold-price-by-year-every-year-1971-2026-table"},
+       {"name": "Bullion Trading LLC, December 2025 (close $4,367.80 on 30 Dec)", "url": "https://learn.bulliontradingllc.com/charts/gold-price-in-december-2025/"},
+       {"name": "LBMA, 2025 auction closing times (no PM auction 31 Dec 2025)", "url": "https://www.lbma.org.uk/articles/market-and-lbma-price-auction-closing-times-2025"}
+     ]}
+  ],
+  "live": {
+    "label": "Spot on render day", "as_of": "2026-12-12", "price": 3730.00,
+    "note": "Spot, not an LBMA fix. 12 Dec 2026 is a Saturday, so this is the last traded level of Friday 11 Dec. Sources ranged $3,729.01-$3,744.74; 3,730 is the middle of the three timestamped quotes. Re-check on the day you post: gold moved 3.9% in one session this week (10 Dec close $3,682.96).",
+    "sources": [
+      {"name": "Kitco gold chart ($3,729.80)", "url": "https://www.kitco.com/charts/gold"},
+      {"name": "goldprice.com ($3,730.84)", "url": "https://goldprice.com/"},
+      {"name": "MarketsGrid ($3,731, 12 Dec)", "url": "https://marketsgrid.com/gold-price"}
+    ]
+  },
+  "thresholds": {"today_value": [95000, 105000], "today_multiple": [95, 105]}
+}

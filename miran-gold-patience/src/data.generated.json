@@ -1,0 +1,38 @@
+{
+  "ounces": 26.75,
+  "ouncesAbout": 27,
+  "basePriceRounded": 37,
+  "1980": {
+    "value": 15777.15,
+    "shown": 15000,
+    "kind": "more_than"
+  },
+  "2000": {
+    "value": 7294.01,
+    "shown": 7300,
+    "kind": "about"
+  },
+  "2010": {
+    "value": 37600.32,
+    "shown": 37000,
+    "kind": "more_than"
+  },
+  "2020": {
+    "value": 50497.59,
+    "shown": 50000,
+    "kind": "more_than"
+  },
+  "2025": {
+    "value": 116848.58,
+    "shown": 116000,
+    "kind": "more_than"
+  },
+  "today": {
+    "value": 99785.98,
+    "shown": 100000,
+    "multiple": 99.79,
+    "multipleShown": 100,
+    "spot": 3730.0,
+    "asOf": "2026-12-12"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "_note": "Single source of timing, in seconds. Read by the Remotion film (src/) and by the sound design (scripts/make_sfx.py). Hard cap 39.5 s.",
+  "fps": 30,
+  "duration": 39.5,
+  "shots": [
+    {"id": 1, "start": 0.0,  "end": 4.0,  "name": "Hook: the spinning coin"},
+    {"id": 2, "start": 4.0,  "end": 8.0,  "name": "1971: counting bills, the bar slides in"},
+    {"id": 3, "start": 8.0,  "end": 12.0, "name": "1980: trading floor, the Trader sells"},
+    {"id": 4, "start": 12.0, "end": 18.0, "name": "2000: rain, dusty vault, red CRT"},
+    {"id": 5, "start": 18.0, "end": 24.0, "name": "2010-2020: light returns, the vault opens"},
+    {"id": 6, "start": 24.0, "end": 29.0, "name": "2025: night office, phones flash green"},
+    {"id": 7, "start": 29.0, "end": 35.0, "name": "Today: morning coffee, a small dip"},
+    {"id": 8, "start": 35.0, "end": 39.5, "name": "The gold bar, then the end card"}
+  ],
+  "captions": [
+    {"key": "hookA",  "start": 0.4,  "end": 3.1},
+    {"key": "hookB",  "start": 3.0,  "end": 5.6},
+    {"key": "y1971",  "start": 5.5,  "end": 8.1},
+    {"key": "y1980",  "start": 8.6,  "end": 11.9},
+    {"key": "y2000",  "start": 13.0, "end": 17.8},
+    {"key": "y2010",  "start": 18.4, "end": 21.1},
+    {"key": "y2020",  "start": 21.2, "end": 23.9},
+    {"key": "y2025",  "start": 24.5, "end": 28.8},
+    {"key": "todayA", "start": 29.4, "end": 32.1},
+    {"key": "todayB", "start": 32.1, "end": 35.0},
+    {"key": "moral",  "start": 35.4, "end": 39.5}
+  ],
+  "counter": {
+    "in": 4.0, "out": 35.4,
+    "keys": [
+      {"at": 4.0,  "to": "base",  "dur": 0.0},
+      {"at": 8.6,  "to": "1980",  "dur": 1.5},
+      {"at": 12.8, "to": "2000",  "dur": 2.6},
+      {"at": 18.4, "to": "2010",  "dur": 1.6},
+      {"at": 21.2, "to": "2020",  "dur": 1.2},
+      {"at": 24.5, "to": "2025",  "dur": 1.6},
+      {"at": 30.0, "to": "today", "dur": 1.8}
+    ]
+  },
+  "slate": {
+    "in": 4.0, "out": 35.4,
+    "keys": [
+      {"at": 4.0,  "year": "1971", "scene": "02"},
+      {"at": 8.2,  "year": "1980", "scene": "03"},
+      {"at": 12.2, "year": "2000", "scene": "04"},
+      {"at": 18.2, "year": "2010", "scene": "05"},
+      {"at": 21.1, "year": "2020", "scene": "05"},
+      {"at": 24.2, "year": "2025", "scene": "06"},
+      {"at": 29.2, "year": "2026", "scene": "07"}
+    ]
+  },
+  "endCard": {"logoIn": 37.0, "disclaimerIn": 36.9}
+}

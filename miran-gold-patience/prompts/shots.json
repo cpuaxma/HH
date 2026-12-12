@@ -1,0 +1,76 @@
+{
+  "_note": "Prompt pack for scripts/generate.py. Step 1 makes the character reference sheets, step 2 a locked 9:16 reference frame per shot (built from those sheets so every face matches), step 3 animates each frame with image-to-video. Footage must contain no text, numbers, logos or brands: all type is added in post.",
+  "style": "Photoreal prestige-drama cinematography. Anamorphic lens look with oval bokeh and a faint horizontal flare, very shallow depth of field, 35mm film grain, volumetric light through haze, deep charcoal blacks, warm gold (#D4AF37) highlights. Gold is always the brightest source in frame. Vertical 9:16 composition, subject in the middle third.",
+  "negative": "text, captions, subtitles, letters, words, numbers, digits, ticker symbols, legible screens, logos, brand names, watermarks, signage, currency symbols, cartoon, illustration, CGI look, plastic skin, extra fingers, deformed hands, warped faces, jitter, morphing, low resolution",
+  "characters": {
+    "investor": {
+      "sheet": "Character reference sheet on a plain dark grey studio background, soft key light: THE INVESTOR, a fictional calm Arab man in his early 40s, short neat dark beard, deep-set warm brown eyes, a steady patient expression, strong brow, tailored dark charcoal wool overcoat over a white shirt. A single gold coin held between thumb and forefinger. Three views side by side: front, three-quarter, profile. Photoreal, not a real person.",
+      "eras": {
+        "1971": "early 40s, dark beard, 1970s wide-lapel charcoal coat, thin dark tie",
+        "1980": "late 40s, first grey at the temples, 1980s double-breasted charcoal suit with structured shoulders",
+        "2000": "early 50s, beard salted with grey, plain dark wool coat, open collar",
+        "2010": "mid 50s, grey beard, slim modern charcoal coat",
+        "2025": "late 50s, silver beard, fine lines, sharp minimalist black coat",
+        "today": "late 50s, silver beard, soft knit sweater under an open dark coat, relaxed"
+      }
+    },
+    "trader": {
+      "sheet": "Character reference sheet on a plain dark grey studio background: THE IMPATIENT TRADER, a fictional restless man in his early 30s, wiry build, damp forehead with a sheen of sweat, darting eyes, slightly crooked loosened tie, rolled shirt sleeves, a chunky steel wristwatch he keeps glancing at. Three views side by side: front, three-quarter, profile. Photoreal, expressive face, a comic foil. Not a real person.",
+      "eras": {
+        "1980": "early 30s, big 1980s hair, pinstripe shirt, wide suspenders, loosened wide tie",
+        "2000": "early 50s, receding hair, rumpled grey suit, the same steel watch",
+        "2025": "late 50s, thinning hair, expensive but rumpled navy suit, still sweating"
+      }
+    },
+    "guard": {
+      "sheet": "Character reference sheet on a plain dark grey studio background: THE VAULT GUARD, a fictional old man in his late 60s, white moustache, kind tired eyes, plain dark grey guard uniform with no badges, insignia or text. Three views: front, three-quarter, profile. Photoreal. Not a real person."
+    }
+  },
+  "shots": [
+    {
+      "id": 1, "duration": 4.0, "cast": ["investor"], "era": "2025",
+      "frame": "Extreme macro of a gold coin spinning on its edge on a dark walnut table, motion-blurred rim, a single hard gold key light raking across it, dust in the beam. Deep in the background, totally out of focus, the silhouette of THE INVESTOR seated, still.",
+      "motion": "The coin spins fast, wobbles lower and faster, then drops flat with a small bounce. The instant it settles, the focus racks from the coin to THE INVESTOR's calm face behind it, which sharpens into view. Very slow push-in. Locked-off camera otherwise."
+    },
+    {
+      "id": 2, "duration": 4.0, "cast": ["investor"], "era": "1971",
+      "frame": "1971. Warm tungsten light, heavy grain, faded warm film stock. Close top-down three-quarter shot of a leather-topped desk: a man's hands (THE INVESTOR's, 1970s cuffs) counting plain unmarked paper bills into a neat pile beside a brass desk lamp. Bills show no legible printing.",
+      "motion": "The hands count bills one by one onto the pile, unhurried. A small polished gold bar slides into frame from the right across the leather and stops beside the money, catching the lamp light. Slow dolly-in."
+    },
+    {
+      "id": 3, "duration": 4.0, "cast": ["investor", "trader"], "era": "1980",
+      "frame": "1980. A packed trading floor at full roar, traders in shoulder-padded suits waving paper slips, phones on long cords, haze and flickering overhead light, warm gold highlights. In the foreground THE IMPATIENT TRADER (1980 look). Behind him in sharp contrast, THE INVESTOR (1980 look) stands perfectly still in the chaos, lit by a soft gold light. No legible boards or signs.",
+      "motion": "THE IMPATIENT TRADER shoves a paper slip at a clerk, sells, and breaks into a smug grin, checking his watch. Around them the crowd surges. THE INVESTOR does not move. Handheld energy, slow push past the Trader toward the Investor."
+    },
+    {
+      "id": 4, "duration": 6.0, "cast": ["investor", "trader"], "era": "2000",
+      "frame": "2000. Desaturated, cold blue-grey grade. A dim office at dusk with rain streaming down a tall window. An old CRT monitor glows a flickering red with abstract falling bars (no characters). In the background a dusty open vault with a faint gold glow inside. THE IMPATIENT TRADER (2000 look) leans in the doorway smirking at THE INVESTOR (2000 look), who sits motionless, coin in hand, watching the rain.",
+      "motion": "Rain runs down the glass in the foreground. The CRT flickers. The Trader taps his watch and smirks. The Investor does not move, only turns the coin once between his fingers. Very slow lateral dolly across the window."
+    },
+    {
+      "id": 5, "duration": 6.0, "cast": ["investor", "guard"], "era": "2010",
+      "frame": "2010s. Light returns: a grand vault corridor, crowds blurred in the foreground, wall of flat screens glowing green with abstract rising bars (no characters). A massive round steel vault door stands ahead, a seam of golden light at its edge. THE INVESTOR (2010 look) stands before it; THE VAULT GUARD watches silently from the side.",
+      "motion": "The screens flip from red to green in a ripple. The huge vault door swings slowly open and warm gold light floods out across the Investor's face and the polished floor, revealing stacked glowing gold bars. Slow crane up and push-in."
+    },
+    {
+      "id": 6, "duration": 5.0, "cast": ["investor", "trader"], "era": "2025",
+      "frame": "2025. A sleek modern glass office at night, city lights bokeh behind, cool blue ambience with gold accents. Several phones on the desk lit with glowing green abstract charts (no characters). THE IMPATIENT TRADER (2025 look) stares at a large monitor in open-mouthed disbelief. Behind him THE INVESTOR (2025 look) stands calm, half in shadow, gold rim light.",
+      "motion": "Phones vibrate and light up green one after another across the desk. The Trader slowly takes off his glasses and rubs his face, stunned. The Investor watches, a faint calm smile. Slow push-in on the Trader, rack focus to the Investor."
+    },
+    {
+      "id": 7, "duration": 6.0, "cast": ["investor"], "era": "today",
+      "frame": "Today. A calm, sunlit apartment in the early morning, soft warm window light, gold tones. THE INVESTOR (today look) sits at a wooden table with a small cup of coffee. Behind him, softly out of focus, a slim screen shows an abstract line that dips slightly (no characters).",
+      "motion": "He lifts the cup, sips, and sets it back on its saucer, unbothered. Steam curls in the light. The screen behind him shows the small dip. Very slow push-in. Stillness."
+    },
+    {
+      "id": 8, "duration": 4.5, "cast": [], "era": "today",
+      "frame": "A single polished gold bar resting on black velvet in total darkness, one tight gold key light carving its edges, faint haze, perfect reflections. Unmarked bar, no stamps or text.",
+      "motion": "A very slow push-in on the bar. Near the end a second identical bar drops gently onto it out of darkness, a heavy settle, dust lifting in the beam. Then hold."
+    },
+    {
+      "id": "7b", "optional": true, "duration": 1.0, "cast": ["guard"], "era": "today",
+      "frame": "THE VAULT GUARD in a dim gold-lit vault doorway, looking into camera.",
+      "motion": "He gives a single slow nod. Nothing else moves."
+    }
+  ]
+}

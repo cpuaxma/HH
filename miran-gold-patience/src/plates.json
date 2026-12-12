@@ -1,0 +1,11 @@
+{
+  "_note": "One entry per shot. file is relative to public/. Leave file null to show the placeholder plate. trim = seconds skipped at the head of the generated clip; rate < 1 slows it down (a 8 s clip at 0.75 covers 6 s of film with a slower, heavier move).",
+  "1": {"file": null, "trim": 0.3, "rate": 1},
+  "2": {"file": null, "trim": 0.3, "rate": 1},
+  "3": {"file": null, "trim": 0.3, "rate": 1},
+  "4": {"file": null, "trim": 0.3, "rate": 0.8},
+  "5": {"file": null, "trim": 0.3, "rate": 0.8},
+  "6": {"file": null, "trim": 0.3, "rate": 1},
+  "7": {"file": null, "trim": 0.3, "rate": 0.8},
+  "8": {"file": null, "trim": 0.3, "rate": 1}
+}
