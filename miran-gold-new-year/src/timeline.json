@@ -1,6 +1,7 @@
 {
   "fps": 30,
   "duration": 39.8,
+  "voiceOver": false,
   "scenes": {
     "s1": [0, 5.9],
     "s2": [5.9, 11.0],

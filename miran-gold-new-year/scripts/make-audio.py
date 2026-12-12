@@ -5,8 +5,9 @@ No music, no samples: each effect is built here from sine waves and filtered noi
 (original, licence-free, deterministic). Cue times come from src/timeline.json and the
 word timings in src/vo.json, the same data the visuals use, so sound and picture stay in sync.
 
-Mix: VO on top; SFX are ducked under the voice; light shared room reverb on SFX;
-final loudness normalised with ffmpeg loudnorm (-14 LUFS integrated, -1.5 dBTP).
+Mix: "voiceOver" in src/timeline.json switches the VO on or off (currently off: SFX only).
+With VO on, it sits on top and the SFX are ducked under it. Light shared room reverb on SFX;
+final loudness normalised with ffmpeg loudnorm (-14 LUFS integrated target, -2.5 dBTP ceiling).
 
 Usage: python3 scripts/make-audio.py      (needs numpy, scipy, ffmpeg)
 """
@@ -443,9 +444,9 @@ def build():
     wet = np.stack([signal.fftconvolve(sfx[:, c], ir[:, c])[:N] for c in range(2)], axis=1)
     sfx = sfx + wet * 0.12
 
-    # voice-over
+    # voice-over (off when timeline.json has "voiceOver": false; subtitles keep the same timing)
     vo = np.zeros(N)
-    for v in TL['vo']:
+    for v in (TL['vo'] if TL.get('voiceOver', True) else []):
         x = read_wav(os.path.join(ROOT, 'public', 'vo', v['key'] + '.wav'))
         x = x / (np.sqrt(np.mean(x[np.abs(x) > 0.02] ** 2)) + 1e-9) * 0.16  # same loudness for every line
         i = int(v['at'] * SR)
@@ -455,7 +456,7 @@ def build():
     # duck the SFX under the voice
     e = np.abs(vo)
     e = signal.sosfilt(signal.butter(1, 8, fs=SR, output='sos'), e)
-    duck = 1 - 0.55 * np.clip(e / 0.05, 0, 1)
+    duck = 1 - 0.55 * np.clip(e / 0.05, 0, 1)  # all ones when there is no VO
     duck = signal.sosfilt(signal.butter(1, 6, fs=SR, output='sos'), duck)
     sfx *= duck[:, None]
 
@@ -481,10 +482,10 @@ if __name__ == '__main__':
     raw = os.path.join(out_dir, 'mix-raw.wav')
     write(raw, build())
     # two-pass loudness normalisation to social-media level
-    meas = subprocess.run(['ffmpeg', '-hide_banner', '-i', raw, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'],
+    meas = subprocess.run(['ffmpeg', '-hide_banner', '-i', raw, '-af', 'loudnorm=I=-14:TP=-2.5:LRA=11:print_format=json', '-f', 'null', '-'],
                           capture_output=True, text=True).stderr
     j = json.loads(meas[meas.rindex('{'):meas.rindex('}') + 1])
-    af = ('loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:'
+    af = ('loudnorm=I=-14:TP=-2.5:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:'
           'measured_thresh={input_thresh}:offset={target_offset}:linear=true').format(**j)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', af, '-ar', str(SR), '-c:a', 'pcm_s16le',
                     os.path.join(out_dir, 'mix.wav')], check=True)

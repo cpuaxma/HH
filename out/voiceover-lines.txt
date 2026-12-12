@@ -1,4 +1,5 @@
-Miran Gold New Year reel: voice-over lines (MSA, edge-tts ar-SA-HamedNeural, rate +16%)
+Miran Gold New Year reel: voice-over lines and subtitle timings (MSA, edge-tts ar-SA-HamedNeural, rate +16%)
+NOTE: the voice-over is muted in the final video (sound effects only). The on-screen subtitles still use these timings.
 Video length: 39.8 s. Times are mm:ss.cc from the start of the video.
 
 [00:00.60 - 00:05.31]  Scene 1 (Hook)

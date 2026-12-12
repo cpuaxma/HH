@@ -1,12 +1,12 @@
 # Miran Gold: New Year reel (2027)
 
-A 39.8-second vertical Arabic reel for the Miran Gold community: 1080×1920, 30fps, 1,194 frames. It's built in Remotion and rendered in headless Chromium, so Arabic text is shaped and joined correctly. It has an MSA voice-over, burned-in Arabic subtitles and synthesized sound effects. There's **no music**.
+A 39.8-second vertical Arabic reel for the Miran Gold community: 1080×1920, 30fps, 1,194 frames. It's built in Remotion and rendered in headless Chromium, so Arabic text is shaped and joined correctly. It has burned-in Arabic subtitles and synthesized sound effects. There's **no music and no voice-over in the final cut**: the soundtrack is SFX only. The MSA voice-over is still generated and drives the subtitle timing, and it can be switched back on (see Voice-over).
 
 Outputs, at the repo root:
 
 - `out/miran-gold-new-year.mp4`: H.264 High, CRF 17, yuv420p, AAC 192k, `+faststart`.
 - `out/preview-frames/`: one 1080×1920 still per scene.
-- `out/voiceover-lines.txt`: every VO line with its start and end time.
+- `out/voiceover-lines.txt`: every VO and subtitle line with its start and end time. The VO is muted in the final cut, but the subtitles keep these timings.
 
 ## Scenes
 
@@ -39,6 +39,8 @@ Papercut scenes change with a torn paper sheet sweeping up the frame, which hide
 
 Behind a TLS-intercepting proxy, run `VO_CA_BUNDLE=/path/to/ca.pem python3 scripts/make-vo.py`.
 
+**The voice is off in the final cut.** `"voiceOver": false` in `src/timeline.json` leaves it out of the mix. The subtitles still follow its word timings. To bring it back, set the flag to `true` and run `bash scripts/render.sh`.
+
 ## Sound
 
 `scripts/make-audio.py` synthesizes every effect from sine waves and filtered noise with numpy and scipy, so there are no samples and no licences to worry about:
@@ -51,7 +53,7 @@ Behind a TLS-intercepting proxy, run `VO_CA_BUNDLE=/path/to/ca.pem python3 scrip
 - **Scene 6:** cork pop and fizz, a bonk, a slide whistle, a thud, a notification chime and boings.
 - **Scene 7:** shimmer, distant fireworks and one quiet bell strike.
 
-The effects are ducked under the voice and given a shared room reverb. The mix is normalised to -14 LUFS with a -1.5 dBTP true peak and written to `public/audio/mix.wav`.
+The effects share a room reverb; they're only ducked when the voice-over is switched on. The mix is normalised towards -14 LUFS with a -2.5 dBTP ceiling. With SFX only it lands at about -15 LUFS. It's written to `public/audio/mix.wav`.
 
 ## Render
 
