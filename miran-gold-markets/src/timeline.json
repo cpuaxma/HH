@@ -1,0 +1,168 @@
+{
+  "_doc": "Single source of truth for timing. All times in SECONDS. Scene 'start'/'end' are global; 'beats' and caption 'from'/'to' are LOCAL to the scene. Move a scene and everything inside it (animation beats, captions, SFX) moves with it. Read by src/timeline.ts (video) and scripts/make_sfx.py (audio).",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transition": {
+    "_doc": "Zoom-through: camera flies into the hero for 'out' seconds, white flash at the cut, emerges for 'in' seconds. out+in must stay under 0.7.",
+    "out": 0.32,
+    "in": 0.32
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 5,
+      "transitionIn": "none",
+      "beats": {"objectsIn": 0.1, "sparkle": 1.35, "shock": 1.45, "glint": 3.4},
+      "captions": [
+        {"from": 0.35, "to": 2.75, "text": "لماذا يتحرك الذهب\nوالعملات الرقمية والدولار"},
+        {"from": 2.75, "to": 4.85, "text": "في اللحظة نفسها تقريبًا؟"}
+      ]
+    },
+    {
+      "id": "grid",
+      "start": 5,
+      "end": 8,
+      "transitionIn": "continuous",
+      "beats": {"pullback": 0.0, "gridIn": 0.35, "pulse": 0.9},
+      "captions": [
+        {"from": 0.2, "to": 2.8, "text": "لأن هناك قرارات وأرقامًا اقتصادية\nتحرّك الأسواق كلها."}
+      ]
+    },
+    {
+      "id": "fomc",
+      "start": 8,
+      "end": 18,
+      "transitionIn": "zoom",
+      "beats": {"rise": 0.35, "land": 1.5, "gavel": 2.55, "percent": 3.3, "ratesUp": 5.9, "dollarSwell": 6.3, "goldSink": 8.1},
+      "captions": [
+        {"from": 0.2, "to": 1.8, "text": "أولًا، أسعار الفائدة.", "pill": "Interest Rates"},
+        {"from": 1.8, "to": 4.2, "text": "يجتمع البنك المركزي الأمريكي،\nالمعروف بالاحتياطي الفيدرالي،", "pill": "FOMC"},
+        {"from": 4.2, "to": 5.9, "text": "ليقرر رفع الفائدة أو خفضها.", "pill": "FOMC"},
+        {"from": 5.9, "to": 7.95, "text": "وعندما ترتفع الفائدة،\nيزداد الإقبال على الدولار،"},
+        {"from": 7.95, "to": 9.8, "text": "وغالبًا يتراجع الذهب\nلأنه لا يمنح عائدًا."}
+      ]
+    },
+    {
+      "id": "cpi",
+      "start": 18,
+      "end": 28,
+      "transitionIn": "zoom",
+      "beats": {"tagIn": 0.05, "inflate": 1.6, "arrow": 4.5, "shake": 6.3, "shift": 7.0},
+      "captions": [
+        {"from": 0.2, "to": 1.8, "text": "ثانيًا، التضخم.", "pill": "Inflation"},
+        {"from": 1.8, "to": 4.4, "text": "وتقيس أرقام مؤشر أسعار المستهلك\nارتفاع الأسعار.", "pill": "CPI"},
+        {"from": 4.4, "to": 6.2, "text": "فإذا جاءت أعلى من المتوقع،", "pill": "CPI"},
+        {"from": 6.2, "to": 7.9, "text": "يزداد احتمال رفع الفائدة،"},
+        {"from": 7.9, "to": 9.8, "text": "فيتحرك الدولار والذهب فورًا."}
+      ]
+    },
+    {
+      "id": "nfp",
+      "start": 28,
+      "end": 39,
+      "transitionIn": "zoom",
+      "beats": {"caseIn": 0.05, "open": 1.4, "pour": 1.7, "skyline": 4.2, "strong": 6.0, "weak": 7.8, "goldGlow": 9.4},
+      "captions": [
+        {"from": 0.2, "to": 1.7, "text": "ثالثًا، الوظائف.", "pill": "NFP"},
+        {"from": 1.7, "to": 4.0, "text": "ويصدر تقرير الوظائف غير الزراعية\nفي بداية كل شهر تقريبًا،", "pill": "NFP"},
+        {"from": 4.0, "to": 6.0, "text": "ويبيّن عدد الوظائف الجديدة\nفي الاقتصاد الأمريكي."},
+        {"from": 6.0, "to": 7.8, "text": "فإذا جاء قويًا، يرتفع الدولار غالبًا."},
+        {"from": 7.8, "to": 9.4, "text": "وإذا جاء ضعيفًا،\nتزداد توقعات خفض الفائدة،"},
+        {"from": 9.4, "to": 10.8, "text": "فيستفيد الذهب."}
+      ]
+    },
+    {
+      "id": "crypto",
+      "start": 39,
+      "end": 46,
+      "transitionIn": "zoom",
+      "beats": {"coinIn": 0.05, "shrink": 1.8, "multiply": 3.3, "glow": 4.6},
+      "captions": [
+        {"from": 0.2, "to": 2.0, "text": "رابعًا، العملات الرقمية.", "pill": "Crypto"},
+        {"from": 2.0, "to": 4.2, "text": "وغالبًا ما تستفيد\nمن الفائدة المنخفضة،"},
+        {"from": 4.2, "to": 6.8, "text": "لأن المال الرخيص يدفع المستثمرين\nنحو الأصول الأعلى مخاطرة."}
+      ]
+    },
+    {
+      "id": "caution",
+      "start": 46,
+      "end": 52,
+      "transitionIn": "zoom",
+      "beats": {"scaleIn": 0.05, "tiltA": 1.1, "question": 1.9, "tiltB": 2.6, "numbers": 3.5, "compare": 4.3},
+      "captions": [
+        {"from": 0.2, "to": 1.8, "text": "لكن هذه العلاقات ليست ثابتة،"},
+        {"from": 1.8, "to": 3.6, "text": "فقد تتغير بحسب توقعات السوق،"},
+        {"from": 3.6, "to": 5.85, "text": "والمهم هو الفرق بين\nالرقم الصادر والرقم المتوقع."}
+      ]
+    },
+    {
+      "id": "cta",
+      "start": 52,
+      "end": 57,
+      "transitionIn": "collapse",
+      "beats": {"logo": 0.45, "wordmark": 1.25, "sweep": 1.7},
+      "captions": [
+        {"from": 0.7, "to": 4.85, "text": "تابع Miran Gold لتفهم ما يحرّك الأسواق\nقبل أن تتداول."}
+      ]
+    }
+  ],
+  "sfx": {
+    "_doc": "Cues reference a scene id + beat name (or a number of local seconds). Whooshes at every transition, a UI pop on every caption and a riser before every cue marked riser:true are added automatically by scripts/make_sfx.py.",
+    "cues": [
+      {"scene": "hook", "at": "objectsIn", "type": "impact", "gain": 0.55},
+      {"scene": "hook", "at": "sparkle", "type": "shimmer", "gain": 0.8, "riser": true},
+      {"scene": "hook", "at": "shock", "type": "impact", "gain": 0.95},
+      {"scene": "hook", "at": "shock", "type": "whoosh", "gain": 0.55},
+      {"scene": "hook", "at": "glint", "type": "shimmer", "gain": 0.45},
+      {"scene": "grid", "at": "pullback", "type": "whoosh", "gain": 0.6},
+      {"scene": "grid", "at": "gridIn", "type": "shimmer", "gain": 0.4},
+      {"scene": "grid", "at": "pulse", "type": "tick", "gain": 0.35},
+      {"scene": "grid", "at": 1.5, "type": "tick", "gain": 0.3},
+      {"scene": "grid", "at": 2.1, "type": "tick", "gain": 0.3},
+      {"scene": "fomc", "at": "rise", "type": "whoosh", "gain": 0.45},
+      {"scene": "fomc", "at": "land", "type": "impact", "gain": 0.9, "riser": true},
+      {"scene": "fomc", "at": "gavel", "type": "gavel", "gain": 1.0},
+      {"scene": "fomc", "at": "percent", "type": "shimmer", "gain": 0.6},
+      {"scene": "fomc", "at": "ratesUp", "type": "whoosh", "gain": 0.5, "riser": true},
+      {"scene": "fomc", "at": "dollarSwell", "type": "shimmer", "gain": 0.55},
+      {"scene": "fomc", "at": "goldSink", "type": "impact", "gain": 0.45},
+      {"scene": "cpi", "at": "tagIn", "type": "impact", "gain": 0.75},
+      {"scene": "cpi", "at": "inflate", "type": "riserShort", "gain": 0.4},
+      {"scene": "cpi", "at": 2.2, "type": "tick", "gain": 0.3},
+      {"scene": "cpi", "at": 2.8, "type": "tick", "gain": 0.3},
+      {"scene": "cpi", "at": 3.4, "type": "tick", "gain": 0.3},
+      {"scene": "cpi", "at": 4.0, "type": "tick", "gain": 0.3},
+      {"scene": "cpi", "at": "arrow", "type": "whoosh", "gain": 0.6, "riser": true},
+      {"scene": "cpi", "at": "arrow", "type": "shimmer", "gain": 0.5},
+      {"scene": "cpi", "at": "shake", "type": "impact", "gain": 0.85},
+      {"scene": "cpi", "at": "shift", "type": "whoosh", "gain": 0.35},
+      {"scene": "nfp", "at": "caseIn", "type": "impact", "gain": 0.75},
+      {"scene": "nfp", "at": "open", "type": "click", "gain": 0.7, "riser": true},
+      {"scene": "nfp", "at": "pour", "type": "whoosh", "gain": 0.45},
+      {"scene": "nfp", "at": 2.1, "type": "pop", "gain": 0.25},
+      {"scene": "nfp", "at": 2.5, "type": "pop", "gain": 0.25},
+      {"scene": "nfp", "at": 2.9, "type": "pop", "gain": 0.25},
+      {"scene": "nfp", "at": 3.3, "type": "pop", "gain": 0.25},
+      {"scene": "nfp", "at": "skyline", "type": "shimmer", "gain": 0.55},
+      {"scene": "nfp", "at": "strong", "type": "impact", "gain": 0.7, "riser": true},
+      {"scene": "nfp", "at": "strong", "type": "shimmer", "gain": 0.5},
+      {"scene": "nfp", "at": "weak", "type": "whooshDown", "gain": 0.5},
+      {"scene": "nfp", "at": "goldGlow", "type": "coins", "gain": 0.6, "riser": true},
+      {"scene": "crypto", "at": "coinIn", "type": "coin", "gain": 0.7},
+      {"scene": "crypto", "at": "shrink", "type": "whooshDown", "gain": 0.45},
+      {"scene": "crypto", "at": "multiply", "type": "coins", "gain": 0.75, "riser": true},
+      {"scene": "crypto", "at": "glow", "type": "shimmer", "gain": 0.6},
+      {"scene": "caution", "at": "scaleIn", "type": "impact", "gain": 0.7},
+      {"scene": "caution", "at": "tiltA", "type": "coin", "gain": 0.4},
+      {"scene": "caution", "at": "question", "type": "shimmer", "gain": 0.5},
+      {"scene": "caution", "at": "tiltB", "type": "coin", "gain": 0.4},
+      {"scene": "caution", "at": "numbers", "type": "whoosh", "gain": 0.4},
+      {"scene": "caution", "at": "compare", "type": "pop", "gain": 0.5},
+      {"scene": "cta", "at": "logo", "type": "impact", "gain": 0.8, "riser": true},
+      {"scene": "cta", "at": "logo", "type": "shimmer", "gain": 0.7},
+      {"scene": "cta", "at": "sweep", "type": "whoosh", "gain": 0.3}
+    ]
+  }
+}
