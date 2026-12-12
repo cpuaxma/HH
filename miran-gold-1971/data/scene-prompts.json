@@ -1,0 +1,30 @@
+{
+  "style": "Painterly vintage storybook illustration with an early-1900s Parisian feel. Gouache on textured paper, visible soft brush strokes, flat-ish shading with gentle gradients, warm ochre, teal and deep navy palette with burnished gold accents, soft film grain, muted warm light. Vertical 9:16 composition: keep the main subject in the middle band of the frame, leave the top fifth as calm, low-detail background, and keep the bottom quarter darker and simple.",
+  "negative": "Absolutely no text, letters, words, numbers, digits, numerals, labels, signage, logos, price tags, captions, watermarks or signatures anywhere in the image. Any paper, newspaper, banknote, ticker tape or clock face must be blank or covered only in abstract, illegible scribble marks with no numerals. No photorealism, no 3D render look, no modern objects.",
+  "characters": {
+    "investor": "THE INVESTOR: a slim gentleman in his forties with a large waxed black handlebar mustache, neatly slicked dark hair, expressive eyebrows, wearing a deep navy three-piece suit, white wing-collar shirt, teal cravat and a thin gold watch chain.",
+    "banker": "THE BANKER: his friend, a stout, jovial gentleman with a bushy chestnut walrus mustache, round rosy cheeks and a balding crown, wearing a warm brown tweed three-piece suit and a brown bowler hat."
+  },
+  "reference": {
+    "id": "ref",
+    "prompt": "Character reference sheet on a plain warm ochre paper background: THE INVESTOR and THE BANKER standing side by side, full body, front three-quarter view, friendly expressions, evenly lit. Nothing else in the frame."
+  },
+  "scenes": [
+    {"id": "s1", "brief": "Dim vault, investor holds one gold bar, eyebrow raised",
+     "prompt": "Inside a dim old bank vault with a huge round steel vault door standing open behind him, THE INVESTOR stands holding a single gleaming gold bar up in one hand, one eyebrow raised in curiosity, looking at the bar. Warm lamplight on the gold, deep navy and teal shadows. Medium shot, waist up."},
+    {"id": "s2", "brief": "Brass scale: one small gold bar vs a stack of bills",
+     "prompt": "A polished brass balance scale on a wooden bank counter, perfectly balanced: on one pan a single small gold bar, on the other pan a tall tied stack of plain, blank pale-green paper banknotes with no printing. THE INVESTOR and THE BANKER lean in on either side in soft focus, studying it. Warm ochre light, teal wall."},
+    {"id": "s3", "brief": "Banker cheering, gold bars piling up",
+     "prompt": "THE BANKER throws both arms up, cheering with joy, bowler hat flying off, while THE INVESTOR grins beside a mahogany desk where gold bars are piling up into a tall, glowing stack. Celebratory warm golden light, a few gold coins in mid-air."},
+    {"id": "s4", "brief": "Dusty empty office, cobwebs on the bar, rain, clock, investor dozing",
+     "prompt": "A dusty, half-empty old office on a grey rainy day: rain streaks down a tall window, a single gold bar sits on a desk covered in cobwebs and dust, a large wall clock with a blank face showing only plain tick marks and hands, no numerals. THE INVESTOR dozes in a worn leather armchair with his hat tipped over his eyes. Muted grey-teal palette, cool light, melancholy and patient."},
+    {"id": "s5", "brief": "Excited crowd, newspapers flying",
+     "prompt": "A lively Parisian street outside a grand stone exchange building: an excited crowd of gentlemen in suits and hats cheering, blank newspapers with only illegible grey scribble columns flying through the air like birds. THE INVESTOR and THE BANKER stand in the centre, triumphant, the banker waving his bowler hat. Bright warm afternoon light, ochre facades, teal sky."},
+    {"id": "s6", "brief": "Vault overflowing with gold, investor smug",
+     "prompt": "The old bank vault is now overflowing with mountains of gold bars and gold coins spilling onto the floor, golden light filling the room. THE INVESTOR leans casually against the gold pile, arms folded, with a smug, satisfied half-smile; THE BANKER gapes in amazement beside him."},
+    {"id": "s7", "brief": "Investor calmly sips coffee, tiny dip on a paper ticker",
+     "prompt": "A calm Parisian café terrace in soft morning light with rooftops behind. THE INVESTOR sits relaxed at a small round marble table, calmly sipping coffee from a white porcelain cup, unbothered. In his other hand a long strip of paper ticker tape shows only a simple hand-drawn wavy line that rises high and then dips slightly at the end, no numbers or text. A single gold bar rests on the table beside the saucer."},
+    {"id": "s8", "brief": "Gold bar lands with a thud (end card follows)",
+     "prompt": "Close-up of a single heavy gold bar landing on a dark green velvet-topped wooden table, a soft puff of dust around it, dramatic warm spotlight from above, the rest of the frame falling off into deep navy darkness. No people."}
+  ]
+}

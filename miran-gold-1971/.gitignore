@@ -1,0 +1,7 @@
+node_modules
+out
+.env
+deliverables/draft.mp4
+deliverables/final.mp4
+assets/gen/
+data/vo/*.json

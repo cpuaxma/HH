@@ -1,0 +1,50 @@
+{
+  "_note": "USD per troy oz. Year-end = last LBMA Gold Price PM (London 3pm fix) of the calendar year. LBMA usually holds no PM auction on 31 Dec, so the last PM is often dated 28-30 Dec.",
+  "base": {
+    "label": "Purchase (start of 1971)", "date": "1970-12-31", "price": 37.38, "fix": "PM",
+    "sources": [
+      {"name": "SD Bullion daily LBMA fix table 1970 (31 Dec 1970: 37.38 / 37.38)", "url": "https://sdbullion.com/gold-prices-1970"},
+      {"name": "SimianX year-end LBMA PM table (1970 row: 37.38)", "url": "https://www.simianx.ai/stories/gold-price-by-year-every-year-1971-2026-table"},
+      {"name": "countryeconomy.com London fixing 15:30, Dec 1970 monthly 37.37 (consistent)", "url": "https://countryeconomy.com/raw-materials/gold?year=1970"}
+    ]
+  },
+  "years": [
+    {"year": 1980, "date": "1980-12-30", "price": 589.75, "sources": [
+      {"name": "SD Bullion daily fix table (30 Dec 1980: 587.00 AM / 589.75 PM; 31 Dec AM only 589.50)", "url": "https://sdbullion.com/gold-prices-1980"},
+      {"name": "gold.de 1980 history (last price 30.12.1980: 589.75)", "url": "https://www.gold.de/kurse/goldpreis/entwicklung/1980/"},
+      {"name": "goldprice.com yearly table (1980 close 589.75, LBMA fix pre-2015)", "url": "https://goldprice.com/gold-price-history"}
+    ]},
+    {"year": 2000, "date": "2000-12-28", "price": 274.45, "sources": [
+      {"name": "goldpriceoz London fixing 2000 (28-Dec-00 AM 274.60 / PM 274.45; 29-Dec AM 272.65, no PM)", "url": "https://www.goldpriceoz.com/historical-london-gold-fixing/2000.html"},
+      {"name": "SD Bullion daily fix table (28 Dec 2000: 274.60 / 274.45)", "url": "https://sdbullion.com/gold-prices-2000"},
+      {"name": "goldprice.com yearly table (2000 close 274.45)", "url": "https://goldprice.com/gold-price-history"}
+    ]},
+    {"year": 2010, "date": "2010-12-30", "price": 1405.50, "sources": [
+      {"name": "World Gold Council press release: US$1,405.50/oz end-Dec on London PM fix", "url": "https://www.gold.org/news-and-events/press-releases/gold-price-2010-driven-recovery-key-sectors-demand-and-continued"},
+      {"name": "CoinNews 30 Dec 2010: PM fix $1,405.50", "url": "https://www.coinnews.net/2010/12/30/gold-prices-settle-lower-silver-touches-30-year-high/"}
+    ]},
+    {"year": 2020, "date": "2020-12-30", "price": 1887.60, "sources": [
+      {"name": "321gold London Fix 2020 (30 Dec PM 1887.60; 31 Dec no PM)", "url": "http://www.321gold.com/archives/fix2020.html"},
+      {"name": "LBMA notice: no PM price 24 and 31 Dec 2020", "url": "https://www.lbma.org.uk/articles/2020-2021-lpmcl-closing-times-and-dates-when-prices-will-not-be-published"},
+      {"name": "SimianX year-end LBMA PM table (2020: 1,887.60)", "url": "https://www.simianx.ai/stories/gold-price-by-year-every-year-1971-2026-table"}
+    ]},
+    {"year": 2025, "date": "2025-12-30", "price": 4367.80, "sources": [
+      {"name": "SD Bullion daily fix table (30 Dec 2025: 4,389.45 AM / 4,367.80 PM)", "url": "https://sdbullion.com/gold-prices-2025"},
+      {"name": "SimianX year-end LBMA PM table (2025: 4,367.80)", "url": "https://www.simianx.ai/stories/gold-price-by-year-every-year-1971-2026-table"},
+      {"name": "World Gold Council Dec 2025 commentary: closed year at US$4,368 (rounded)", "url": "https://www.gold.org/goldhub/research/gold-market-commentary-december-2025"},
+      {"name": "LBMA notice: no PM auction 24 or 31 Dec 2025", "url": "https://www.lbma.org.uk/articles/market-and-lbma-price-auction-closing-times-2025"}
+    ]}
+  ],
+  "spot": {
+    "_note": "Render day 2026-12-12 is a Saturday; latest is Friday 11 Dec 2026 close. Re-run compute.py with --spot on the real render day.",
+    "date": "2026-12-11", "price": 3730.76, "low_quote": 3697.78, "high_quote": 3731.42,
+    "sources": [
+      {"name": "BullionVault, 22:00 GMT 11 Dec 2026: $3,730.76", "url": "https://www.bullionvault.com/gold-price-chart.do"},
+      {"name": "Bullion Price Check, 5:56pm ET 11 Dec 2026: $3,731.42", "url": "https://bullionpricecheck.com/spot/gold-price-per-ounce"},
+      {"name": "CNBC Select, 9:00am ET 11 Dec 2026: $3,720.48", "url": "https://www.cnbc.com/select/the-price-of-gold-today-dec-11-2026/"},
+      {"name": "Yahoo Finance 6:00am ET: $3,728.74 / Fortune: $3,722 / Forbes: $3,729.11", "url": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-gold-rises-110906513.html"},
+      {"name": "USAGold daily report (low outlier): $3,697.78", "url": "https://www.usagold.com/daily-precious-metals-market-report-december-11-2026/"}
+    ]
+  },
+  "investment_usd": 1000
+}
