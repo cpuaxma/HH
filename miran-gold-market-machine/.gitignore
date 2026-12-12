@@ -1,0 +1,4 @@
+node_modules/
+out/*
+!out/miran-gold-markets.mp4
+!out/preview.mp4

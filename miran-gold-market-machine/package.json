@@ -1,0 +1,39 @@
+{
+  "name": "miran-gold-market-machine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Inside the Market Machine: a 57-second 1080x1920 cutaway explainer for Miran Gold (Remotion + React Three Fiber)",
+  "scripts": {
+    "studio": "remotion studio",
+    "cues": "tsx scripts/export-cues.ts",
+    "sfx": "npm run cues && python3 scripts/make_sfx.py",
+    "preview": "node scripts/render.mjs --preview",
+    "render": "node scripts/render.mjs",
+    "render:direct": "remotion render MarketMachine out/miran-gold-markets.mp4 --codec=h264 --audio-codec=aac",
+    "still": "remotion still MarketMachine",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "5.2.7",
+    "@fontsource/playfair-display": "5.2.8",
+    "@fontsource/press-start-2p": "5.2.7",
+    "@react-three/fiber": "9.4.0",
+    "@react-three/postprocessing": "3.0.4",
+    "@remotion/bundler": "4.0.537",
+    "@remotion/cli": "4.0.537",
+    "@remotion/media": "4.0.537",
+    "@remotion/renderer": "4.0.537",
+    "@remotion/three": "4.0.537",
+    "postprocessing": "6.37.8",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.537",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/three": "0.180.0",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  }
+}
