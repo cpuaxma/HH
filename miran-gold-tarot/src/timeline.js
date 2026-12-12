@@ -2,7 +2,7 @@
 // Master timeline (seconds). Shared by the renderer (browser) and the
 // sound-effect synthesiser (node -> python).
 // ---------------------------------------------------------------------------
-const DURATION = 36, FPS = 30;
+const DURATION = 40, FPS = 30;
 
 // Arabic copy. Words starting with "|" are highlighted in the scene's accent.
 const SCRIPT = [
@@ -14,16 +14,20 @@ const SCRIPT = [
     text: 'وحين تنخفض الأسعار، يهمس |الخوف: |«بِع |قبل |أن |تخسر |المزيد!» فتبيع |بأدنى |سعر، وتحوّل خسارة مؤقتة إلى |خسارة |حقيقية.' },
   { id: 'plan', a: 23.75, b: 30.7, open: 23.25, close: 31.72, cls: 'plan', icon: 'scale',
     text: 'المستثمر الناجح لا يلغي مشاعره، بل يضع |خطة قبل أن يدخل السوق: |متى |يشتري، |ومتى |يبيع، |وكم |يخاطر. |فالخطة لا تخاف ولا تطمع.' },
-  { id: 'close', a: 32.3, b: 33.55, open: 32.0, close: 99, cls: 'gold', icon: 'star',
+  { id: 'close', a: 32.3, b: 33.55, open: 32.0, close: 35.95, cls: 'gold', icon: 'star',
     text: 'في الاستثمار، من |يسيطر على مشاعره… |يسيطر على نتائجه.' },
+  // Outro call to action (same wording as earlier Miran Gold outros; the brand name stays in English)
+  { id: 'cta', a: 36.5, b: 37.45, open: 36.18, close: 99, cls: 'gold', icon: 'plane', sizes: [1, 0.74], button: 'انضم على تيليجرام',
+    text: 'انضم إلى مجتمع |Miran\u00A0Gold ¶ الرابط في البايو.' },
 ];
 
 function wordTimes(sc) {
-  const words = sc.text.split(' ');
+  const all = sc.text.split(' '), brk = new Set();
+  const words = all.filter((x, i) => { if (x === '¶') { brk.add(i - brk.size); return false; } return true; });
   const w = words.map((x) => 1 + x.length * 0.06 + (/[،:؟!.…»]$/.test(x) ? 0.55 : 0));
   const total = w.reduce((s, v) => s + v, 0) - w[w.length - 1];
   let acc = 0;
-  return words.map((x, i) => { const t = sc.a + ((sc.b - sc.a) * acc) / total; acc += w[i]; return { word: x.replace(/^\|/, ''), hi: x.startsWith('|'), t }; });
+  return words.map((x, i) => { const t = sc.a + ((sc.b - sc.a) * acc) / total; acc += w[i]; return { word: x.replace(/^\|/, ''), hi: x.startsWith('|'), br: brk.has(i), t }; });
 }
 
 const WHISPER_GREED = [7.55, 8.75, 9.95, 11.15, 12.35];
@@ -35,7 +39,7 @@ function buildSfx() {
   const add = (t, type, p = {}) => S.push([+t.toFixed(3), type, p]);
   // ambience: candle crackle bed + ignitions
   add(0.22, 'ignite', { gain: 1 }); add(0.52, 'ignite', { gain: 0.6 });
-  add(0.3, 'crackleBed', { dur: 35.5, gain: 0.5 });
+  add(0.3, 'crackleBed', { dur: 39.4, gain: 0.5 });
   // SCENE 1
   add(0.6, 'slide', { dur: 0.7, gain: 0.9 }); add(1.3, 'snap', { gain: 0.9 });
   add(1.32, 'shimmer', { dur: 0.6, gain: 0.35, f: 1400 });
@@ -89,6 +93,14 @@ function buildSfx() {
   add(33.65, 'whoosh', { dur: 0.55, gain: 0.55, rev: 1 });
   add(34.22, 'whoosh', { dur: 0.6, gain: 0.5 });
   add(34.85, 'chime', { gain: 0.75 });
+  // OUTRO — join us on Telegram
+  add(35.95, 'roll', { gain: 0.4 }); add(36.18, 'roll', { gain: 0.45 });
+  add(36.3, 'shimmer', { dur: 0.4, gain: 0.3, f: 1800 });
+  add(36.35, 'whoosh', { dur: 0.95, gain: 0.5, pan: 0.4 });
+  add(37.2, 'ring', { gain: 0.5, f: 659 }); add(37.22, 'bloom', { gain: 0.45, note: 2 });
+  add(37.5, 'snap', { gain: 0.55 }); add(37.52, 'shimmer', { dur: 0.6, gain: 0.4, f: 1600, sweep: 1 });
+  add(38.0, 'scratch', { dur: 0.6, gain: 0.35 }); add(38.25, 'rustle', { dur: 0.5, gain: 0.3 });
+  add(38.6, 'bloom', { gain: 0.35, note: 3 });
   return S.sort((a, b) => a[0] - b[0]);
 }
 

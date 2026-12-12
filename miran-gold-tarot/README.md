@@ -1,6 +1,6 @@
 # Fear & Greed — tarot reel (Miran Gold)
 
-A 36-second vertical video (1080×1920, 30fps, H.264 + AAC) about fear and greed in investing, told as a spread of illustrated tarot cards. The on-screen copy is in Arabic. There is no voiceover and no music, only synthesized sound effects.
+A 40-second vertical video (1080×1920, 30fps, H.264 + AAC) about fear and greed in investing, told as a spread of illustrated tarot cards. The on-screen copy is in Arabic. There is no voiceover and no music, only synthesized sound effects.
 
 **Final video:** [`output/fear-greed-tarot.mp4`](output/fear-greed-tarot.mp4)
 
@@ -13,6 +13,7 @@ A 36-second vertical video (1080×1920, 30fps, H.264 + AAC) about fear and greed
 | 14–23s | 2 · FEAR | A crimson drapery wipe. The Fear card flips: moon, tower, frosted irises and thistles. Fear trembles and whispers in blue. A heartbeat starts, the vine withers and crashes, a Tower crack runs through the border, and the hand hovers over SELL. |
 | 23–32s | 3 · THE PLAN | Fear's moon shrinks to a crescent, becomes a radar ring and opens as an iris. The cards slide apart and the golden card flips in. Greed and Fear freeze, turn to gold foil and dissolve as particles into its border, and the crack heals with gold. A wax seal (THE PLAN) stamps down and three checklist flowers bloom. |
 | 32–36s | Close | The cards fan out, the golden card rises and the camera pulls back. An iris closes and reopens on the end card: "Miran Gold" in gold-foil lettering with a shimmer sweep. |
+| 36–40s | Outro | The call to action from earlier Miran Gold outros, in the tarot style. A gold paper plane (the Telegram motif) flies out of the end card on a star-dust trail and lands in the banner's medallion. "انضم إلى مجتمع Miran Gold" and "الرابط في البايو." write on word by word. A gold ribbon button, "انضم على تيليجرام", pops in with a foil glint and a gentle pulse. A hand from a cloud draws on and points down to the bio. |
 
 ## How it is built
 
@@ -23,7 +24,7 @@ Everything is drawn on one `<canvas>` by `renderFrame(t)`. That function is dete
 - `src/art-*.js`: the four card illustrations, built from hand-written paths with hatching. They include blinking, breathing, rippling drapery, swaying flowers and twinkling stars.
 - `src/scene.js`: camera moves, card choreography, whispers, falling coins, gold particles, the drapery wipe, the crescent-to-radar-ring iris, the end iris, candles with flicker, and the Arabic text cartouche.
 - `src/timeline.js`: the Arabic script, word timings and the sound-effect cue sheet. The renderer and the audio share this one timeline.
-- `tools/sfx.py`: synthesizes all 97 sound effects with numpy/scipy, from noise and sine waves only, with no samples: card slide and snap, flip whoosh, candle crackle, quill scratch, vine rustle, wordless whispers, ring pulses, coin clinks, chart rise, glass crack, heartbeat, parchment, wax stamp and a gold chime.
+- `tools/sfx.py`: synthesizes all 108 sound effects with numpy/scipy, from noise and sine waves only, with no samples: card slide and snap, flip whoosh, candle crackle, quill scratch, vine rustle, wordless whispers, ring pulses, coin clinks, chart rise, glass crack, heartbeat, parchment, wax stamp and a gold chime.
 - `tools/render.js`: renders every frame in headless Chromium, encodes with ffmpeg and muxes in the audio.
 
 **Arabic text:** Chromium's text engine (HarfBuzz) shapes it, using `direction = 'rtl'`. The words are laid out right to left and revealed one at a time with a right-to-left wipe, a rise and a glow. Each word is drawn whole, so its letters stay connected even while it is revealed.
@@ -45,3 +46,4 @@ You can also open `src/index.html` in a browser for a live loop, or add `?t=12.5
 
 - **Timing:** `src/timeline.js` holds the scene text windows (`a` to `b` is when the words reveal, and `open`/`close` set the banner roll), the whisper times and the sound cues. `cardStates()` and the `*State()` functions in `src/scene.js` hold the card moves and the per-card animation states.
 - **Highlighted words:** in `SCRIPT`, a word prefixed with `|` gets the scene's accent colour.
+- **Outro:** the `cta` entry in `SCRIPT` holds the text. `¶` starts a new line, `sizes` scales each line, and `button` is the ribbon label. A non-breaking space keeps "Miran Gold" together, so it reads left to right inside the Arabic line. The plane, button and hand are in the "outro" section of `src/scene.js`.

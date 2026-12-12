@@ -645,17 +645,21 @@ function cartoucheU(sc, t) {
 }
 function layoutText(c, sc) {
   if (sc.layout) return sc.layout;
-  let size = 58;
-  const maxW = 880;
-  for (; size > 40; size -= 2) {
-    c.font = `700 ${size}px Cairo`;
-    const lines = [[]]; let lw = 0; const sp = c.measureText(' ').width;
+  const maxW = 880, maxLines = sc.id === 'hook' || sc.id === 'close' ? 3 : sc.id === 'cta' ? 2 : 5;
+  for (let size = 58; size > 40; size -= 2) {
+    const lines = [];
+    let lw = 0, seg = 0;
+    const font = (k) => `700 ${Math.round(size * (sc.sizes ? sc.sizes[k] : 1))}px Cairo`;
+    const newLine = () => { const sz = Math.round(size * (sc.sizes ? sc.sizes[seg] : 1)); c.font = font(seg); lines.push({ ws: [], size: sz, lh: sz * 1.62, sp: c.measureText(' ').width }); lw = 0; };
+    newLine();
     for (const w of sc.words) {
+      if (w.br) { seg++; newLine(); }
+      const ln = lines[lines.length - 1]; c.font = font(seg);
       const ww = c.measureText(w.word).width;
-      if (lw + ww > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; }
-      lines[lines.length - 1].push({ ...w, w: ww }); lw += ww + sp;
+      if (lw + ww > maxW && ln.ws.length) newLine();
+      lines[lines.length - 1].ws.push({ ...w, w: ww }); lw += ww + lines[lines.length - 1].sp;
     }
-    if (lines.length <= (sc.id === 'hook' || sc.id === 'close' ? 3 : 5)) { sc.layout = { size, lines, sp, lh: size * 1.62 }; break; }
+    if (lines.length <= maxLines) { sc.layout = { lines, textH: lines.reduce((h, l) => h + l.lh, 0) }; break; }
   }
   return sc.layout;
 }
@@ -665,6 +669,7 @@ function drawIcon(c, icon, t, col) {
   else if (icon === 'sun') { c.beginPath(); c.arc(0, 0, 8, 0, TAU); c.fill(); for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU + t * 0.5; c.beginPath(); c.moveTo(Math.cos(a) * 11, Math.sin(a) * 11); c.lineTo(Math.cos(a) * (i % 2 ? 15 : 18), Math.sin(a) * (i % 2 ? 15 : 18)); c.stroke(); } }
   else if (icon === 'moon') { c.beginPath(); c.arc(0, 0, 15, 0, TAU); c.arc(6, -4, 12.5, 0, TAU, true); c.fill('evenodd'); }
   else if (icon === 'scale') { c.beginPath(); c.moveTo(0, -15); c.lineTo(0, 13); c.moveTo(-16, -8); c.lineTo(16, -8); c.moveTo(-8, 13); c.lineTo(8, 13); c.stroke(); for (const s of [-1, 1]) { c.beginPath(); c.arc(s * 14, 0, 6, 0, Math.PI); c.fill(); } }
+  else if (icon === 'plane') { const k = ease('back.out(3)')(P(t, 37.15, 37.5)); if (k > 0) { c.scale(k, k); c.rotate(-0.25); c.fill(planePath(0, 0, 0.95)); } }
   else { c.fill(starPath(0, 0, 16, 6, 8, t * 0.3).p); }
   c.restore();
 }
@@ -673,7 +678,8 @@ function drawCartouche(c, t) {
     const u = cartoucheU(sc, t); if (u <= 0.001) continue;
     const L = layoutText(c, sc); if (!L) continue;
     const [hi, acc] = ACCENT[sc.cls];
-    const ph = L.lines.length * L.lh + 80, pw = 980, cx = 540, cy = Math.max(1290 + ph / 2, 1530), top = cy - ph / 2;
+    const btnH = sc.button ? 112 : 0, ph = L.textH + 80 + btnH, pw = 980, cx = 540, cy = sc.id === 'cta' ? 1488 : Math.max(1290 + ph / 2, 1530), top = cy - ph / 2;
+    if (sc.id === 'cta') { CTA.top = top; CTA.bottom = top + ph; }
     c.save(); c.translate(cx, cy); c.scale(1, Math.max(0.001, u)); c.translate(-cx, -cy);
     // panel with notched corners
     const x0 = cx - pw / 2, x1 = cx + pw / 2, y0 = top, y1 = top + ph, n = 22;
@@ -701,28 +707,31 @@ function drawCartouche(c, t) {
     c.lineWidth = 1; c.beginPath(); c.arc(cx, y0, 27, 0, TAU); c.stroke();
     c.save(); c.translate(cx, y0); drawIcon(c, sc.icon, t, hi); c.restore();
     // words, right-to-left, grown on one by one
-    c.font = `700 ${L.size}px Cairo`; c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
+    c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
+    let ly = y0 + 40;
     L.lines.forEach((ln, li) => {
-      const lineW = ln.reduce((s, w) => s + w.w, 0) + L.sp * (ln.length - 1);
-      let xr = cx + lineW / 2; const y = y0 + 40 + L.lh * (li + 0.5);
-      for (const w of ln) {
+      c.font = `700 ${ln.size}px Cairo`;
+      const lineW = ln.ws.reduce((s, w) => s + w.w, 0) + ln.sp * (ln.ws.length - 1);
+      let xr = cx + lineW / 2; const y = ly + ln.lh * 0.5; ly += ln.lh;
+      for (const w of ln.ws) {
         const p = P(t, w.t, w.t + 0.42);
         if (p > 0) {
           const rise = (1 - ease('back.out(2.2)')(p)) * 22, wipe = ease('power2.out')(clamp(p * 1.5));
           c.save();
-          c.beginPath(); c.rect(xr - w.w * wipe - 6, y - L.lh, w.w * wipe + 12, L.lh * 2); c.clip();
+          c.beginPath(); c.rect(xr - w.w * wipe - 6, y - ln.lh, w.w * wipe + 12, ln.lh * 2); c.clip();
           const glow = (1 - ease('power2.out')(p)) * 26 + (w.hi ? 10 + 4 * Math.sin(t * 3 + li) : 4);
           c.shadowColor = w.hi ? rgba(acc, 0.85) : 'rgba(255,214,140,0.55)'; c.shadowBlur = glow;
-          if (w.hi) c.fillStyle = lin(c, 0, y - L.size / 2, 0, y + L.size / 2, [[0, hi], [1, acc]]);
+          if (w.hi) c.fillStyle = lin(c, 0, y - ln.size / 2, 0, y + ln.size / 2, [[0, hi], [1, acc]]);
           else c.fillStyle = '#F6EAD0';
           c.fillText(w.word, xr, y + rise + 4);
           c.restore();
           // quill spark at the wipe edge
           if (wipe < 1) sparkle(c, xr - w.w * wipe, y + rise, 12, rgba(hi, 0.95));
         }
-        xr -= w.w + L.sp;
+        xr -= w.w + ln.sp;
       }
     });
+    if (sc.button) drawCtaButton(c, t, cx, ly + btnH / 2 - 6, sc.button);
     c.restore();
     // scroll rods while rolling
     if (u < 0.999) {
@@ -731,6 +740,127 @@ function drawCartouche(c, t) {
       }
     }
   }
+}
+
+// ----------------------------------------------------------------- outro: Telegram call to action
+const CTA = { top: 1352, bottom: 1708 };
+// paper plane (Telegram motif) pointing right, ~36px long at k=1
+function planePath(x, y, k) {
+  const p = new Path2D();
+  p.moveTo(x + 19 * k, y); p.lineTo(x - 17 * k, y - 14 * k); p.lineTo(x - 9 * k, y + 1 * k); p.lineTo(x - 17 * k, y + 14 * k); p.closePath();
+  return p;
+}
+function drawPlane(c, x, y, ang, k, alpha = 1) {
+  c.save(); c.translate(x, y); c.rotate(ang); c.globalAlpha = alpha;
+  c.shadowColor = 'rgba(255,200,90,0.8)'; c.shadowBlur = 16;
+  c.fillStyle = foilGradient(c, -18 * k, -14 * k, 18 * k, 14 * k); c.fill(planePath(0, 0, k)); c.shadowBlur = 0;
+  c.strokeStyle = '#3a2408'; c.lineWidth = 1.6; c.lineJoin = 'round'; c.stroke(planePath(0, 0, k));
+  // fold & under-wing
+  c.beginPath(); c.moveTo(-9 * k, 1 * k); c.lineTo(19 * k, 0); c.stroke();
+  c.fillStyle = '#8c6a1c'; c.beginPath(); c.moveTo(-9 * k, 1 * k); c.lineTo(-4 * k, 10 * k); c.lineTo(3 * k, 4 * k); c.closePath(); c.fill(); c.stroke();
+  c.restore();
+}
+function planeAt(u) {
+  const P0 = [540, 622], P1 = [1010, 540], P2 = [1060, CTA.top - 40], P3 = [540, CTA.top];
+  const e = 1 - u, b = (a, i) => e * e * e * P0[i] + 3 * e * e * u * P1[i] + 3 * e * u * u * P2[i] + u * u * u * P3[i];
+  return [b(0, 0), b(0, 1)];
+}
+function drawPlaneFlight(c, t) {
+  const u0 = P(t, 36.35, 37.2); if (u0 <= 0 || u0 >= 1) return;
+  const u = ease('power2.inOut')(u0);
+  // star-dust trail
+  c.save(); c.globalCompositeOperation = 'lighter';
+  for (let k = 1; k <= 18; k++) {
+    const uu = ease('power2.inOut')(clamp(u0 - k * 0.018)); if (uu <= 0) break;
+    const [x, y] = planeAt(uu), a = (1 - k / 18) * 0.9;
+    c.fillStyle = `rgba(255,214,120,${a})`; c.beginPath(); c.arc(x, y, 3.2 * (1 - k / 22), 0, TAU); c.fill();
+    if (k % 4 === 0) sparkle(c, x + Math.sin(k * 3 + t * 9) * 8, y + Math.cos(k * 2) * 8, 9 * a, '#FFF3C4', a);
+  }
+  c.restore();
+  const [x, y] = planeAt(u), [x2, y2] = planeAt(Math.min(1, u + 0.01));
+  const k = 1.5 + Math.sin(u0 * Math.PI) * 1.0 - u0 * 0.6;
+  drawPlane(c, x, y, Math.atan2(y2 - y, x2 - x), k);
+}
+function drawLandingBurst(c, t) {
+  const u = P(t, 37.15, 37.85); if (u <= 0 || u >= 1) return;
+  c.save(); c.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 3; i++) {
+    const uk = clamp(u * 1.3 - i * 0.15); if (uk <= 0 || uk >= 1) continue;
+    c.strokeStyle = `rgba(255,214,120,${(1 - uk) * 0.9})`; c.lineWidth = 3 * (1 - uk) + 0.8;
+    c.beginPath(); c.arc(540, CTA.top, 34 + uk * 110, 0, TAU); c.stroke();
+  }
+  c.restore();
+}
+// gold ribbon "button" (same family as the card title banners)
+function drawCtaButton(c, t, x, y, label) {
+  const pop = ease('back.out(1.8)')(P(t, 37.45, 37.85)); if (pop <= 0) return;
+  const pulse = t > 38 ? 1 + 0.028 * Math.max(0, Math.sin((t - 38) * 3.6)) ** 2 : 1;
+  const w = 470, h = 70;
+  c.save(); c.translate(x, y); c.scale(pop * pulse, pop * pulse);
+  // tails
+  for (const s of [-1, 1]) {
+    const tail = new Path2D();
+    tail.moveTo(s * (w / 2 - 14), -h * 0.28); tail.lineTo(s * (w / 2 + 46), -h * 0.28); tail.lineTo(s * (w / 2 + 26), h * 0.1); tail.lineTo(s * (w / 2 + 46), h * 0.48); tail.lineTo(s * (w / 2 - 14), h * 0.48); tail.closePath();
+    c.fillStyle = lin(c, 0, -h / 2, 0, h / 2, [[0, '#C99A32'], [1, '#7a5a1a']]); c.fill(tail);
+    c.strokeStyle = '#3a2408'; c.lineWidth = 1.5; c.stroke(tail);
+  }
+  const body = new Path2D();
+  body.moveTo(-w / 2, -h / 2); body.quadraticCurveTo(0, -h / 2 - 10, w / 2, -h / 2); body.lineTo(w / 2, h / 2); body.quadraticCurveTo(0, h / 2 - 10, -w / 2, h / 2); body.closePath();
+  c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = 18; c.shadowOffsetY = 6;
+  c.fillStyle = lin(c, 0, -h / 2, 0, h / 2, [[0, '#FFF6DC'], [0.45, '#F1DDA8'], [1, '#CFAE68']]); c.fill(body);
+  c.shadowBlur = 0; c.shadowOffsetY = 0;
+  c.strokeStyle = foilGradient(c, -w / 2, -h / 2, w / 2, h / 2); c.lineWidth = 3.5; c.stroke(body);
+  c.strokeStyle = '#3a2408'; c.lineWidth = 1.2; c.stroke(body);
+  c.strokeStyle = 'rgba(120,85,25,0.7)'; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(-w / 2 + 12, -h / 2 + 7); c.quadraticCurveTo(0, -h / 2 - 2, w / 2 - 12, -h / 2 + 7); c.stroke();
+  c.beginPath(); c.moveTo(-w / 2 + 12, h / 2 - 7); c.quadraticCurveTo(0, h / 2 - 16, w / 2 - 12, h / 2 - 7); c.stroke();
+  // label + plane icon (icon on the right: it leads in RTL)
+  c.font = '700 36px Cairo'; c.direction = 'rtl'; c.textAlign = 'right'; c.textBaseline = 'middle';
+  const tw = c.measureText(label).width, total = tw + 54;
+  c.fillStyle = '#2b1a0c'; c.fillText(label, total / 2 - 54, -1);
+  drawPlane(c, total / 2 - 20, -3, -0.25, 0.85);
+  // foil glint sweep across the ribbon
+  const g = ((t - 37.6) % 2.2) / 0.9;
+  if (g > 0 && g < 1) {
+    c.save(); c.clip(body); c.globalCompositeOperation = 'lighter';
+    const gx = lerp(-w * 0.7, w * 0.7, g);
+    c.fillStyle = lin(c, gx - 60, -h, gx + 60, h, [[0, 'rgba(255,240,190,0)'], [0.5, 'rgba(255,250,225,0.65)'], [1, 'rgba(255,240,190,0)']]);
+    c.fillRect(-w, -h, w * 2, h * 2); c.restore();
+  }
+  for (const s of [-1, 1]) sparkle(c, s * (w / 2 + 10), -h / 2 - 4, 9 + 3 * Math.sin(t * 4 + s), '#FFF3C4', 0.9);
+  c.restore();
+}
+// a hand emerging from a cloud, pointing down to the bio
+function drawBioHand(c, t) {
+  if (t < 37.9) return;
+  const bob = t > 38.5 ? Math.sin((t - 38.5) * 3.4) * 7 : 0;
+  const x = 540, y = CTA.bottom + 36;
+  INK.g = c; INK.p = tw(t, 37.9, 38.5, 'power1.inOut'); INK.c = tw(t, 38.15, 38.75, 'power2.out'); INK.lw = 1.3;
+  c.save(); c.translate(x, y); c.scale(1.35, 1.35);
+  c.save(); c.translate(0, bob);
+  const cuff = pb().M(-15, 2).L(15, 2).L(14, 26).L(-14, 26).Z();
+  ink(cuff, 0.1, lin(c, -15, 0, 15, 0, [[0, '#D9CBA4'], [0.5, '#F6ECD3'], [1, '#C6B58B']]), 1.6);
+  line(pb().M(-14, 20).L(14, 20), 0.15, 1.4, '#8a6a22');
+  const palm = pb().M(-14, 26).Q(-17, 46, -6, 52).L(7, 52).Q(16, 46, 14, 26).Z();
+  ink(palm, 0.2, '#EFCBA5', 1.6);
+  for (let i = 0; i < 3; i++) line(pb().M(-11 + i * 7, 44).Q(-9 + i * 7, 50, -6 + i * 7, 48), 0.3, 1, OUT);
+  const finger = pb().M(-3, 50).L(-3, 80).Q(1, 86, 5, 80).L(5, 50);
+  ink(finger, 0.35, '#EFCBA5', 1.6);
+  line(pb().M(-2, 66).L(4, 66), 0.4, 0.8, OUT);
+  c.restore();
+  const cl = cloud(0, 0, 170, 34, 13, t);
+  ink(cl, 0, lin(c, 0, -34, 0, 20, [[0, '#FFFDF6'], [1, '#DCCFB2']]), 1.6, '#6a5a3a');
+  hatch(cl, 0.1, 0, 4.5, 0.6, '#8a7a5a', 0.3);
+  // gold chevrons flowing down toward the bio
+  for (let i = 0; i < 3; i++) {
+    const ph = ((t * 1.4 + i / 3) % 1), a = Math.sin(ph * Math.PI) * fillU(0.5);
+    const yy = 92 + bob + ph * 26;
+    c.strokeStyle = `rgba(232,194,90,${a})`; c.lineWidth = 3.2; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(-11, yy); c.lineTo(1, yy + 9); c.lineTo(13, yy); c.stroke();
+  }
+  sparkle(c, 1, 84 + bob, 10 * fillU(0.5) * (0.6 + 0.4 * Math.sin(t * 6)), '#FFF3C4');
+  c.restore();
+  INK.p = 1; INK.c = 1; INK.lw = 1;
 }
 
 // ----------------------------------------------------------------- frame entry point
@@ -777,6 +907,7 @@ function renderFrame(t) {
     }
   }
   drawCartouche(c, t);
+  if (t > 36) { drawPlaneFlight(c, t); drawLandingBurst(c, t); drawBioHand(c, t); }
   // film grain
   c.save(); c.globalCompositeOperation = 'overlay'; c.globalAlpha = 0.07;
   const R = rng(Math.floor(t * 30) + 1); c.drawImage(TEX.film, -R() * 60, -R() * 60, W + 120, H + 120); c.restore();
