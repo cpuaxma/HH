@@ -1,0 +1,25 @@
+{
+  "name": "miran-gold-markets",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "sfx": "python3 scripts/make_sfx.py",
+    "render": "python3 scripts/make_sfx.py && remotion render MiranGoldMarkets out/miran-gold-markets.mp4 --codec=h264 --audio-codec=aac --crf=18",
+    "still": "remotion still MiranGoldMarkets",
+    "typecheck": "tsc --noEmit",
+    "verify": "ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of default=nw=1 out/miran-gold-markets.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.539",
+    "@remotion/fonts": "4.0.539",
+    "@remotion/media": "4.0.539",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.539"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.6.3"
+  }
+}

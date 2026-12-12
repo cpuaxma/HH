@@ -1,0 +1,92 @@
+{
+  "fps": 30,
+  "duration": 57.0,
+  "transition": 0.5,
+  "scenes": [
+    {"id": "hook",    "start": 0.0,  "end": 8.0,  "enter": "none"},
+    {"id": "fomc",    "start": 8.0,  "end": 18.0, "enter": "whip"},
+    {"id": "cpi",     "start": 18.0, "end": 28.0, "enter": "fade"},
+    {"id": "nfp",     "start": 28.0, "end": 39.0, "enter": "whip"},
+    {"id": "crypto",  "start": 39.0, "end": 46.0, "enter": "fade"},
+    {"id": "caution", "start": 46.0, "end": 52.0, "enter": "whip"},
+    {"id": "cta",     "start": 52.0, "end": 57.0, "enter": "fade"}
+  ],
+  "subtitles": [
+    {"from": 0.45, "to": 2.85, "text": "لماذا يتحرك الذهب والعملات الرقمية والدولار"},
+    {"from": 2.85, "to": 4.95, "text": "في اللحظة نفسها تقريبًا؟"},
+    {"from": 5.15, "to": 7.85, "text": "لأن هناك قرارات وأرقامًا اقتصادية تحرّك الأسواق كلها."},
+
+    {"from": 8.25,  "to": 10.0,  "text": "أولًا، أسعار الفائدة."},
+    {"from": 10.0,  "to": 12.6,  "text": "يجتمع البنك المركزي الأمريكي، المعروف بالاحتياطي الفيدرالي،"},
+    {"from": 12.6,  "to": 14.4,  "text": "ليقرر رفع الفائدة أو خفضها."},
+    {"from": 14.4,  "to": 16.2,  "text": "وعندما ترتفع الفائدة، يزداد الإقبال على الدولار،"},
+    {"from": 16.2,  "to": 17.9,  "text": "وغالبًا يتراجع الذهب لأنه لا يمنح عائدًا."},
+
+    {"from": 18.25, "to": 20.0,  "text": "ثانيًا، التضخم."},
+    {"from": 20.0,  "to": 22.6,  "text": "وتقيس أرقام مؤشر أسعار المستهلك ارتفاع الأسعار."},
+    {"from": 22.6,  "to": 24.2,  "text": "فإذا جاءت أعلى من المتوقع،"},
+    {"from": 24.2,  "to": 25.9,  "text": "يزداد احتمال رفع الفائدة،"},
+    {"from": 25.9,  "to": 27.9,  "text": "فيتحرك الدولار والذهب فورًا."},
+
+    {"from": 28.25, "to": 29.8,  "text": "ثالثًا، الوظائف."},
+    {"from": 29.8,  "to": 32.2,  "text": "ويصدر تقرير الوظائف غير الزراعية في بداية كل شهر تقريبًا،"},
+    {"from": 32.2,  "to": 34.3,  "text": "ويبيّن عدد الوظائف الجديدة في الاقتصاد الأمريكي."},
+    {"from": 34.3,  "to": 36.2,  "text": "فإذا جاء قويًا، يرتفع الدولار غالبًا."},
+    {"from": 36.2,  "to": 38.9,  "text": "وإذا جاء ضعيفًا، تزداد توقعات خفض الفائدة، فيستفيد الذهب."},
+
+    {"from": 39.25, "to": 41.0,  "text": "رابعًا، العملات الرقمية."},
+    {"from": 41.0,  "to": 43.2,  "text": "وغالبًا ما تستفيد من الفائدة المنخفضة،"},
+    {"from": 43.2,  "to": 45.9,  "text": "لأن المال الرخيص يدفع المستثمرين نحو الأصول الأعلى مخاطرة."},
+
+    {"from": 46.25, "to": 47.8,  "text": "لكن هذه العلاقات ليست ثابتة،"},
+    {"from": 47.8,  "to": 49.6,  "text": "فقد تتغير بحسب توقعات السوق،"},
+    {"from": 49.6,  "to": 51.9,  "text": "والمهم هو الفرق بين الرقم الصادر والرقم المتوقع."},
+
+    {"from": 52.6,  "to": 56.7,  "text": "تابع Miran Gold لتفهم ما يحرّك الأسواق قبل أن تتداول."}
+  ],
+  "pills": [
+    {"from": 8.25,  "to": 10.0,  "label": "Interest Rates"},
+    {"from": 10.0,  "to": 17.9,  "label": "FOMC"},
+    {"from": 18.25, "to": 20.0,  "label": "Inflation"},
+    {"from": 20.0,  "to": 27.9,  "label": "CPI"},
+    {"from": 28.25, "to": 38.9,  "label": "NFP"},
+    {"from": 39.25, "to": 45.9,  "label": "Crypto"}
+  ],
+  "events": [
+    {"id": "hook-riser",   "t": 0.85, "sfx": "riser-short", "gain": -15},
+    {"id": "shock",        "t": 0.85, "sfx": "impact",      "gain": -6},
+    {"id": "shock-whoosh", "t": 0.95, "sfx": "whoosh-soft", "gain": -14},
+    {"id": "pullback",     "t": 5.25, "sfx": "whoosh-long", "gain": -14},
+    {"id": "screens",      "t": 5.6,  "sfx": "ticks",       "gain": -21},
+
+    {"id": "gavel-1",      "t": 9.3,  "sfx": "gavel",       "gain": -7},
+    {"id": "gavel-2",      "t": 9.62, "sfx": "gavel",       "gain": -9},
+    {"id": "dollar-puff",  "t": 14.7, "sfx": "swell",       "gain": -13},
+    {"id": "gold-slump",   "t": 16.5, "sfx": "deflate",     "gain": -13},
+
+    {"id": "fire",         "t": 18.0, "sfx": "fire-10s",    "gain": -17},
+    {"id": "cpi-flare",    "t": 18.35,"sfx": "impact-soft", "gain": -10},
+    {"id": "page-tear",    "t": 20.3, "sfx": "paper",       "gain": -11},
+    {"id": "arrow-riser",  "t": 23.1, "sfx": "riser-short", "gain": -16},
+    {"id": "arrow-up",     "t": 23.1, "sfx": "impact-soft", "gain": -13},
+    {"id": "react",        "t": 26.05,"sfx": "impact",      "gain": -9},
+
+    {"id": "report",       "t": 30.0, "sfx": "paper",       "gain": -12},
+    {"id": "strong-riser", "t": 34.55,"sfx": "riser-short", "gain": -16},
+    {"id": "strong",       "t": 34.55,"sfx": "impact-soft", "gain": -9},
+    {"id": "weak",         "t": 36.45,"sfx": "deflate",     "gain": -15},
+    {"id": "gold-glow",    "t": 37.1, "sfx": "clink",       "gain": -11},
+
+    {"id": "podium-down",  "t": 40.0, "sfx": "whoosh-down", "gain": -15},
+    {"id": "btc-rise",     "t": 41.2, "sfx": "swell",       "gain": -14},
+    {"id": "btc-clink",    "t": 42.4, "sfx": "clink",       "gain": -13},
+
+    {"id": "lineup",       "t": 46.35,"sfx": "impact-soft", "gain": -12},
+    {"id": "question",     "t": 48.0, "sfx": "ticks",       "gain": -22},
+    {"id": "gap",          "t": 50.0, "sfx": "riser-short", "gain": -18},
+
+    {"id": "cta-riser",    "t": 52.35,"sfx": "riser",       "gain": -13},
+    {"id": "logo",         "t": 52.35,"sfx": "impact",      "gain": -9},
+    {"id": "logo-shine",   "t": 52.75,"sfx": "shimmer",     "gain": -15}
+  ]
+}
