@@ -129,49 +129,61 @@ def h01(*k):
 # Times are seconds. Scene-local cue times live in CUE so visuals and SFX share them.
 SCENES = [
     dict(name="hook", start=0.0, end=4.0, icon="globe",
-         text="تخيّل أن ترسل المال لصديقك في أي بلد... خلال دقائق وبدون بنك! 🌍",
-         hi={"دقائق": CYAN, "بنك!": PINK}),
+         text="تخيّل أن ترسل العملات الرقمية لصديقك في أي بلد... خلال دقائق وبدون بنك! 🌍",
+         hi={"العملات": CYAN, "الرقمية": CYAN, "بنك!": PINK}),
     dict(name="title", start=4.0, end=8.0, icon=None,
-         text="3 خطوات بسيطة، حتى طفل عمره 10 سنوات يفهمها!",
-         hi={"3": GOLD, "خطوات": CYAN, "10": GOLD}),
-    dict(name="wallet", start=8.0, end=13.5, icon="backpack",
-         text="الخطوة 1: المحفظة، هي حقيبتك الرقمية التي تحفظ فيها عملاتك 🎒",
-         hi={"الخطوة": GOLD, "1:": GOLD, "المحفظة،": CYAN}),
-    dict(name="receive", start=13.5, end=19.5, icon="mailbox",
+         text="3 خطوات بسيطة لإرسال واستلام الكريبتو، حتى طفل عمره 10 سنوات يفهمها!",
+         hi={"3": GOLD, "خطوات": CYAN, "الكريبتو،": GOLD, "10": GOLD}),
+    dict(name="wallet", start=8.0, end=12.6, icon="backpack",
+         text="الخطوة 1: محفظة الكريبتو، هي حقيبتك الرقمية التي تحفظ فيها عملاتك 🎒",
+         hi={"الخطوة": GOLD, "1:": GOLD, "محفظة": CYAN, "الكريبتو،": CYAN}),
+    dict(name="receive", start=12.6, end=17.6, icon="mailbox",
          text="الخطوة 2: للاستلام، شارك عنوان محفظتك، مثل رقم صندوق بريدك 📬",
          hi={"الخطوة": GOLD, "2:": GOLD, "عنوان": CYAN}),
-    dict(name="key", start=19.5, end=23.5, icon="key",
+    dict(name="key", start=17.6, end=21.1, icon="key",
          text="أما المفتاح السري، فلا تعطه لأحد أبداً! 🔑",
          hi={"المفتاح": PINK, "السري،": PINK, "أبداً!": GOLD}),
-    dict(name="send", start=23.5, end=31.0, icon="check",
+    dict(name="send", start=21.1, end=27.6, icon="check",
          text="الخطوة 3: للإرسال، الصق العنوان، اكتب المبلغ، وراجع العنوان مرتين! ✅",
          hi={"الخطوة": GOLD, "3:": GOLD, "مرتين!": CYAN}),
-    dict(name="mistake", start=31.0, end=35.5, icon=None,
+    dict(name="mistake", start=27.6, end=31.6, icon=None,
          text="لأن الخطأ لا يمكن التراجع عنه، مثل رسالة وصلت لصندوق خاطئ!",
          hi={"الخطأ": PINK, "خاطئ!": PINK}),
-    dict(name="cta", start=35.5, end=40.0, icon="rocket",
+    dict(name="cta", start=31.6, end=35.0, icon="rocket",
          text="جرّب بمبلغ صغير أولاً... وابدأ رحلتك! 🚀",
          hi={"صغير": GOLD, "رحلتك!": CYAN}),
+    # Miran Gold outro: everything Arabic except the brand name.
+    dict(name="outro", start=35.0, end=40.0, icon=None, cap_cy=1040, cap_delay=0.85,
+         text="تابعنا وانضم إلى مجتمع Miran Gold",
+         hi={"تابعنا": PINK, "Miran Gold": GOLD}),
 ]
+TOPIC = "كيف ترسل وتستلم الكريبتو؟"   # banner at the top of every scene before the outro
+OUTRO_BUTTON = "انضم على تيليجرام"
+OUTRO_LINK = "الرابط في البايو"
+OUTRO_DISCLAIMER = "محتوى تعليمي فقط وليس نصيحة مالية."
+LOGO_PATH = os.path.join(HERE, "assets", "miran-gold-logo.png")
 SC = {s["name"]: s for s in SCENES}
 
 # scene changes and how they are covered ("wipe" = pixel blocks, "fly" = whale drags a cloud curtain)
-TRANS = [(0.0, "wipe"), (4.0, "wipe"), (8.0, "fly"), (13.5, "wipe"), (19.5, "fly"),
-         (23.5, "wipe"), (31.0, "fly"), (35.5, "wipe")]
+TRANS = [(0.0, "wipe"), (4.0, "wipe"), (8.0, "fly"), (12.6, "wipe"), (17.6, "fly"),
+         (21.1, "wipe"), (27.6, "fly"), (31.6, "wipe"), (35.0, "fly")]
 TH = 0.3  # half-length of a transition
 
+SEND_K = 0.85  # the phone sequence was timed for 7.5s and is played 15% faster
 CUE = dict(
     hook_coin=1.5, hook_sparkle=2.4,
     title_icons=(1.5, 1.7, 1.9), title_sparkle=2.5,
-    wallet_badge=0.2, wallet_drop=0.9, wallet_coins=(2.0, 2.45, 2.9), wallet_flight=0.5,
-    recv_badge=0.2, recv_lit=0.3, recv_qr=0.9, recv_coin_go=2.3, recv_coin_in=3.3,
-    key_in=0.25, key_cover=1.2, key_lock_in=2.2, key_click=2.6,
-    send_tap1=1.05, send_screen_b=1.3, send_tap_field=1.75, send_paste=1.85,
-    send_type=(2.45, 2.7), send_mag1=(2.95, 3.5), send_mag2=(3.55, 4.1), send_check=4.15,
-    send_tap2=4.55, send_out=4.75, send_coins=5.0, send_coin_gap=0.14, send_coin_flight=0.85,
-    send_heart=6.55,
+    wallet_badge=0.2, wallet_drop=0.7, wallet_coins=(1.6, 2.0, 2.4), wallet_flight=0.5,
+    recv_badge=0.2, recv_lit=0.3, recv_qr=0.9, recv_coin_go=2.0, recv_coin_in=3.0,
+    key_in=0.25, key_cover=1.0, key_lock_in=1.85, key_click=2.2,
+    send_tap1=1.05 * SEND_K, send_screen_b=1.3 * SEND_K, send_tap_field=1.75 * SEND_K, send_paste=1.85 * SEND_K,
+    send_type=(2.45 * SEND_K, 2.7 * SEND_K), send_mag1=(2.95 * SEND_K, 3.5 * SEND_K),
+    send_mag2=(3.55 * SEND_K, 4.1 * SEND_K), send_check=4.15 * SEND_K,
+    send_tap2=4.55 * SEND_K, send_out=4.75 * SEND_K, send_coins=5.0 * SEND_K, send_coin_gap=0.12,
+    send_coin_flight=0.72, send_heart=5.75,
     mis_go=0.35, mis_land=1.15, mis_undo=2.1,
-    cta_wink=(0.6, 1.15), cta_heart=1.15, cta_rocket=2.0,
+    cta_wink=(0.5, 1.0), cta_heart=1.0, cta_rocket=1.7,
+    out_logo=0.25, out_word=0.55, out_button=1.55, out_link=1.95, out_disc=2.25, out_tap=3.05, out_wink=(3.5, 3.9),
 )
 BOUNCE_HITS = [0.15 + 0.9 * x for x in (1 / 2.75, 2 / 2.75, 2.5 / 2.75)]  # big "3" impacts
 
@@ -253,6 +265,17 @@ def whale(eye="open", fin=0, mouth="smile", tear=False):
     return outline(im, WHALE_LINE)
 
 
+# a 5x7 pixel crypto (bitcoin) symbol
+BTC = [".#.#.", "####.", ".#..#", ".###.", ".#..#", "####.", ".#.#."]
+
+
+def paint(d, rows, x, y, color):
+    for j, r in enumerate(rows):
+        for i, ch in enumerate(r):
+            if ch == "#":
+                d.point((x + i, y + j), fill=rgba(color))
+
+
 @lru_cache(None)
 def flipper():
     """The whale's big flipper, used to cover the private key."""
@@ -272,9 +295,8 @@ def coin_base():
     d = ImageDraw.Draw(im)
     d.ellipse((0, 0, 11, 11), fill=rgba(GOLD_D))
     d.ellipse((1, 1, 10, 10), fill=rgba(GOLD))
-    d.polygon([(5, 3), (8, 6), (5, 9), (3, 6)], fill=rgba(GOLD_D))
-    d.point([(5, 5), (5, 6)], fill=rgba(GOLD_L))
-    d.point([(3, 2), (2, 3), (2, 4)], fill=rgba(WHITE))
+    paint(d, BTC, 4, 2, GOLD_D)
+    d.point([(2, 3), (2, 4)], fill=rgba(WHITE))
     return im
 
 
@@ -321,7 +343,7 @@ def backpack():
     d.line((7, 19, 18, 19), fill=rgba(PINK_L))
     d.line((5, 16, 5, 26), fill=rgba(PURPLE))
     d.line((20, 16, 20, 26), fill=rgba(PURPLE))
-    d.point([(9, 22), (10, 22)], fill=rgba(PINK_L))
+    paint(d, BTC, 10, 19, GOLD)
     return outline(im)
 
 
@@ -778,11 +800,12 @@ for depth, (n, cw, ch, ys, spd, tones) in enumerate([
         spr = make_cloud(cw, ch, depth * 10 + i, tones)
         CLOUD_LAYERS.append((spr, (LW + cw + 60) * i / n + depth * 37, ys[0] + (ys[1] - ys[0]) * ((i * 0.618) % 1), spd, depth))
 
+MOON_C = (214, 88)
 STARS = []
 _r = random.Random(3)
 while len(STARS) < 95:
     x, y = _r.randrange(2, LW - 2), _r.randrange(2, 250)
-    if math.hypot(x - 214, y - 64) < 30:
+    if math.hypot(x - MOON_C[0], y - MOON_C[1]) < 30:
         continue
     STARS.append((x, y, _r.random() * 6.28, _r.uniform(1.2, 3.5), 1 if _r.random() < 0.18 else 0,
                   _r.choice([WHITE, WHITE, CYAN_L, PINK_L, GOLD_L])))
@@ -810,7 +833,7 @@ def background(t, cta_u=None):
                 arr[y - 1, x] = arr[y + 1, x] = arr[y, x - 1] = arr[y, x + 1] = PURPLE_L
         elif b > 0.35:
             arr[y, x] = PURPLE_L
-    blit(arr, MOON, 214 - 32, 64 - 32)
+    blit(arr, MOON, MOON_C[0] - 32, MOON_C[1] - 32)
     draw_clouds(arr, t, 0)
     arr[FAR_MASK] = FAR_CITY[..., :3][FAR_MASK]
     draw_clouds(arr, t, 1)
@@ -868,7 +891,7 @@ def text_stamp(word, color, ar_font, num_font, stroke=2, shadow=3):
     vis = visual(word)
     runs = []  # (text, font) in visual left-to-right order
     for ch in vis:
-        f = num_font if ch.isdigit() and ord(ch) < 128 else ar_font
+        f = num_font if ord(ch) < 128 and (ch.isalnum() or ch == " ") else ar_font
         if runs and runs[-1][1] is f:
             runs[-1][0] += ch
         else:
@@ -948,8 +971,20 @@ def wrap_balanced(widths, gap, maxw):
     return greedy(lo)
 
 
+def group_latin(words):
+    """Keep consecutive English words (e.g. the brand name) together as one left-to-right run."""
+    out = []
+    for w in words:
+        latin_word = any("a" <= ch.lower() <= "z" for ch in w)
+        if latin_word and out and any("a" <= ch.lower() <= "z" for ch in out[-1]):
+            out[-1] += " " + w
+        else:
+            out.append(w)
+    return out
+
+
 def build_caption(scene):
-    words = strip_emoji(scene["text"]).split()
+    words = group_latin(strip_emoji(scene["text"]).split())
     items = []
     for w in words:
         st, adv, pad, base = text_stamp(w, scene["hi"].get(w, WHITE), CAP_AR, CAP_NUM)
@@ -991,12 +1026,12 @@ def build_caption(scene):
     d.line((12, 3, bw * 0.38, 3), fill=rgba(PINK_L))
     d.line((bw * 0.62, bh - 4, bw - 12, bh - 4), fill=rgba(CYAN))
     n = len(items)
-    cap_in = scene["start"] + (0.3 if scene["start"] == 0 else 0.25)
+    cap_in = scene["start"] + scene.get("cap_delay", 0.3 if scene["start"] == 0 else 0.25)
     step = min(0.12, 1.15 / n)
     for k, it in enumerate(items):
         it["t"] = cap_in + 0.14 + k * step
     cap_out = scene["end"] - 0.32 if scene["end"] < DURATION - 0.01 else None
-    return dict(box=box, items=items, cap_in=cap_in, cap_out=cap_out, bw=bw, bh=bh)
+    return dict(box=box, items=items, cap_in=cap_in, cap_out=cap_out, bw=bw, bh=bh, cy=scene.get("cap_cy", CAP_CY))
 
 
 CAPTIONS = [build_caption(s) for s in SCENES]
@@ -1061,7 +1096,7 @@ def caption_layer(cap, t):
     if alpha < 1:
         a = a.copy()
         a[..., 3] = (a[..., 3] * alpha).astype(np.uint8)
-    return a, W // 2 - a.shape[1] // 2, CAP_CY - a.shape[0] // 2
+    return a, W // 2 - a.shape[1] // 2, cap["cy"] - a.shape[0] // 2
 
 
 # ================================================================== SCENE HELPERS
@@ -1145,6 +1180,9 @@ def put_badge(c, n, cx, cy, t0):
     s = pop_scale(c.u - t0)
     if s > 0.05:
         put(c, badge(n), cx, cy + wbob(c.t, 1, 3), s)
+
+
+BADGE_POS = (244, 76)
 
 
 def put_coin(c, cx, cy, t, scale=1, phase=0.0, speed=6.0):
@@ -1249,7 +1287,7 @@ def scene_title(c):
 
 def scene_wallet(c):
     u, t = c.u, c.t
-    put_badge(c, 1, 135, 36, CUE["wallet_badge"])
+    put_badge(c, 1, *BADGE_POS, CUE["wallet_badge"])
     drop = CUE["wallet_drop"]
     wy0 = 96
     wy = wy0 + wbob(t) - 14 * ease_in_out((u - drop) / 0.6)
@@ -1311,7 +1349,7 @@ def ticker(c, x, y, w, u, lit, text="0x7a3F9cE2b81D4f0A6e5B   "):
 
 def scene_receive(c):
     u, t = c.u, c.t
-    put_badge(c, 2, 135, 36, CUE["recv_badge"])
+    put_badge(c, 2, *BADGE_POS, CUE["recv_badge"])
     lit = u >= CUE["recv_lit"]
     got = u >= CUE["recv_coin_in"] + 0.12
     mb = mailbox(lit=lit, flag_up=got, face="happy" if got else None)
@@ -1401,8 +1439,9 @@ def scene_key(c):
 
 
 # ---- step 3: the phone
-SEND_HAND = [(0.45, 160, 300), (0.95, 140, 157), (1.3, 140, 157), (1.62, 150, 92), (2.0, 150, 92),
-             (2.3, 152, 136), (2.85, 230, 230), (4.25, 230, 230), (4.45, 140, 216), (4.8, 140, 216)]
+SEND_HAND = [(tt * SEND_K, x, y) for tt, x, y in [
+    (0.45, 160, 334), (0.95, 140, 191), (1.3, 140, 191), (1.62, 150, 126), (2.0, 150, 126),
+    (2.3, 152, 170), (2.85, 232, 264), (4.25, 232, 264), (4.45, 140, 250), (4.8, 140, 250)]]
 
 
 def hand_pos(u):
@@ -1430,7 +1469,7 @@ def button(c, box, color, dark, label, pressed, off):
 
 def scene_send(c):
     u, t = c.u, c.t
-    put_badge(c, 3, 34, 38, 0.2)
+    put_badge(c, 3, *BADGE_POS, 0.2)
     # rooftops: my backpack (left) and my friend's mailbox (right)
     put(c, backpack(), ROOF_L[0], ROOF_L[1], 1, anchor="b")
     first_arrive = CUE["send_coins"] + CUE["send_coin_flight"]
@@ -1473,7 +1512,7 @@ def scene_send(c):
         off = int(lerp(0, -330, ease_in_cubic((u - CUE["send_out"]) / 0.4)))
     if off <= -320:
         return
-    x0, y0, x1, y1 = 68, 24 + off, 202, 252 + off
+    x0, y0, x1, y1 = 68, 58 + off, 202, 286 + off
     d = c.d
     d.rounded_rectangle((x0 + 3, y0 + 4, x1 + 3, y1 + 4), radius=10, fill=INK)
     d.rounded_rectangle((x0, y0, x1, y1), radius=10, fill=INK)
@@ -1489,11 +1528,13 @@ def scene_send(c):
     d.rectangle((x0 + 56, y0 + 5, x1 - 56, y0 + 7), fill=INK)
     tap = lambda tt: abs(u - tt) < 0.07
     if u < CUE["send_screen_b"]:
-        put(c, coin(t, 3), sx0 + 34, sy0 + 34, 1)
+        lab = label_full("محفظة الكريبتو", 17, WHITE)
+        c.ov.append((lab, int((sx0 + sx1) / 2 * PX - lab.shape[1] / 2), int((sy0 + 4) * PX)))
+        put(c, coin(t, 3), sx0 + 34, sy0 + 46, 2)
         bal = px_text("25", GOLD, 2, INK)
-        c.img.paste(bal, (sx0 + 46, sy0 + 26), bal)
+        c.img.paste(bal, (sx0 + 52, sy0 + 38), bal)
         lab = label_full("رصيدك", 16, PINK_L)
-        c.ov.append((lab, int((sx0 + sx1) / 2 * PX - lab.shape[1] / 2), int((sy0 + 56) * PX)))
+        c.ov.append((lab, int((sx0 + sx1) / 2 * PX - lab.shape[1] / 2), int((sy0 + 66) * PX)))
         button(c, (sx0 + 10, sy0 + 108, sx1 - 10, sy0 + 132), PINK, PINK_D, "إرسال", tap(CUE["send_tap1"]), off)
         button(c, (sx0 + 10, sy0 + 142, sx1 - 10, sy0 + 166), CYAN, (40, 150, 210), "استلام", False, off)
     else:
@@ -1548,7 +1589,7 @@ def scene_send(c):
         if u >= CUE["send_tap2"] + 0.05:
             d.rectangle((sx0, sy0, sx1, sy1), outline=CYAN)
     # hand pointer
-    if 0.45 <= u < CUE["send_out"] + 0.1:
+    if 0.45 * SEND_K <= u < CUE["send_out"] + 0.1:
         hx, hy = hand_pos(u)
         press = any(abs(u - tt) < 0.07 for tt in (CUE["send_tap1"], CUE["send_tap_field"], CUE["send_tap2"]))
         hs = hand()
@@ -1643,8 +1684,166 @@ def scene_cta(c):
         sparkle_ring(c, wx, wy, 80, t, 6)
 
 
+# ---- topic banner (every scene before the outro)
+def draw_banner(c):
+    t = c.t
+    lab = label_full(TOPIC, 23, GOLD_L, 2)
+    tw = lab.shape[1] / PX
+    drop = int(round(-60 * (1 - ease_out_back((t - 0.35) / 0.45, 1.6))))
+    cx, y0, h = 135, 28 + drop, 26
+    x0, x1 = int(cx - tw / 2 - 22), int(cx + tw / 2 + 22)
+    d = c.d
+    for side in (-1, 1):  # folded ribbon tails
+        xe = x0 if side < 0 else x1
+        xo = xe - side * 4
+        tail_x = xe + side * 14
+        d.polygon([(xo, y0 + 7), (tail_x, y0 + 7), (tail_x - side * 5, y0 + 17), (tail_x, y0 + 28), (xo, y0 + 28)],
+                  fill=PINK_D, outline=INK)
+        d.polygon([(xe, y0 + h), (xe - side * 4, y0 + h), (xe - side * 4, y0 + h + 4)], fill=INK)
+    d.rectangle((x0 - 1, y0 - 1, x1 + 1, y0 + h + 1), fill=INK)
+    d.rectangle((x0, y0, x1, y0 + h), fill=NAVY2, outline=GOLD)
+    d.line((x0 + 2, y0 + 2, x1 - 2, y0 + 2), fill=INDIGO)
+    d.line((x0 + 1, y0 + h - 1, x1 - 1, y0 + h - 1), fill=GOLD_D)
+    for k, xx in enumerate((x0 + 11, x1 - 11)):
+        put(c, coin(t, 4, k * 1.5), xx, y0 + h / 2 + 1, 1)
+    c.ov.append((lab, int(cx * PX - lab.shape[1] / 2), int((y0 + h / 2 + 1) * PX - lab.shape[0] / 2)))
+
+
+# ---- Miran Gold outro
+@lru_cache(None)
+def logo_full(size):
+    return np.array(Image.open(LOGO_PATH).convert("RGBA").resize((size, size), Image.LANCZOS))
+
+
+@lru_cache(None)
+def gold_glyph(ch, scale=2):
+    a = np.array(px_text(ch, WHITE, scale))
+    on = a[..., 3] > 0
+    h, w = on.shape
+    yy = np.mgrid[0:h, 0:w][0]
+    bt = bayer_tile(h, w)
+    col = np.zeros((h + 2, w + 1, 4), np.uint8)
+    col[2:, 1:][on] = rgba(PURPLE)
+    body = np.zeros((h, w, 4), np.uint8)
+    body[on] = rgba(GOLD)
+    body[on & (bt < (0.45 - yy / h) * 2.4)] = rgba(GOLD_L)
+    body[on & (bt < (yy / h - 0.6) * 2.4)] = rgba(GOLD_D)
+    col[:h, :w][on] = body[on]
+    return outline(Image.fromarray(col), INK)
+
+
+OUTRO_C, LOGO_D = (135, 136), 380
+BTN_Y = 316
+_oy, _ox = np.mgrid[0:160, 0:160]
+OUTRO_DIST = np.hypot(_ox - 79.5, _oy - 79.5)
+
+
+def scene_outro(c):
+    u, t = c.u, c.t
+    cx, cy = OUTRO_C
+    d = c.d
+    # dithered dark panel behind the link and the disclaimer
+    arr = np.array(c.img)
+    bt = bayer_tile(LH, LW)
+    reg = (slice(334, 394), slice(34, 236))
+    m = bt[reg] < 0.6
+    arr[reg][m] = INK
+    c.img.paste(Image.fromarray(arr))
+    # logo: pixel halo + gold ring, the real logo on top
+    s = pop_scale(u - CUE["out_logo"], 0.4)
+    if s > 0.02:
+        R = 48 * s
+        pulse = 0.55 + 0.15 * math.sin(t * 4)
+        dd = OUTRO_DIST
+        hb = bayer_tile(160, 160, cx - 80, cy - 80)
+        ring = (dd > R + 3) & (dd < R + 18) & (hb < pulse * (1 - (dd - R - 3) / 15))
+        halo_img = np.zeros((160, 160, 4), np.uint8)
+        halo_img[ring] = rgba(GOLD)
+        halo_img[ring & (dd > R + 10)] = rgba(GOLD_D)
+        hi = Image.fromarray(halo_img)
+        c.img.paste(hi, (cx - 80, cy - 80), hi)
+        r = int(round(R))
+        d.ellipse((cx - r - 4, cy - r - 4, cx + r + 4, cy + r + 4), fill=INK)
+        d.ellipse((cx - r - 3, cy - r - 3, cx + r + 3, cy + r + 3), fill=GOLD)
+        d.arc((cx - r - 3, cy - r - 3, cx + r + 3, cy + r + 3), 20, 160, fill=GOLD_D, width=2)
+        d.arc((cx - r - 3, cy - r - 3, cx + r + 3, cy + r + 3), 200, 250, fill=GOLD_L, width=1)
+        d.ellipse((cx - r - 1, cy - r - 1, cx + r + 1, cy + r + 1), fill=INK)
+        size = max(8, int(LOGO_D * s) // 2 * 2)
+        lg = logo_full(LOGO_D) if size == LOGO_D else logo_full(size)
+        c.ov.append((lg, cx * PX - size // 2, cy * PX - size // 2))
+        burst(c, cx, cy, u - CUE["out_logo"] - 0.1, 12, 70, 0.6)
+    if u > 0.5:
+        for i in range(3):
+            ang = u * 1.3 + i * 2.094
+            put_coin(c, cx + math.cos(ang) * 66, cy + math.sin(ang) * 62, t, 1, i)
+        sparkle_ring(c, cx, cy, 76, t, 6)
+    # whale friend
+    w0, w1 = CUE["out_wink"]
+    wx = lerp(-40, 42, ease_out_cubic((u - 0.2) / 0.8))
+    put(c, whale(fin=fin_state(t), eye="wink" if w0 <= u < w1 else "open"), wx, 92 + wbob(t), 1)
+    # MIRAN GOLD wordmark, letters drop in left to right
+    word = "MIRAN GOLD"
+    gw = [gold_glyph(ch) if ch != " " else None for ch in word]
+    widths = [g.width if g else 8 for g in gw]
+    total = sum(widths) + 2 * (len(word) - 1)
+    x = 135 - total / 2
+    for i, g in enumerate(gw):
+        if g is not None:
+            dt = u - CUE["out_word"] - i * 0.045
+            if dt >= 0:
+                yy = 210 - 14 * (1 - ease_out_back(dt / 0.25, 2.2))
+                c.img.paste(g, (int(x), int(yy - g.height / 2)), g)
+        x += widths[i] + 2
+    # Telegram button
+    bs = pop_scale(u - CUE["out_button"], 0.35)
+    if bs > 0.05:
+        bw, bh = 168 * bs, 26 * bs
+        press = abs(u - CUE["out_tap"]) < 0.08
+        dy = 2 if press else 0
+        x0, y0, x1, y1 = int(135 - bw / 2), int(BTN_Y - bh / 2) + dy, int(135 + bw / 2), int(BTN_Y + bh / 2) + dy
+        d.rectangle((x0 + 2, y0 + 3 - dy, x1 + 2, y1 + 3 - dy), fill=INK)
+        d.rectangle((x0, y0, x1, y1), fill=(40, 150, 210) if press else CYAN, outline=INK)
+        d.line((x0 + 1, y1 - 1, x1 - 1, y1 - 1), fill=(40, 150, 210))
+        d.line((x0 + 3, y0 + 2, x0 + 16, y0 + 2), fill=WHITE)
+        if bs > 0.95:
+            px_, py_ = x1 - 16, (y0 + y1) // 2
+            d.ellipse((px_ - 10, py_ - 10, px_ + 10, py_ + 10), fill=BLUE, outline=INK)
+            d.polygon([(px_ - 6, py_), (px_ + 6, py_ - 6), (px_ + 3, py_ + 6), (px_ - 1, py_ + 2)], fill=WHITE)
+            d.line((px_ - 1, py_ + 2, px_ + 6, py_ - 6), fill=CYAN_L)
+            sh = (u - CUE["out_button"] - 0.5) % 1.6
+            if sh < 0.5:
+                sx_ = int(lerp(x0 + 6, x1 - 30, sh / 0.5))
+                for k in range(3):
+                    d.line((sx_ + k, y0 + 2, sx_ + k - 8, y1 - 2), fill=WHITE if k < 2 else CYAN_L)
+            lab = label_full(OUTRO_BUTTON, 21, NAVY, 0)
+            c.ov.append((lab, int(((x0 + x1 - 26) / 2) * PX - lab.shape[1] / 2), int(((y0 + y1) / 2 + 1) * PX - lab.shape[0] / 2)))
+        burst(c, 135, BTN_Y, u - CUE["out_tap"], 10, 60, 0.45, (CYAN, WHITE, GOLD, PINK_L))
+    # link in bio + disclaimer
+    ls = pop_scale(u - CUE["out_link"])
+    if ls > 0.5:
+        lab = label_full(OUTRO_LINK, 19, GOLD_L, 2)
+        c.ov.append((lab, W // 2 - lab.shape[1] // 2, 1388 - lab.shape[0] // 2))
+        b = int(t * 4) % 2
+        for xx in (135 - lab.shape[1] / 8 - 14, 135 + lab.shape[1] / 8 + 14):
+            d.polygon([(int(xx) - 5, 344 + b), (int(xx) + 5, 344 + b), (int(xx), 350 + b)], fill=GOLD, outline=INK)
+    if u >= CUE["out_disc"]:
+        lab = label_full(OUTRO_DISCLAIMER, 13, (196, 186, 228), 1)
+        c.ov.append((lab, W // 2 - lab.shape[1] // 2, 1524 - lab.shape[0] // 2))
+    # the pointer taps the button
+    if 2.55 <= u < 3.75:
+        if u < CUE["out_tap"]:
+            k = ease_in_out((u - 2.55) / 0.45)
+            hx, hy = lerp(250, 150, k), lerp(440, BTN_Y + 4, k)
+        else:
+            k = ease_in_out((u - CUE["out_tap"] - 0.2) / 0.45)
+            hx, hy = lerp(150, 250, k), lerp(BTN_Y + 4, 440, k)
+        hs = hand()
+        hs2 = hs.resize((hs.width * 2, hs.height * 2), Image.NEAREST)
+        c.img.paste(hs2, (int(hx) - 6, int(hy) + (2 if abs(u - CUE["out_tap"]) < 0.08 else 0)), hs2)
+
+
 SCENE_FN = dict(hook=scene_hook, title=scene_title, wallet=scene_wallet, receive=scene_receive,
-                key=scene_key, send=scene_send, mistake=scene_mistake, cta=scene_cta)
+                key=scene_key, send=scene_send, mistake=scene_mistake, cta=scene_cta, outro=scene_outro)
 
 # ================================================================== TRANSITIONS
 BS = 15
@@ -1732,6 +1931,8 @@ def render_frame(fi):
     arr = background(t, u if sc["name"] == "cta" else None)
     c = Ctx(arr, t, u)
     SCENE_FN[sc["name"]](c)
+    if sc["name"] != "outro":
+        draw_banner(c)
     low = np.array(c.img)
     sx, sy = c.shake
     if sx or sy:
@@ -1954,7 +2155,17 @@ def sfx_events():
     s = S("cta")
     ev += [(s + CUE["cta_wink"][0], "bling", 1.0, 1.0), (s + CUE["cta_heart"], "ding", 1.33, 0.8),
            (s + CUE["cta_heart"] + 0.05, "sparkle", 1.2, 0.8), (s + CUE["cta_rocket"], "whoosh_long", 0.9, 0.9),
-           (s + 3.3, "sparkle", 1.3, 0.6)]
+           ]
+    # outro
+    s = S("outro")
+    ev += [(s + CUE["out_logo"], "sparkle", 1.0, 1.0), (s + CUE["out_logo"] + 0.05, "ding", 0.9, 0.8),
+           (s + CUE["out_button"], "power", 1.0, 0.8), (s + CUE["out_link"], "blip", 1.2, 0.7),
+           (s + CUE["out_tap"], "tap", 1.0, 1.0), (s + CUE["out_tap"] + 0.04, "bling", 1.0, 0.9),
+           (s + CUE["out_wink"][0], "sparkle", 1.25, 0.6)]
+    for i, ch in enumerate("MIRAN GOLD"):
+        if ch != " ":
+            ev.append((s + CUE["out_word"] + i * 0.045, "tick", 1.0 + 0.05 * i, 1.6))
+    ev.append((0.35, "pop", 1.3, 0.6))  # banner drops in
     return ev
 
 
