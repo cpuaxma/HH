@@ -1,0 +1,35 @@
+{
+  "name": "miran-gold-markets",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The Golden Thread: a 9:16 isometric 3D explainer for Miran Gold (Remotion + React Three Fiber)",
+  "scripts": {
+    "studio": "remotion studio",
+    "sfx": "tsx scripts/export-cues.ts && python3 scripts/make_sfx.py",
+    "preview": "remotion render MiranGoldMarkets out/preview.mp4 --frames=0-89 --codec=h264 --crf=20 --x264-preset=slow --audio-codec=aac",
+    "render": "remotion render MiranGoldMarkets out/miran-gold-markets.mp4 --codec=h264 --crf=22 --x264-preset=slow --audio-codec=aac && npm run verify",
+    "render:fast": "./scripts/render-parallel.sh",
+    "verify": "ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 out/miran-gold-markets.mp4 | awk '{printf \"Duration: %.3f s\\n\", $1; if ($1 < 55 || $1 > 58) exit 1}'",
+    "still": "remotion still MiranGoldMarkets",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "5.3.1",
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "@react-three/fiber": "8.17.10",
+    "@remotion/cli": "4.0.539",
+    "@remotion/media": "4.0.539",
+    "@remotion/three": "4.0.539",
+    "postprocessing": "6.36.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.539",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/three": "0.169.0",
+    "tsx": "4.23.15",
+    "typescript": "5.6.3"
+  }
+}
