@@ -1,0 +1,28 @@
+{
+  "base": {"label": "1971", "fixDate": "1970-12-31", "price": 37.38, "invest": 1000,
+    "sources": ["SD Bullion daily fix table 1970 (31 Dec 1970 AM 37.38 / PM 37.38) https://sdbullion.com/gold-prices-1970",
+                "SimianX year-end LBMA PM table (1970 = 37.38) https://www.simianx.ai/stories/gold-price-by-year-every-year-1971-2026-table",
+                "rounded cross-check: metalcharts.org 1970 year-end close ~$38"]},
+  "points": [
+    {"year": 1980, "fixDate": "1980-12-30", "price": 589.75, "claim": "more_than", "shown": 15000,
+     "sources": ["SD Bullion 1980 table (30 Dec 1980 AM 587.00 / PM 589.75; 31 Dec one value 589.50) https://sdbullion.com/gold-prices-1980",
+                 "Goldify Dec 1980 archive (31 Dec 589.80, spot at PM window) https://goldify.pro/gold-price-in/1980/12"]},
+    {"year": 2000, "fixDate": "2000-12-28", "price": 274.45, "claim": "about", "shown": 7300,
+     "sources": ["GoldPriceOz London fixing 2000 (28-Dec-00 PM 274.45; 29-Dec AM only 272.65) https://www.goldpriceoz.com/historical-london-gold-fixing/2000.html",
+                 "SD Bullion 2000 table (28 Dec 274.60 / 274.45; 29 Dec 272.65) https://sdbullion.com/gold-prices-2000"]},
+    {"year": 2010, "fixDate": "2010-12-30", "price": 1405.50, "claim": "more_than", "shown": 37000,
+     "sources": ["WGC Gold Investment Digest Jan 2011 (SEC filing): London PM fix US$1,405.50 on 30 Dec https://www.sec.gov/Archives/edgar/data/1222333/000095012311068211/y04914nfwp.htm",
+                 "Mining Journal: close US$1405.50 London PM fix, 30 Dec https://www.mining-journal.com/events-coverage/news/1163415/abandon-gold-peril"]},
+    {"year": 2020, "fixDate": "2020-12-30", "price": 1887.60, "claim": "more_than", "shown": 50000,
+     "sources": ["CoinNews 30 Dec 2020: PM fix +$13.30 to $1,887.60 https://www.coinnews.net/2020/12/30/gold-ends-near-2-month-high/",
+                 "321gold London Fix 2020 archive (30 Dec AM 1877.55 / PM 1887.60) http://www.321gold.com/archives/fix2020.html"]},
+    {"year": 2025, "fixDate": "2025-12-30", "price": 4367.80, "claim": "more_than", "shown": 116000,
+     "sources": ["World Gold Council, Gold Market Commentary Dec 2025: closed the year at US$4,368/oz https://www.gold.org/goldhub/research/gold-market-commentary-december-2025",
+                 "SimianX table: ended 2025 at $4,367.80 (LBMA Gold Price PM, 30 Dec) https://www.simianx.ai/stories/gold-price-by-year-every-year-1971-2026-table",
+                 "LBMA: no gold PM auction on 24 or 31 Dec 2025 https://www.lbma.org.uk/articles/market-and-lbma-price-auction-closing-times-2025"]}
+  ],
+  "today": {"date": "2026-12-12", "spotLow": 3729.01, "spotHigh": 3744.74, "claim": "about", "shown": 100000, "shownMultiple": 100,
+    "sources": ["JM Bullion live spot, 12 Dec 2026 09:59 EST: $3,744.74 https://www.jmbullion.com/charts/gold-price/",
+                "Eastern Herald, 12 Dec 2026: spot ~$3,729 https://easternherald.com/market/gold-price-today-december-12-2026/",
+                "context 11 Dec: CNBC $3,720.48 (9:00 ET), APMEX $3,740.80"]}
+}
