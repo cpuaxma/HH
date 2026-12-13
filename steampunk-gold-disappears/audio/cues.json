@@ -1,0 +1,702 @@
+{
+ "duration": 38,
+ "cues": [
+  {
+   "t": 0,
+   "type": "hum",
+   "dur": 1.5,
+   "gain": 0.5
+  },
+  {
+   "t": 0,
+   "type": "gearwhir",
+   "dur": 1.5,
+   "gain": 0.35,
+   "rate": 9
+  },
+  {
+   "t": 0.25,
+   "type": "hiss",
+   "dur": 0.9,
+   "gain": 0.32
+  },
+  {
+   "t": 1,
+   "type": "hiss",
+   "dur": 0.45,
+   "gain": 0.22
+  },
+  {
+   "t": 1.5,
+   "type": "clunk",
+   "gain": 1,
+   "size": 1.6
+  },
+  {
+   "t": 1.5,
+   "type": "impact",
+   "gain": 0.7
+  },
+  {
+   "t": 1.6,
+   "type": "silence",
+   "dur": 0.20000000000000004
+  },
+  {
+   "t": 1.8,
+   "type": "boom",
+   "gain": 1,
+   "dur": 2.2
+  },
+  {
+   "t": 1.82,
+   "type": "drainwhoosh",
+   "gain": 0.35,
+   "dur": 0.6
+  },
+  {
+   "t": 1.84,
+   "type": "plate",
+   "gain": 0.34
+  },
+  {
+   "t": 2.22,
+   "type": "clank",
+   "gain": 0.2,
+   "small": true
+  },
+  {
+   "t": 3.72,
+   "type": "plateout",
+   "gain": 0.22
+  },
+  {
+   "t": 3.75,
+   "type": "iris",
+   "gain": 0.5,
+   "dur": 0.5
+  },
+  {
+   "t": 4,
+   "type": "wind",
+   "dur": 6,
+   "gain": 0.55
+  },
+  {
+   "t": 4,
+   "type": "distantgears",
+   "dur": 2.7499999999999996,
+   "gain": 0.32
+  },
+  {
+   "t": 4,
+   "type": "clank",
+   "gain": 0.45
+  },
+  {
+   "t": 4.15,
+   "type": "tick",
+   "gain": 0.55,
+   "pitch": 1
+  },
+  {
+   "t": 4.55,
+   "type": "plate",
+   "gain": 0.34
+  },
+  {
+   "t": 4.65,
+   "type": "tick",
+   "gain": 0.52,
+   "pitch": 0.98
+  },
+  {
+   "t": 4.93,
+   "type": "clank",
+   "gain": 0.2,
+   "small": true
+  },
+  {
+   "t": 5.15,
+   "type": "tick",
+   "gain": 0.49000000000000005,
+   "pitch": 0.96
+  },
+  {
+   "t": 5.55,
+   "type": "flicker",
+   "dur": 0.7999999999999998,
+   "gain": 0.3
+  },
+  {
+   "t": 5.65,
+   "type": "tick",
+   "gain": 0.4600000000000001,
+   "pitch": 0.94
+  },
+  {
+   "t": 6.12,
+   "type": "tick",
+   "gain": 0.43000000000000005,
+   "pitch": 0.92
+  },
+  {
+   "t": 6.35,
+   "type": "chime",
+   "gain": 0.55,
+   "dur": 3.2
+  },
+  {
+   "t": 6.4,
+   "type": "coldwave",
+   "gain": 0.3,
+   "dur": 2
+  },
+  {
+   "t": 6.62,
+   "type": "tick",
+   "gain": 0.4,
+   "pitch": 0.9
+  },
+  {
+   "t": 7.1,
+   "type": "stamp",
+   "gain": 0.3
+  },
+  {
+   "t": 7.17,
+   "type": "tick",
+   "gain": 0.37000000000000005,
+   "pitch": 0.88
+  },
+  {
+   "t": 7.82,
+   "type": "tick",
+   "gain": 0.3400000000000001,
+   "pitch": 0.86
+  },
+  {
+   "t": 9.6,
+   "type": "plateout",
+   "gain": 0.22
+  },
+  {
+   "t": 9.75,
+   "type": "shutter",
+   "gain": 0.55,
+   "dur": 0.5
+  },
+  {
+   "t": 10,
+   "type": "clank",
+   "gain": 0.45
+  },
+  {
+   "t": 10.25,
+   "type": "roomtone",
+   "dur": 6.5,
+   "gain": 0.25
+  },
+  {
+   "t": 10.45,
+   "type": "ratchet",
+   "dur": 0.8000000000000007,
+   "gain": 0.45,
+   "rate": 16
+  },
+  {
+   "t": 10.5,
+   "type": "plate",
+   "gain": 0.34
+  },
+  {
+   "t": 10.88,
+   "type": "clank",
+   "gain": 0.2,
+   "small": true
+  },
+  {
+   "t": 10.95,
+   "type": "odometer",
+   "dur": 1.700000000000001,
+   "gain": 0.32
+  },
+  {
+   "t": 11.13,
+   "type": "bolt",
+   "gain": 0.8,
+   "pitch": 1
+  },
+  {
+   "t": 11.29,
+   "type": "bolt",
+   "gain": 0.8,
+   "pitch": 1.038
+  },
+  {
+   "t": 11.45,
+   "type": "bolt",
+   "gain": 0.8,
+   "pitch": 1.076
+  },
+  {
+   "t": 11.61,
+   "type": "bolt",
+   "gain": 0.8,
+   "pitch": 0.964
+  },
+  {
+   "t": 11.77,
+   "type": "bolt",
+   "gain": 0.8,
+   "pitch": 1.002
+  },
+  {
+   "t": 11.93,
+   "type": "bolt",
+   "gain": 0.8,
+   "pitch": 1.04
+  },
+  {
+   "t": 12.09,
+   "type": "bolt",
+   "gain": 0.8,
+   "pitch": 0.9279999999999999
+  },
+  {
+   "t": 12.25,
+   "type": "bolt",
+   "gain": 0.8,
+   "pitch": 0.9660000000000001
+  },
+  {
+   "t": 12.25,
+   "type": "groan",
+   "dur": 1.15,
+   "gain": 0.7
+  },
+  {
+   "t": 13.25,
+   "type": "clunk",
+   "gain": 0.8,
+   "size": 2
+  },
+  {
+   "t": 13.25,
+   "type": "impact",
+   "gain": 0.5
+  },
+  {
+   "t": 13.35,
+   "type": "glitter",
+   "dur": 2.3499999999999996,
+   "gain": 0.42
+  },
+  {
+   "t": 13.55,
+   "type": "plateout",
+   "gain": 0.22
+  },
+  {
+   "t": 13.62,
+   "type": "spark",
+   "gain": 0.6
+  },
+  {
+   "t": 13.62,
+   "type": "powerdown",
+   "gain": 0.3,
+   "dur": 0.7,
+   "f0": 900
+  },
+  {
+   "t": 13.7,
+   "type": "gaugetick",
+   "gain": 0.4
+  },
+  {
+   "t": 13.71,
+   "type": "spark",
+   "gain": 0.45
+  },
+  {
+   "t": 13.75,
+   "type": "plate",
+   "gain": 0.34
+  },
+  {
+   "t": 13.9,
+   "type": "alarm",
+   "dur": 1.5999999999999996,
+   "gain": 0.34
+  },
+  {
+   "t": 14,
+   "type": "gaugetick",
+   "gain": 0.4
+  },
+  {
+   "t": 14.13,
+   "type": "clank",
+   "gain": 0.2,
+   "small": true
+  },
+  {
+   "t": 14.3,
+   "type": "gaugetick",
+   "gain": 0.4
+  },
+  {
+   "t": 14.62,
+   "type": "gaugetick",
+   "gain": 0.4
+  },
+  {
+   "t": 14.95,
+   "type": "gaugetick",
+   "gain": 0.4
+  },
+  {
+   "t": 15.3,
+   "type": "gaugetick",
+   "gain": 0.4
+  },
+  {
+   "t": 16.6,
+   "type": "plateout",
+   "gain": 0.22
+  },
+  {
+   "t": 16.72,
+   "type": "gearwipe",
+   "gain": 0.5,
+   "dur": 0.56
+  },
+  {
+   "t": 17,
+   "type": "clank",
+   "gain": 0.45
+  },
+  {
+   "t": 17.25,
+   "type": "roomtone",
+   "dur": 3,
+   "gain": 0.2
+  },
+  {
+   "t": 17.25,
+   "type": "tickclock",
+   "dur": 2.9,
+   "gain": 0.18
+  },
+  {
+   "t": 17.5,
+   "type": "plate",
+   "gain": 0.34
+  },
+  {
+   "t": 17.88,
+   "type": "clank",
+   "gain": 0.2,
+   "small": true
+  },
+  {
+   "t": 18.6,
+   "type": "buzz",
+   "dur": 1.5499999999999972,
+   "gain": 0.38
+  },
+  {
+   "t": 18.7,
+   "type": "glitter",
+   "dur": 1.3000000000000007,
+   "gain": 0.2,
+   "sparse": true
+  },
+  {
+   "t": 20.16,
+   "type": "relay",
+   "gain": 0.6
+  },
+  {
+   "t": 20.2,
+   "type": "powerdown",
+   "gain": 0.5,
+   "dur": 1.1,
+   "f0": 2600
+  },
+  {
+   "t": 20.31,
+   "type": "relay",
+   "gain": 0.6
+  },
+  {
+   "t": 20.42,
+   "type": "static",
+   "gain": 0.45,
+   "dur": 0.45
+  },
+  {
+   "t": 20.52,
+   "type": "relay",
+   "gain": 0.6
+  },
+  {
+   "t": 20.85,
+   "type": "plateout",
+   "gain": 0.22
+  },
+  {
+   "t": 21,
+   "type": "spindown",
+   "gain": 0.38,
+   "dur": 2
+  },
+  {
+   "t": 21,
+   "type": "plate",
+   "gain": 0.34
+  },
+  {
+   "t": 21.38,
+   "type": "clank",
+   "gain": 0.2,
+   "small": true
+  },
+  {
+   "t": 23.62,
+   "type": "plateout",
+   "gain": 0.22
+  },
+  {
+   "t": 23.75,
+   "type": "shutter",
+   "gain": 0.55,
+   "dur": 0.5
+  },
+  {
+   "t": 24,
+   "type": "clank",
+   "gain": 0.45
+  },
+  {
+   "t": 24.25,
+   "type": "roomtone",
+   "dur": 5.5,
+   "gain": 0.18
+  },
+  {
+   "t": 24.35,
+   "type": "twinkle",
+   "dur": 1.5499999999999985,
+   "gain": 0.25
+  },
+  {
+   "t": 24.55,
+   "type": "plate",
+   "gain": 0.34
+  },
+  {
+   "t": 24.93,
+   "type": "clank",
+   "gain": 0.2,
+   "small": true
+  },
+  {
+   "t": 25.5,
+   "type": "shimmerfade",
+   "dur": 1.9000000000000008,
+   "gain": 0.42
+  },
+  {
+   "t": 26.7,
+   "type": "crumble",
+   "dur": 1.5,
+   "gain": 0.55
+  },
+  {
+   "t": 27,
+   "type": "crumble",
+   "dur": 1.5,
+   "gain": 0.63
+  },
+  {
+   "t": 27.3,
+   "type": "crumble",
+   "dur": 1.5,
+   "gain": 0.7100000000000001
+  },
+  {
+   "t": 27.6,
+   "type": "powerdown",
+   "gain": 0.22,
+   "dur": 0.9,
+   "f0": 700
+  },
+  {
+   "t": 27.7,
+   "type": "brasstone",
+   "dur": 2.0500000000000007,
+   "gain": 0.5
+  },
+  {
+   "t": 29.6,
+   "type": "plateout",
+   "gain": 0.22
+  },
+  {
+   "t": 29.75,
+   "type": "iris",
+   "gain": 0.5,
+   "dur": 0.5
+  },
+  {
+   "t": 30,
+   "type": "clank",
+   "gain": 0.45
+  },
+  {
+   "t": 30.25,
+   "type": "wind",
+   "dur": 3.75,
+   "gain": 0.35
+  },
+  {
+   "t": 30.45,
+   "type": "beam",
+   "dur": 0.6,
+   "gain": 0.3
+  },
+  {
+   "t": 30.95,
+   "type": "spark",
+   "gain": 0.75
+  },
+  {
+   "t": 31.05,
+   "type": "clunk",
+   "gain": 0.65,
+   "size": 1.2
+  },
+  {
+   "t": 31.05,
+   "type": "gearscatch",
+   "dur": 2.8500000000000023,
+   "gain": 0.5
+  },
+  {
+   "t": 31.15,
+   "type": "risewhoosh",
+   "dur": 1.6500000000000021,
+   "gain": 0.55
+  },
+  {
+   "t": 31.25,
+   "type": "plate",
+   "gain": 0.34
+  },
+  {
+   "t": 31.63,
+   "type": "clank",
+   "gain": 0.2,
+   "small": true
+  },
+  {
+   "t": 32.7,
+   "type": "hiss",
+   "dur": 1.1,
+   "gain": 0.5,
+   "big": true
+  },
+  {
+   "t": 33.68,
+   "type": "plateout",
+   "gain": 0.22
+  },
+  {
+   "t": 33.72,
+   "type": "gearwipe",
+   "gain": 0.5,
+   "dur": 0.56
+  },
+  {
+   "t": 34,
+   "type": "clank",
+   "gain": 0.45
+  },
+  {
+   "t": 34.3,
+   "type": "gearclick",
+   "gain": 0.6,
+   "pitch": 1
+  },
+  {
+   "t": 34.46,
+   "type": "gearclick",
+   "gain": 0.6,
+   "pitch": 1.04
+  },
+  {
+   "t": 34.62,
+   "type": "gearclick",
+   "gain": 0.6,
+   "pitch": 1.08
+  },
+  {
+   "t": 34.78,
+   "type": "gearclick",
+   "gain": 0.6,
+   "pitch": 1.12
+  },
+  {
+   "t": 34.94,
+   "type": "gearclick",
+   "gain": 0.6,
+   "pitch": 1.16
+  },
+  {
+   "t": 35.1,
+   "type": "gearclick",
+   "gain": 0.6,
+   "pitch": 1.2
+  },
+  {
+   "t": 35.32,
+   "type": "lock",
+   "gain": 0.9
+  },
+  {
+   "t": 35.36,
+   "type": "iris",
+   "gain": 0.45,
+   "dur": 0.5
+  },
+  {
+   "t": 35.75,
+   "type": "plate",
+   "gain": 0.4
+  },
+  {
+   "t": 35.85,
+   "type": "plate",
+   "gain": 0.34
+  },
+  {
+   "t": 36.23,
+   "type": "clank",
+   "gain": 0.2,
+   "small": true
+  },
+  {
+   "t": 36.5,
+   "type": "hiss",
+   "dur": 1.4,
+   "gain": 0.2
+  },
+  {
+   "t": 36.8,
+   "type": "ting",
+   "gain": 0.5
+  }
+ ]
+}

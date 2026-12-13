@@ -1,0 +1,18 @@
+{
+  "name": "steampunk-gold-disappears",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Miran Gold: What if gold disappeared tomorrow? 38s steampunk vertical reel (Canvas + GSAP)",
+  "scripts": {
+    "cues": "node tools/dump-cues.js",
+    "sfx": "node tools/dump-cues.js && python3 audio/sfx.py",
+    "render": "node tools/render.js",
+    "build": "npm run sfx && node tools/render.js && node tools/mux.js",
+    "qa": "node tools/qa.js"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "^5.3.1",
+    "@fontsource/cinzel": "^5.3.1",
+    "gsap": "^3.15.1"
+  }
+}
