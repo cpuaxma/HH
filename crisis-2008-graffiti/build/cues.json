@@ -1,0 +1,1038 @@
+[
+ {
+  "t": 0,
+  "name": "rattle",
+  "gain": 1,
+  "dur": 0.42
+ },
+ {
+  "t": 0.12,
+  "name": "lampBuzz",
+  "gain": 0.6
+ },
+ {
+  "t": 0.38,
+  "name": "spray",
+  "gain": 0.9,
+  "dur": 1
+ },
+ {
+  "t": 1.12,
+  "name": "pop",
+  "gain": 0.6
+ },
+ {
+  "t": 1.36,
+  "name": "crack",
+  "gain": 1
+ },
+ {
+  "t": 1.36,
+  "name": "rumble",
+  "gain": 0.9,
+  "dur": 2.4
+ },
+ {
+  "t": 1.36,
+  "name": "impact",
+  "gain": 0.7
+ },
+ {
+  "t": 1.5,
+  "name": "alarm",
+  "gain": 0.55
+ },
+ {
+  "t": 1.5,
+  "name": "slap",
+  "gain": 0.55
+ },
+ {
+  "t": 1.58,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.38
+ },
+ {
+  "t": 1.98,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.38
+ },
+ {
+  "t": 2,
+  "name": "alarm",
+  "gain": 0.55
+ },
+ {
+  "t": 2.5,
+  "name": "alarm",
+  "gain": 0.55
+ },
+ {
+  "t": 2.5,
+  "name": "slap",
+  "gain": 0.55
+ },
+ {
+  "t": 2.62,
+  "name": "impact",
+  "gain": 0.5
+ },
+ {
+  "t": 2.63,
+  "name": "stencil",
+  "gain": 0.9
+ },
+ {
+  "t": 3,
+  "name": "alarm",
+  "gain": 0.55
+ },
+ {
+  "t": 3.05,
+  "name": "glass",
+  "gain": 0.8
+ },
+ {
+  "t": 3.05,
+  "name": "crack",
+  "gain": 0.6
+ },
+ {
+  "t": 3.17,
+  "name": "glass",
+  "gain": 0.6
+ },
+ {
+  "t": 3.75,
+  "name": "tr_splash",
+  "gain": 0.8,
+  "dur": 0.5
+ },
+ {
+  "t": 3.9,
+  "name": "stepHeavy",
+  "gain": 0.55
+ },
+ {
+  "t": 3.975,
+  "name": "stepHeavy",
+  "gain": 0.55
+ },
+ {
+  "t": 4.0667,
+  "name": "stepHeavy",
+  "gain": 0.55
+ },
+ {
+  "t": 4.1667,
+  "name": "stepHeavy",
+  "gain": 0.55
+ },
+ {
+  "t": 4.3,
+  "name": "stepHeavy",
+  "gain": 0.55
+ },
+ {
+  "t": 4.3,
+  "name": "slap",
+  "gain": 0.55
+ },
+ {
+  "t": 4.42,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 4.68,
+  "name": "wallet",
+  "gain": 0.7
+ },
+ {
+  "t": 4.8,
+  "name": "moth",
+  "gain": 0.6,
+  "dur": 1.4
+ },
+ {
+  "t": 4.82,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 5.12,
+  "name": "whoosh",
+  "gain": 0.35
+ },
+ {
+  "t": 5.3,
+  "name": "paper",
+  "gain": 0.6
+ },
+ {
+  "t": 5.32,
+  "name": "keys",
+  "gain": 0.7
+ },
+ {
+  "t": 5.38,
+  "name": "thud",
+  "gain": 0.3
+ },
+ {
+  "t": 5.9,
+  "name": "pat",
+  "gain": 0.6
+ },
+ {
+  "t": 6.16,
+  "name": "pat",
+  "gain": 0.6
+ },
+ {
+  "t": 6.36,
+  "name": "ting",
+  "gain": 0.7
+ },
+ {
+  "t": 6.75,
+  "name": "tr_roller",
+  "gain": 0.8,
+  "dur": 0.5
+ },
+ {
+  "t": 7.2,
+  "name": "whoosh",
+  "gain": 0.4
+ },
+ {
+  "t": 7.25,
+  "name": "paper",
+  "gain": 0.5
+ },
+ {
+  "t": 7.3,
+  "name": "slap",
+  "gain": 0.55
+ },
+ {
+  "t": 7.42,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 7.7,
+  "name": "whoosh",
+  "gain": 0.4
+ },
+ {
+  "t": 7.75,
+  "name": "paper",
+  "gain": 0.5
+ },
+ {
+  "t": 7.82,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 7.97,
+  "name": "thump",
+  "gain": 0.6
+ },
+ {
+  "t": 8.02,
+  "name": "boing",
+  "gain": 0.5
+ },
+ {
+  "t": 8.27,
+  "name": "stamp",
+  "gain": 1
+ },
+ {
+  "t": 8.38,
+  "name": "squish",
+  "gain": 0.45
+ },
+ {
+  "t": 8.72,
+  "name": "kick",
+  "gain": 0.9
+ },
+ {
+  "t": 8.72,
+  "name": "whoosh",
+  "gain": 0.45
+ },
+ {
+  "t": 8.82,
+  "name": "whoosh",
+  "gain": 0.41000000000000003
+ },
+ {
+  "t": 8.92,
+  "name": "whoosh",
+  "gain": 0.37
+ },
+ {
+  "t": 9.02,
+  "name": "whoosh",
+  "gain": 0.33
+ },
+ {
+  "t": 9.12,
+  "name": "whoosh",
+  "gain": 0.29000000000000004
+ },
+ {
+  "t": 9.22,
+  "name": "cheer",
+  "gain": 0.5,
+  "dur": 0.9
+ },
+ {
+  "t": 9.32,
+  "name": "cheer",
+  "gain": 0.45,
+  "dur": 0.9
+ },
+ {
+  "t": 9.42,
+  "name": "cheer",
+  "gain": 0.4,
+  "dur": 0.9
+ },
+ {
+  "t": 9.52,
+  "name": "cheer",
+  "gain": 0.35,
+  "dur": 0.9
+ },
+ {
+  "t": 9.62,
+  "name": "cheer",
+  "gain": 0.3,
+  "dur": 0.9
+ },
+ {
+  "t": 9.75,
+  "name": "tr_flip",
+  "gain": 0.8,
+  "dur": 0.5
+ },
+ {
+  "t": 10.15,
+  "name": "paper",
+  "gain": 0.4
+ },
+ {
+  "t": 10.3,
+  "name": "slap",
+  "gain": 0.55
+ },
+ {
+  "t": 10.42,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 10.6,
+  "name": "paper",
+  "gain": 0.35
+ },
+ {
+  "t": 10.7,
+  "name": "paperLand",
+  "gain": 0.35
+ },
+ {
+  "t": 10.92,
+  "name": "paperLand",
+  "gain": 0.35
+ },
+ {
+  "t": 11.14,
+  "name": "paperLand",
+  "gain": 0.35
+ },
+ {
+  "t": 11.32,
+  "name": "cardWobble",
+  "gain": 0.6
+ },
+ {
+  "t": 11.36,
+  "name": "paperLand",
+  "gain": 0.35
+ },
+ {
+  "t": 11.45,
+  "name": "cardSlip",
+  "gain": 0.8
+ },
+ {
+  "t": 11.58,
+  "name": "paperLand",
+  "gain": 0.35
+ },
+ {
+  "t": 11.62,
+  "name": "cardShuffle",
+  "gain": 0.8,
+  "dur": 0.9
+ },
+ {
+  "t": 11.78,
+  "name": "collapse",
+  "gain": 1,
+  "dur": 2
+ },
+ {
+  "t": 11.8,
+  "name": "paperLand",
+  "gain": 0.35
+ },
+ {
+  "t": 11.85,
+  "name": "gasp",
+  "gain": 0.6
+ },
+ {
+  "t": 11.93,
+  "name": "stencil",
+  "gain": 0.9
+ },
+ {
+  "t": 12.12,
+  "name": "impact",
+  "gain": 0.8
+ },
+ {
+  "t": 13.72,
+  "name": "tr_splash",
+  "gain": 0.8,
+  "dur": 0.55
+ },
+ {
+  "t": 14.35,
+  "name": "slap",
+  "gain": 0.55
+ },
+ {
+  "t": 14.38,
+  "name": "paste",
+  "gain": 0.7
+ },
+ {
+  "t": 14.45,
+  "name": "laugh",
+  "gain": 0.7320538344887972,
+  "echo": false
+ },
+ {
+  "t": 14.47,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 14.55,
+  "name": "spray",
+  "gain": 0.55,
+  "dur": 0.6
+ },
+ {
+  "t": 14.7,
+  "name": "laugh",
+  "gain": 0.5819811043555819,
+  "echo": false
+ },
+ {
+  "t": 14.87,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 14.95,
+  "name": "laugh",
+  "gain": 0.7280235247849487,
+  "echo": false
+ },
+ {
+  "t": 15.3,
+  "name": "laugh",
+  "gain": 0.6922399399348069,
+  "echo": false
+ },
+ {
+  "t": 15.6,
+  "name": "laugh",
+  "gain": 0.7234852225369832,
+  "echo": false
+ },
+ {
+  "t": 15.95,
+  "name": "laugh",
+  "gain": 0.6780974764408165,
+  "echo": false
+ },
+ {
+  "t": 16.32,
+  "name": "cloth",
+  "gain": 0.4
+ },
+ {
+  "t": 16.35,
+  "name": "laugh",
+  "gain": 0.7662084454349588,
+  "echo": false
+ },
+ {
+  "t": 16.5,
+  "name": "squeak",
+  "gain": 0.55
+ },
+ {
+  "t": 16.72,
+  "name": "squeak",
+  "gain": 0.55
+ },
+ {
+  "t": 16.8,
+  "name": "laugh",
+  "gain": 0.752752045412999,
+  "echo": false
+ },
+ {
+  "t": 16.94,
+  "name": "squeak",
+  "gain": 0.55
+ },
+ {
+  "t": 17.25,
+  "name": "laugh",
+  "gain": 0.7326859647430682,
+  "echo": false
+ },
+ {
+  "t": 17.44,
+  "name": "ting",
+  "gain": 0.6
+ },
+ {
+  "t": 17.7,
+  "name": "laugh",
+  "gain": 0.7592380829155445,
+  "echo": false
+ },
+ {
+  "t": 18,
+  "name": "slap",
+  "gain": 0.55
+ },
+ {
+  "t": 18.12,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 18.46,
+  "name": "stamp",
+  "gain": 1
+ },
+ {
+  "t": 18.46,
+  "name": "impact",
+  "gain": 0.5
+ },
+ {
+  "t": 18.52,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 18.6,
+  "name": "drone",
+  "gain": 0.8,
+  "dur": 3.3
+ },
+ {
+  "t": 18.7,
+  "name": "laugh",
+  "gain": 0.4304582421777959,
+  "echo": true
+ },
+ {
+  "t": 18.7,
+  "name": "spotlight",
+  "gain": 0.6
+ },
+ {
+  "t": 19.2,
+  "name": "laugh",
+  "gain": 0.41784204719142143,
+  "echo": true
+ },
+ {
+  "t": 19.75,
+  "name": "laugh",
+  "gain": 0.3619209878352267,
+  "echo": true
+ },
+ {
+  "t": 20.3,
+  "name": "laugh",
+  "gain": 0.45390898571856814,
+  "echo": true
+ },
+ {
+  "t": 20.9,
+  "name": "laugh",
+  "gain": 0.35120161701636976,
+  "echo": true
+ },
+ {
+  "t": 21.4,
+  "name": "laugh",
+  "gain": 0.4406246209959754,
+  "echo": true
+ },
+ {
+  "t": 21.75,
+  "name": "tr_roller",
+  "gain": 0.8,
+  "dur": 0.5
+ },
+ {
+  "t": 22.28,
+  "name": "fallWhoosh",
+  "gain": 0.6
+ },
+ {
+  "t": 22.48,
+  "name": "boom",
+  "gain": 1
+ },
+ {
+  "t": 22.48,
+  "name": "impact",
+  "gain": 0.9
+ },
+ {
+  "t": 22.6,
+  "name": "slap",
+  "gain": 0.55
+ },
+ {
+  "t": 22.72,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 22.78,
+  "name": "ooh",
+  "gain": 0.75,
+  "dur": 1.2
+ },
+ {
+  "t": 23.12,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 23.32,
+  "name": "kaching",
+  "gain": 0.8
+ },
+ {
+  "t": 23.36,
+  "name": "coins",
+  "gain": 0.5
+ },
+ {
+  "t": 24.32,
+  "name": "crack",
+  "gain": 0.8
+ },
+ {
+  "t": 24.5,
+  "name": "crumble",
+  "gain": 0.9,
+  "dur": 1
+ },
+ {
+  "t": 24.62,
+  "name": "thud",
+  "gain": 0.6
+ },
+ {
+  "t": 24.92,
+  "name": "slap",
+  "gain": 1
+ },
+ {
+  "t": 25.05,
+  "name": "slap",
+  "gain": 0.55
+ },
+ {
+  "t": 25.06,
+  "name": "marker",
+  "gain": 0.7,
+  "dur": 0.3
+ },
+ {
+  "t": 25.17,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 25.3,
+  "name": "tr_flip",
+  "gain": 0.8,
+  "dur": 0.5
+ },
+ {
+  "t": 25.57,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 25.92,
+  "name": "crack",
+  "gain": 1
+ },
+ {
+  "t": 25.92,
+  "name": "rumble",
+  "gain": 0.9,
+  "dur": 2.3
+ },
+ {
+  "t": 26.1,
+  "name": "glass",
+  "gain": 0.9
+ },
+ {
+  "t": 26.22,
+  "name": "glass",
+  "gain": 0.8
+ },
+ {
+  "t": 26.3,
+  "name": "siren",
+  "gain": 0.6,
+  "dur": 1.9
+ },
+ {
+  "t": 26.4,
+  "name": "collapse",
+  "gain": 1,
+  "dur": 2.2
+ },
+ {
+  "t": 26.5,
+  "name": "screams",
+  "gain": 0.5,
+  "dur": 1.4
+ },
+ {
+  "t": 26.517,
+  "name": "floorCrash",
+  "gain": 0.45
+ },
+ {
+  "t": 26.55,
+  "name": "paperRain",
+  "gain": 0.6,
+  "dur": 1.4
+ },
+ {
+  "t": 26.647,
+  "name": "floorCrash",
+  "gain": 0.5
+ },
+ {
+  "t": 26.777,
+  "name": "floorCrash",
+  "gain": 0.55
+ },
+ {
+  "t": 26.907,
+  "name": "floorCrash",
+  "gain": 0.45
+ },
+ {
+  "t": 27.037,
+  "name": "floorCrash",
+  "gain": 0.5
+ },
+ {
+  "t": 27.167,
+  "name": "floorCrash",
+  "gain": 0.55
+ },
+ {
+  "t": 27.297,
+  "name": "floorCrash",
+  "gain": 0.45
+ },
+ {
+  "t": 27.427,
+  "name": "floorCrash",
+  "gain": 0.5
+ },
+ {
+  "t": 27.557,
+  "name": "floorCrash",
+  "gain": 0.55
+ },
+ {
+  "t": 27.8,
+  "name": "tr_splash",
+  "gain": 0.8,
+  "dur": 0.5
+ },
+ {
+  "t": 28.18,
+  "name": "groundCrack",
+  "gain": 0.9
+ },
+ {
+  "t": 28.28,
+  "name": "whoosh",
+  "gain": 0.6
+ },
+ {
+  "t": 28.45,
+  "name": "slap",
+  "gain": 0.55
+ },
+ {
+  "t": 28.57,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 28.62,
+  "name": "ticks",
+  "gain": 0.7,
+  "dur": 1.6
+ },
+ {
+  "t": 28.97,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 29.4211,
+  "name": "bagThud",
+  "gain": 0.75
+ },
+ {
+  "t": 29.4711,
+  "name": "coins",
+  "gain": 0.4
+ },
+ {
+  "t": 29.6111,
+  "name": "bagThud",
+  "gain": 0.67
+ },
+ {
+  "t": 29.8011,
+  "name": "bagThud",
+  "gain": 0.59
+ },
+ {
+  "t": 29.8511,
+  "name": "coins",
+  "gain": 0.4
+ },
+ {
+  "t": 29.9911,
+  "name": "bagThud",
+  "gain": 0.75
+ },
+ {
+  "t": 30.1811,
+  "name": "bagThud",
+  "gain": 0.67
+ },
+ {
+  "t": 30.22,
+  "name": "kaching",
+  "gain": 0.6
+ },
+ {
+  "t": 30.2311,
+  "name": "coins",
+  "gain": 0.4
+ },
+ {
+  "t": 30.3,
+  "name": "sprayShort",
+  "gain": 0.5,
+  "dur": 0.3
+ },
+ {
+  "t": 30.3711,
+  "name": "bagThud",
+  "gain": 0.59
+ },
+ {
+  "t": 30.4,
+  "name": "stencil",
+  "gain": 0.6
+ },
+ {
+  "t": 30.5611,
+  "name": "bagThud",
+  "gain": 0.75
+ },
+ {
+  "t": 30.6111,
+  "name": "coins",
+  "gain": 0.4
+ },
+ {
+  "t": 30.7511,
+  "name": "bagThud",
+  "gain": 0.67
+ },
+ {
+  "t": 30.8,
+  "name": "tr_roller",
+  "gain": 0.8,
+  "dur": 0.5
+ },
+ {
+  "t": 30.9411,
+  "name": "bagThud",
+  "gain": 0.59
+ },
+ {
+  "t": 30.9911,
+  "name": "coins",
+  "gain": 0.4
+ },
+ {
+  "t": 31.05,
+  "name": "wind",
+  "gain": 0.6,
+  "dur": 3
+ },
+ {
+  "t": 31.35,
+  "name": "slap",
+  "gain": 0.55
+ },
+ {
+  "t": 31.47,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 31.55,
+  "name": "crackSmall",
+  "gain": 0.7
+ },
+ {
+  "t": 31.87,
+  "name": "sprayShort",
+  "gain": 0.4,
+  "dur": 0.5
+ },
+ {
+  "t": 31.95,
+  "name": "lockSnap",
+  "gain": 1
+ },
+ {
+  "t": 32.32,
+  "name": "clank",
+  "gain": 0.7
+ },
+ {
+  "t": 32.45,
+  "name": "sprayGentle",
+  "gain": 0.5,
+  "dur": 1.1
+ },
+ {
+  "t": 33.8,
+  "name": "tr_splash",
+  "gain": 0.8,
+  "dur": 0.5
+ },
+ {
+  "t": 34.3,
+  "name": "sprayFast",
+  "gain": 0.9,
+  "dur": 0.95
+ },
+ {
+  "t": 35.02,
+  "name": "spray",
+  "gain": 0.6,
+  "dur": 0.45
+ },
+ {
+  "t": 35.5,
+  "name": "slap",
+  "gain": 0.55
+ },
+ {
+  "t": 35.62,
+  "name": "stencil",
+  "gain": 1
+ },
+ {
+  "t": 35.63,
+  "name": "stencil",
+  "gain": 0.9
+ },
+ {
+  "t": 35.9,
+  "name": "stencil",
+  "gain": 0.8
+ },
+ {
+  "t": 35.91,
+  "name": "stencil",
+  "gain": 0.9
+ },
+ {
+  "t": 36,
+  "name": "whoosh",
+  "gain": 0.3
+ },
+ {
+  "t": 36.72,
+  "name": "ting",
+  "gain": 0.9
+ },
+ {
+  "t": 37.35,
+  "name": "ting",
+  "gain": 0.5
+ }
+]

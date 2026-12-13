@@ -1,0 +1,25 @@
+{
+  "name": "crisis-2008-graffiti",
+  "version": "1.0.0",
+  "description": "38s vertical graffiti explainer of the 2008 financial crisis (Arabic, SFX only), Canvas + GSAP, rendered to MP4",
+  "scripts": {
+    "logo": "python3 scripts/logo-graffiti.py",
+    "cues": "node scripts/cues.mjs",
+    "sfx": "python3 scripts/make-sfx.py",
+    "video": "node scripts/render.mjs",
+    "build": "npm run logo && npm run cues && npm run sfx && npm run video",
+    "preview": "node scripts/serve.mjs 8080",
+    "stills": "bash scripts/look.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/bangers": "^5.3.1",
+    "@fontsource/cairo": "^5.3.1",
+    "@fontsource/permanent-marker": "^5.3.1",
+    "gsap": "^3.15.1"
+  },
+  "private": true
+}
