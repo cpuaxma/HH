@@ -116,12 +116,14 @@ const Chunk: React.FC<{chunk: CaptionChunk}> = ({chunk}) => {
   );
 };
 
-export const Captions: React.FC = () => {
+/** `scenes`: only show captions from these scene ids (default: every scene). */
+export const Captions: React.FC<{scenes?: string[]}> = ({scenes}) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
-      {SCENES.flatMap((s) => s.captions)
+      {SCENES.filter((s) => !scenes || scenes.includes(s.id))
+        .flatMap((s) => s.captions)
         .filter((c) => t >= c.start - 0.05 && (t < c.end || frame >= TOTAL_FRAMES - 1))
         .map((c) => (
           <Chunk key={`${c.start}-${c.text}`} chunk={c} />

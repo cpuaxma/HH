@@ -28,7 +28,12 @@ const SCENE_COMPONENTS: Record<string, React.FC> = {
   cta: Scene08Cta,
 };
 
-export const Reel: React.FC = () => {
+export type ReelProps = {
+  /** Scene ids whose captions are shown. Leave out to show every caption. */
+  captionScenes?: string[];
+};
+
+export const Reel: React.FC<ReelProps> = ({captionScenes}) => {
   const T = sec(TRANSITION_SECONDS);
   return (
     <AbsoluteFill style={{background: COLORS.night0}}>
@@ -51,7 +56,7 @@ export const Reel: React.FC = () => {
       <Sequence from={sec(SCENES[SCENES.length - 1].start)} name="Risk footer">
         <RiskFooter />
       </Sequence>
-      <Captions />
+      <Captions scenes={captionScenes} />
     </AbsoluteFill>
   );
 };

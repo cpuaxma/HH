@@ -32,6 +32,7 @@ After editing, run `npm run subs` to rebuild `captions.srt` and `voiceover-scrip
 npm install
 npm run studio          # live preview
 npm run render          # out/miran-gold-telegram.mp4 (no audio track)
+npm run render:vo       # out/miran-gold-telegram-vo.mp4: same video, only the opening question captioned (for recording a voiceover)
 npm run subs            # captions.srt + voiceover-script.txt
 ```
 

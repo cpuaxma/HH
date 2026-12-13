@@ -16,12 +16,24 @@ Promise.all([500, 700, 800, 900].map((w) => document.fonts.load(`${w} 40px "Cair
   .catch((err) => cancelRender(err));
 
 export const RemotionRoot: React.FC = () => (
-  <Composition
-    id="MiranGoldTelegram"
-    component={Reel}
-    width={VIDEO.width}
-    height={VIDEO.height}
-    fps={VIDEO.fps}
-    durationInFrames={TOTAL_FRAMES}
-  />
+  <>
+    <Composition
+      id="MiranGoldTelegram"
+      component={Reel}
+      width={VIDEO.width}
+      height={VIDEO.height}
+      fps={VIDEO.fps}
+      durationInFrames={TOTAL_FRAMES}
+    />
+    {/* Voiceover version: only the opening question stays on screen, so the voice can set its own pace. */}
+    <Composition
+      id="MiranGoldTelegramVO"
+      component={Reel}
+      width={VIDEO.width}
+      height={VIDEO.height}
+      fps={VIDEO.fps}
+      durationInFrames={TOTAL_FRAMES}
+      defaultProps={{captionScenes: ['hook']}}
+    />
+  </>
 );
