@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Blockchain — like I'm 10 (sketchbook)</title>
+<style>
+  @font-face { font-family: 'Cairo'; font-weight: 800; src: url(fonts/cairo-arabic-800-normal.woff2) format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Cairo'; font-weight: 800; src: url(fonts/cairo-latin-800-normal.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: 'Cairo'; font-weight: 900; src: url(fonts/cairo-arabic-900-normal.woff2) format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Cairo'; font-weight: 900; src: url(fonts/cairo-latin-900-normal.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: 'Reem Kufi'; font-weight: 700; src: url(fonts/reem-kufi-arabic-700-normal.woff2) format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+  @font-face { font-family: 'Reem Kufi'; font-weight: 700; src: url(fonts/reem-kufi-latin-700-normal.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: 'Permanent Marker'; font-weight: 400; src: url(fonts/permanent-marker-latin-400-normal.woff2) format('woff2'); }
+
+  html, body { margin: 0; padding: 0; background: #1d1b18; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #E9DCC3; transform-origin: 0 0; }
+  #shake { position: absolute; inset: 0; transform-origin: 540px 960px; }
+  #book { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 540px 40px; }
+  .sheet { position: absolute; inset: 0; transform-origin: 50% 66px; transform-style: preserve-3d; }
+  .front, .back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-size: 1080px 1920px; }
+  .back { transform: rotateX(180deg); filter: brightness(0.93) sepia(0.15); }
+  .art { position: absolute; left: 0; top: 0; overflow: visible; }
+  #cover .front { background: #6F52EC; }
+  #cover .back { background: #5d45c8; filter: none; }
+  #cover .front { clip-path: inset(62px 0 0 0); }
+  #grain { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: 0.45; pointer-events: none; background-size: 1080px 1920px; image-rendering: auto; }
+  #binding { position: absolute; left: 0; top: 0; }
+  #fx { position: absolute; left: 0; top: 0; overflow: visible; }
+  #redwash { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(255,90,77,0) 45%, rgba(255,90,77,0.38) 100%); opacity: 0; pointer-events: none; }
+
+  /* captions — lower third, clear of the right-hand UI column */
+  #cap { position: absolute; left: 58px; top: 1262px; width: 862px; height: 336px; visibility: hidden; }
+  #capCard { position: absolute; inset: 0; filter: drop-shadow(0 10px 0 rgba(43,43,43,0.10)) drop-shadow(0 18px 22px rgba(80,50,10,0.18)); }
+  #capPaper { position: absolute; inset: 0; background: #FFFDF7; }
+  .capTape { position: absolute; width: 150px; height: 44px; background: rgba(234,219,184,0.85); border-left: 3px dotted rgba(205,185,143,0.7); border-right: 3px dotted rgba(205,185,143,0.7); }
+  #capText { position: absolute; inset: 22px 30px 26px 30px; }
+  .capset { position: absolute; inset: 0; display: flex; flex-wrap: wrap; direction: rtl; justify-content: center; align-content: center;
+    gap: 2px 20px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 60px; line-height: 1.42; color: #2B2B2B; visibility: hidden; }
+  .w { position: relative; display: inline-block; white-space: nowrap; }
+  .hl { position: absolute; left: -10px; right: -10px; top: 26%; bottom: 10%; border-radius: 14px 5px 16px 7px; transform-origin: 100% 50%; opacity: 0.72; mix-blend-mode: multiply; }
+  .t { position: relative; }
+
+  /* outro */
+  #logoWrap { position: absolute; left: 290px; top: 380px; width: 500px; height: 500px; opacity: 0; }
+  #logoWrap img { width: 500px; height: 500px; display: block; }
+  #brand { position: absolute; left: 0; width: 1080px; top: 936px; text-align: center; direction: ltr;
+    font-family: 'Permanent Marker', cursive; font-size: 118px; line-height: 1; letter-spacing: 2px; }
+  #brand span { display: inline-block; color: #D4AF37; -webkit-text-stroke: 4px #2B2B2B; paint-order: stroke fill;
+    text-shadow: 7px 7px 0 rgba(43,43,43,0.85); opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="shake">
+    <div id="book"></div>
+    <div id="grain"></div>
+    <div id="redwash"></div>
+    <svg id="binding" width="1080" height="140" viewBox="0 0 1080 140"></svg>
+    <svg id="fx" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <defs>
+        <filter id="boil" x="-40" y="-40" width="1160" height="2000" filterUnits="userSpaceOnUse">
+          <feTurbulence class="boilTurb" type="fractalNoise" baseFrequency="0.021" numOctaves="2" seed="3" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="5.5" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="16"/>
+        </filter>
+        <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="5"/>
+        </filter>
+      </defs>
+      <g id="fxBoil" filter="url(#boil)"></g>
+    </svg>
+    <div id="cap">
+      <div id="capCard"><div id="capPaper"></div></div>
+      <div class="capTape" style="left:-24px; top:-16px; transform: rotate(-24deg)"></div>
+      <div class="capTape" style="right:-24px; top:-16px; transform: rotate(21deg)"></div>
+      <div id="capText"></div>
+    </div>
+  </div>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script src="src/kit.js"></script>
+<script src="src/chars.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/scenes.js"></script>
+<script>
+(async function boot() {
+  const fontsToLoad = ['800 60px Cairo', '900 60px Cairo', '700 90px "Reem Kufi"', '400 90px "Permanent Marker"'];
+  await Promise.all(fontsToLoad.map(f => document.fonts.load(f, 'سمعت عن البلوكتشين 10 Miran Gold —')));
+  await document.fonts.ready;
+  build();
+  const img = document.querySelector('#logoWrap img');
+  if (img && !img.complete) await new Promise(r => { img.onload = r; img.onerror = r; });
+  seek(0);
+  window.__seek = t => { seek(t); };
+  window.__cues = SFX;
+  window.__duration = DURATION;
+  window.__fps = FPS;
+  window.__ready = true;
+  const q = new URLSearchParams(location.search);
+  if (q.has('t')) { seek(parseFloat(q.get('t'))); return; }
+  if (q.has('render')) return;
+  // live preview: fit to window and play (loops)
+  const st = document.getElementById('stage');
+  const fit = () => { const k = Math.min(innerWidth / 1080, innerHeight / 1920); st.style.transform = `scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  const t0 = performance.now();
+  (function loop() { const t = ((performance.now() - t0) / 1000) % DURATION; seek(t); requestAnimationFrame(loop); })();
+})();
+</script>
+</body>
+</html>

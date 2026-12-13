@@ -1,0 +1,13 @@
+{
+  "name": "blockchain-sketchbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "9:16 sketchbook explainer: Blockchain like I'm 10 (Arabic, SFX only). HTML/SVG + GSAP rendered with Playwright, encoded with ffmpeg.",
+  "scripts": {
+    "build": "node build.js",
+    "preview": "echo Open index.html in a browser (add ?t=12.5 to freeze a frame)"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}
