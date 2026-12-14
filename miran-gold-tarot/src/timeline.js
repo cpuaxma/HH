@@ -18,7 +18,7 @@ const SCRIPT = [
     text: 'في الاستثمار، من |يسيطر على مشاعره… |يسيطر على نتائجه.' },
   // Outro call to action (same wording as earlier Miran Gold outros; the brand name stays in English)
   { id: 'cta', a: 36.5, b: 37.45, open: 36.18, close: 99, cls: 'gold', icon: 'plane', sizes: [1, 0.74], button: 'انضم على تيليجرام',
-    text: 'انضم إلى مجتمع |Miran\u00A0Gold ¶ الرابط في البايو.' },
+    text: 'انضم إلى مجموعة |Miran\u00A0Gold ¶ الرابط في البايو.' },
 ];
 
 function wordTimes(sc) {
