@@ -1,6 +1,6 @@
 # Fear & Greed — tarot reel (Miran Gold)
 
-A 40-second vertical video (1080×1920, 30fps, H.264 + AAC) about fear and greed in investing, told as a spread of illustrated tarot cards. The on-screen copy is in Arabic. There is no voiceover and no music, only synthesized sound effects.
+A 40-second vertical video (1080×1920, 30fps, H.264 + AAC) about fear and greed in investing, told as a spread of illustrated tarot cards. The on-screen copy is in Arabic. It has an Arabic voiceover (the script in `voiceover-script-ar.md`) over synthesized sound effects, with no music.
 
 **Final video:** [`output/fear-greed-tarot.mp4`](output/fear-greed-tarot.mp4)
 
@@ -25,7 +25,9 @@ Everything is drawn on one `<canvas>` by `renderFrame(t)`. That function is dete
 - `src/scene.js`: camera moves, card choreography, whispers, falling coins, gold particles, the drapery wipe, the crescent-to-radar-ring iris, the end iris, candles with flicker, and the Arabic text cartouche.
 - `src/timeline.js`: the Arabic script, word timings and the sound-effect cue sheet. The renderer and the audio share this one timeline.
 - `tools/sfx.py`: synthesizes all 108 sound effects with numpy/scipy, from noise and sine waves only, with no samples: card slide and snap, flip whoosh, candle crackle, quill scratch, vine rustle, wordless whispers, ring pulses, coin clinks, chart rise, glass crack, heartbeat, parchment, wax stamp and a gold chime.
-- `tools/render.js`: renders every frame in headless Chromium, encodes with ffmpeg and muxes in the audio.
+- `tools/voiceover.py`: voices `voiceover-script-ar.md` with the Microsoft neural voice `ar-SA-HamedNeural` (edge-tts). Each blank-line block is one scene and starts at that scene's slot (`SLOTS`). A block that would run past its slot is re-spoken faster, up to +28%, and long pauses are trimmed to 0.2 s. It writes `build/vo.wav`.
+- `tools/mix.py`: lays the voice over the effects and ducks the effects 8 dB while the voice speaks. The result is about -16 LUFS with a -1 dBFS peak.
+- `tools/render.js`: renders every frame in headless Chromium, encodes with ffmpeg and muxes in the audio. It mixes in the voiceover, and generates `build/vo.wav` first if it is missing. Pass `--no-vo` for effects only.
 
 **Arabic text:** Chromium's text engine (HarfBuzz) shapes it, using `direction = 'rtl'`. The words are laid out right to left and revealed one at a time with a right-to-left wipe, a rise and a glow. Each word is drawn whole, so its letters stay connected even while it is revealed.
 
@@ -35,7 +37,8 @@ Everything is drawn on one `<canvas>` by `renderFrame(t)`. That function is dete
 
 ```
 npm install                                  # installs gsap (a copy is also in src/vendor)
-pip install numpy scipy
+pip install numpy scipy edge-tts
+SSL_CERT_FILE=/path/to/ca.pem python3 tools/voiceover.py voiceover-script-ar.md build/vo.wav   # optional; SSL_CERT_FILE only behind a TLS proxy; 3rd arg picks another voice, e.g. ar-EG-ShakirNeural
 node tools/render.js                         # full render -> output/fear-greed-tarot.mp4 (about 3 min)
 node tools/preview.js /tmp/pv 3 9.5 27.4     # still frames for checking
 ```
@@ -45,5 +48,6 @@ You can also open `src/index.html` in a browser for a live loop, or add `?t=12.5
 ## Editing
 
 - **Timing:** `src/timeline.js` holds the scene text windows (`a` to `b` is when the words reveal, and `open`/`close` set the banner roll), the whisper times and the sound cues. `cardStates()` and the `*State()` functions in `src/scene.js` hold the card moves and the per-card animation states.
+- **Voiceover:** edit `voiceover-script-ar.md` (keep the tashkeel and one blank line between scenes), delete `build/vo.wav`, then render again. The run prints each block's length against its slot and flags any that run long.
 - **Highlighted words:** in `SCRIPT`, a word prefixed with `|` gets the scene's accent colour.
 - **Outro:** the `cta` entry in `SCRIPT` holds the text. `¶` starts a new line, `sizes` scales each line, and `button` is the ribbon label. A non-breaking space keeps "Miran Gold" together, so it reads left to right inside the Arabic line. The plane, button and hand are in the "outro" section of `src/scene.js`.

@@ -1,5 +1,6 @@
-// Render every frame in headless Chromium, encode H.264, synthesise SFX and mux.
-// usage: node tools/render.js [out.mp4] [--workers 3] [--from s --to s]
+// Render every frame in headless Chromium, encode H.264, synthesise SFX, mix in the voiceover and mux.
+// usage: node tools/render.js [out.mp4] [--workers 3] [--from s --to s] [--no-vo]
+// The voiceover is build/vo.wav (made by tools/voiceover.py; generated here if missing). --no-vo = effects only.
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
 const { DURATION, FPS, buildSfx } = require('../src/timeline.js');
@@ -31,9 +32,16 @@ const f0 = Math.round(from * FPS), f1 = Math.round(to * FPS);
   // sound effects
   fs.writeFileSync(path.join(build, 'cues.json'), JSON.stringify(buildSfx()));
   execFileSync('python3', [path.join(__dirname, 'sfx.py'), path.join(build, 'cues.json'), path.join(build, 'sfx.wav'), String(DURATION)], { stdio: 'inherit' });
+  let audio = path.join(build, 'sfx.wav');
+  if (!args.includes('--no-vo')) {
+    const vo = path.join(build, 'vo.wav');
+    if (!fs.existsSync(vo)) execFileSync('python3', [path.join(__dirname, 'voiceover.py'), path.join(root, 'voiceover-script-ar.md'), vo], { stdio: 'inherit' });
+    execFileSync('python3', [path.join(__dirname, 'mix.py'), audio, vo, path.join(build, 'mix.wav')], { stdio: 'inherit' });
+    audio = path.join(build, 'mix.wav');
+  }
   fs.mkdirSync(path.dirname(out), { recursive: true });
   const ff = ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(frames, 'f%05d.jpg')];
-  if (from === 0 && to === DURATION) ff.push('-i', path.join(build, 'sfx.wav'), '-c:a', 'aac', '-b:a', '256k', '-shortest');
+  if (from === 0 && to === DURATION) ff.push('-i', audio, '-c:a', 'aac', '-b:a', '256k', '-shortest');
   else ff.push('-ss', '0');
   ff.push('-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', String(FPS), '-movflags', '+faststart', out);
   execFileSync('ffmpeg', ff, { stdio: 'inherit' });
