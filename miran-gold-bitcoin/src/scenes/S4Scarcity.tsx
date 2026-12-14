@@ -223,7 +223,7 @@ export const s4Cues: Cue[] = [
   {at: T.count, src: 'ticks-long', vol: 0.5},
   {at: COUNT_END, src: 'pop-2', vol: 0.5},
   {at: T.lock, src: 'drop-whoosh-0', vol: 0.3},
-  {at: LAND - 1, src: 'lock-clank', vol: 0.85},
+  {at: LAND - 1, src: 'lock-clank', vol: 0.62},
   {at: LAND + 2, src: 'clink-1', vol: 0.4},
-  {at: STAMP_HIT - 1, src: 'stamp', vol: 0.85},
+  {at: STAMP_HIT - 1, src: 'stamp', vol: 0.62},
 ];

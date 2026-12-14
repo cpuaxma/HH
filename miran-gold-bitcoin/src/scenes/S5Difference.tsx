@@ -238,7 +238,7 @@ export const s5Cues: Cue[] = [
   {at: GRAB, src: 'gold-land', vol: 0.35},
   {at: GRAB + 2, src: 'strain', vol: 0.55},
   {at: T.touch, src: 'pop-0', vol: 0.45},
-  {at: SET - 1, src: 'heavy-thud', vol: 0.9},
+  {at: SET - 1, src: 'heavy-thud', vol: 0.66},
   {at: T.btc, src: 'phone-on', vol: 0.5},
   {at: T.btc + 2, src: 'holo-on', vol: 0.4},
   {at: T.digital, src: 'pop-1', vol: 0.45},

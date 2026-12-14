@@ -162,7 +162,7 @@ def fade(st, ms_in=3, ms_out=60):
     return st
 
 
-def trim_tail(st, floor_db=-66):
+def trim_tail(st, floor_db=-50):
     level = np.max(np.abs(st), axis=1)
     thresh = np.max(level) * 10 ** (floor_db / 20)
     idx = np.nonzero(level > thresh)[0]

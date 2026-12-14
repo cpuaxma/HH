@@ -21,7 +21,7 @@ const SCENE_CUES = [s1Cues, s2Cues, s3Cues, s4Cues, s5Cues, s6Cues, s7Cues, s8Cu
 const globalCues = (): Cue[] => {
   const out: Cue[] = [
     {at: OPEN.lift - 2, src: 'paper-pop-2', vol: 0.4},
-    {at: OPEN.slam - 8, src: 'book-slam', vol: 0.95},
+    {at: OPEN.slam - 8, src: 'book-slam', vol: 0.7},
     {at: OPEN.slam - 2, src: 'flash', vol: 0.5},
     {at: OPEN.slam, src: 'sparkle-burst', vol: 0.6},
   ];

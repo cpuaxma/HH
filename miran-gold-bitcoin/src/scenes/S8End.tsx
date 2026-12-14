@@ -142,7 +142,7 @@ export const S8End: React.FC<{f: number}> = ({f}) => {
 };
 
 export const s8Cues: Cue[] = [
-  {at: CLOSE - 14, src: 'book-close', vol: 0.9},
+  {at: CLOSE - 14, src: 'book-close', vol: 0.68},
   {at: T.shut + 1, src: 'shimmer', vol: 0.55},
   {at: T.logo + 4, src: 'sparkle-burst', vol: 0.35},
   {at: T.name, src: 'pop-1', vol: 0.4},
