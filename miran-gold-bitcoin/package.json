@@ -1,0 +1,26 @@
+{
+  "name": "miran-gold-bitcoin",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render BitcoinVsGoldAR out/bitcoin-vs-gold-ar.mp4 --codec=h264 --crf=18",
+    "still": "remotion still BitcoinVsGoldAR",
+    "typecheck": "tsc --noEmit",
+    "export:phone": "ffmpeg -y -loglevel error -i out/bitcoin-vs-gold-ar.mp4 -c:v libx264 -preset slow -crf 20 -maxrate 12M -bufsize 24M -profile:v high -level:v 4.2 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -tag:v avc1 -af loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000 -c:a aac -b:a 192k -ar 48000 -movflags +faststart out/bitcoin-vs-gold-ar-phone.mp4",
+    "sfx": "python3 scripts/make-sfx.py"
+  },
+  "dependencies": {
+    "@fontsource/cairo": "^5.3.1",
+    "@fontsource/orbitron": "^5.3.1",
+    "@remotion/cli": "^4.0.539",
+    "@remotion/media": "^4.0.539",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.539"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.6.3"
+  }
+}
