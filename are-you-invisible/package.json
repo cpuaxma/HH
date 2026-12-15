@@ -1,0 +1,13 @@
+{
+  "name": "are-you-invisible",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hot Pepper Media — 'Are You Invisible?' 30s vertical pop-art ad (canvas + Web Audio)",
+  "scripts": {
+    "render": "node render.js --out final.mp4",
+    "render:fast": "node render.js --out final.mp4 --jpeg"
+  },
+  "dependencies": {
+    "puppeteer": "^24.0.0"
+  }
+}

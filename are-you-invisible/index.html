@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are You Invisible? — Hot Pepper Media</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1a1a1a; color: #f4f4f4; font: 14px/1.3 system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  #stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+  canvas { height: 100%; width: auto; max-width: 100%; aspect-ratio: 9 / 16; object-fit: contain; background: #111; box-shadow: 0 8px 40px rgba(0,0,0,.6); }
+  .bar { display: flex; gap: 10px; align-items: center; padding: 10px 16px 14px; max-width: 760px; width: 100%; box-sizing: border-box; margin: 0 auto; }
+  button { background: #FF2D2D; color: #fff; border: 3px solid #111; border-radius: 8px; padding: 8px 14px; font-weight: 800; cursor: pointer; box-shadow: 3px 3px 0 #111; min-width: 92px; }
+  button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
+  button.alt { background: #FFD60A; color: #111; }
+  input[type=range] { flex: 1; accent-color: #FF2D2D; }
+  #time { font-variant-numeric: tabular-nums; min-width: 92px; text-align: right; }
+  .hint { text-align: center; opacity: .55; font-size: 12px; padding-bottom: 8px; }
+  body.render .bar, body.render .hint { display: none; }
+  body.render #stage { padding: 0; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<div class="bar">
+  <button id="play">▶ Play</button>
+  <button id="restart" class="alt">⟲ Restart</button>
+  <input id="scrub" type="range" min="0" max="30" step="0.0333333" value="0">
+  <span id="time">0.00 / 30.00s</span>
+</div>
+<div class="hint">Space = play/pause · ←/→ = step one frame · Home = restart · add <code>?t=12.5</code> to the URL to open on a frame</div>
+<script src="ad.js"></script>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  if (params.has('render')) document.body.classList.add('render');
+  const cnv = document.getElementById('c');
+  AD.init(cnv);
+  const DUR = AD.CONFIG.duration, FPS = AD.CONFIG.fps;
+  const playBtn = document.getElementById('play'), scrub = document.getElementById('scrub'), timeEl = document.getElementById('time');
+  scrub.max = DUR; scrub.step = 1 / FPS;
+  let t = +(params.get('t') || 0), playing = false, actx = null, src = null, startAt = 0, startT = 0, buf = null;
+
+  function show() { AD.renderFrame(t); scrub.value = t; timeEl.textContent = `${t.toFixed(2)} / ${DUR.toFixed(2)}s`; }
+  function stopAudio() { if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; } }
+  async function play() {
+    if (t >= DUR - 1 / FPS) t = 0;
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    await actx.resume();
+    if (!buf) { playBtn.textContent = '… sound'; buf = await AD.renderAudio(); }
+    stopAudio();
+    src = actx.createBufferSource(); src.buffer = buf; src.connect(actx.destination);
+    startAt = actx.currentTime + 0.03; startT = t; src.start(startAt, t);
+    playing = true; playBtn.textContent = '❚❚ Pause';
+  }
+  function pause() { playing = false; stopAudio(); playBtn.textContent = '▶ Play'; }
+  function seek(nt) { t = Math.min(Math.max(nt, 0), DUR); if (playing) play(); else show(); }
+
+  playBtn.onclick = () => (playing ? pause() : play());
+  document.getElementById('restart').onclick = () => { t = 0; play(); };
+  scrub.oninput = () => { const was = playing; if (was) pause(); t = +scrub.value; show(); scrub._resume = was || scrub._resume; };
+  scrub.onchange = () => { if (scrub._resume) { scrub._resume = false; play(); } };
+  addEventListener('keydown', e => {
+    if (e.code === 'Space') { e.preventDefault(); playing ? pause() : play(); }
+    else if (e.code === 'ArrowRight') { pause(); seek(t + 1 / FPS); }
+    else if (e.code === 'ArrowLeft') { pause(); seek(t - 1 / FPS); }
+    else if (e.code === 'Home') { pause(); seek(0); }
+  });
+  (function loop() {
+    if (playing) {
+      t = startT + Math.max(0, actx.currentTime - startAt);
+      if (t >= DUR) { t = DUR - 1e-3; pause(); }
+      show();
+    }
+    requestAnimationFrame(loop);
+  })();
+  show();
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>
