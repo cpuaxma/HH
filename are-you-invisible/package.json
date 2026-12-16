@@ -1,0 +1,20 @@
+{
+  "name": "are-you-invisible",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hot Pepper Media - 'Are You Invisible?' 30s vertical 3D ad (Three.js, deterministic timeline)",
+  "scripts": {
+    "serve": "node render/serve.mjs",
+    "render": "node render/render.mjs",
+    "render:draft": "node render/render.mjs --quality draft",
+    "srt": "node render/render.mjs --srt-only",
+    "check": "node render/check-timeline.mjs"
+  },
+  "dependencies": {
+    "puppeteer": "^24.0.0"
+  },
+  "devDependencies": {
+    "three": "0.170.0"
+  }
+}
