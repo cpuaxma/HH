@@ -53,7 +53,7 @@ for words,cx,bl in A_LINES:
     for w,x,b in lay:
         a=render_word(w,fa,x,b); A_WORDS.append((a,glow(a)))
 fc=font(120)
-C_LINES=[(['1','صفقة','جيدة'],540,920),(['تغلب','10','عشوائية'],540,1052)]
+C_LINES=[(['1','صفقة','جيدة'],540,902),(['تغلب','10','عشوائية'],540,1070)]
 C_core=np.zeros((H,W),np.float32)
 for words,cx,bl in C_LINES:
     lay,tot=layout(words,fc,cx,bl); print('C width',tot)
