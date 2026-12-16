@@ -61,7 +61,11 @@ function ffmpegSegment(file) {
   return p;
 }
 
-async function renderRange(browser, port, a, b, segFile, label) {
+// One worker = one browser page that renders chunks from a shared queue.
+// Each chunk is encoded to its own segment file, written under a temporary
+// name and renamed when complete, so an interrupted render can be resumed:
+// run the same command again and finished chunks are skipped.
+async function renderWorker(browser, port, queue, label, stats) {
   const page = await openPage(browser, port);
   if (label === 0) {
     const info = await page.evaluate(() => { const gl = window.__engine.r.getContext(); const d = gl.getExtension('WEBGL_debug_renderer_info'); return d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); });
@@ -69,17 +73,23 @@ async function renderRange(browser, port, a, b, segFile, label) {
     const probs = await page.evaluate('window.__check()');
     console.log(probs.length ? 'Subtitle check problems:\n  ' + probs.join('\n  ') : 'Subtitle check: OK (>=1s each, no overlaps, <=2 lines, inside safe margins)');
   }
-  const ff = ffmpegSegment(segFile);
-  const t0 = Date.now();
-  for (let f = a; f < b; f++) {
-    const url = await page.evaluate((fr) => window.__renderFrame(fr, 'image/png'), f);
-    const buf = Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
-    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
-    const done = f - a + 1, el = (Date.now() - t0) / 1000;
-    if (done % 10 === 0 || f === b - 1) process.stdout.write(`  [w${label}] frame ${f + 1 - a}/${b - a}  ${(el / done).toFixed(2)}s/frame  eta ${Math.round((el / done) * (b - f - 1))}s\n`);
+  for (let job = queue.shift(); job; job = queue.shift()) {
+    const { a, b, file } = job;
+    const tmp = file.replace(/\.mp4$/, '.part.mp4');
+    const ff = ffmpegSegment(tmp);
+    for (let f = a; f < b; f++) {
+      const url = await page.evaluate((fr) => window.__renderFrame(fr, 'image/png'), f);
+      const buf = Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
+      if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
+      stats.done++;
+    }
+    ff.stdin.end();
+    const code = await new Promise((r) => ff.on('close', r));
+    if (code !== 0) throw new Error(`ffmpeg failed on frames ${a}..${b - 1}`);
+    fs.renameSync(tmp, file);
+    const el = (Date.now() - stats.t0) / 1000, rate = el / stats.done;
+    console.log(`  [w${label}] frames ${a}-${b - 1} done  (${stats.done}/${stats.total}, ${rate.toFixed(2)}s/frame overall, eta ${Math.round(rate * (stats.total - stats.done))}s)`);
   }
-  ff.stdin.end();
-  await new Promise((r) => ff.on('close', r));
   await page.close();
 }
 
@@ -130,15 +140,20 @@ async function main() {
     const wav = await renderAudio(browser, port);
     if (arg('audio-only', false)) return;
     const segDir = path.join(outDir, 'segments'); fs.mkdirSync(segDir, { recursive: true });
-    const n = Math.max(1, workers), per = Math.ceil((to - from) / n);
-    const jobs = [], segs = [];
-    console.log(`rendering frames ${from}..${to - 1} at quality "${quality}" with ${n} worker(s)`);
-    for (let i = 0; i < n; i++) {
-      const a = from + i * per, b = Math.min(to, a + per);
-      if (a >= b) continue;
-      const seg = path.join(segDir, `seg${i}.mp4`); segs.push(seg);
-      jobs.push(renderRange(browser, port, a, b, seg, i));
+    const chunk = Math.max(1, parseInt(arg('chunk', '30'), 10));
+    const segs = [], queue = [];
+    for (let a = from; a < to; a += chunk) {
+      const b = Math.min(to, a + chunk);
+      const file = path.join(segDir, `${quality}_crf${crf}_${String(a).padStart(4, '0')}-${String(b - 1).padStart(4, '0')}.mp4`);
+      segs.push(file);
+      if (!fs.existsSync(file)) queue.push({ a, b, file });
     }
+    const n = Math.max(1, Math.min(workers, queue.length));
+    const total = queue.reduce((s, j) => s + j.b - j.a, 0);
+    console.log(`rendering frames ${from}..${to - 1} at quality "${quality}" with ${n} worker(s): ${total} frames to render, ${segs.length - queue.length} chunk(s) already done`);
+    const stats = { done: 0, total, t0: Date.now() };
+    const jobs = [];
+    for (let i = 0; i < n && queue.length; i++) jobs.push(renderWorker(browser, port, queue, i, stats));
     await Promise.all(jobs);
     const list = path.join(segDir, 'list.txt');
     fs.writeFileSync(list, segs.map((s) => `file '${s.replace(/'/g, "'\\''")}'`).join('\n'));
