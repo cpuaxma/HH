@@ -3,13 +3,14 @@
 //
 //   node render/render.mjs                       full quality -> out/final.mp4, out/final.srt, out/final.wav
 //   node render/render.mjs --quality draft       quick low-res check
-//   node render/render.mjs --workers 2           render frame ranges in parallel pages
+//   node render/render.mjs --workers 4           parallel browsers (default: min(4, CPU cores))
 //   node render/render.mjs --gpu                 ask Chrome for the hardware GPU backend (much faster)
 //   node render/render.mjs --stills 1,5.5,14.4   PNG stills at given seconds -> out/stills/
 //   node render/render.mjs --from 300 --to 420   render only a frame range (debug)
 //   node render/render.mjs --srt-only | --audio-only
 // Env: CHROME_PATH=/path/to/chrome   FFMPEG=/path/to/ffmpeg
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { startServer, ROOT } from './serve.mjs';
@@ -20,11 +21,11 @@ const argv = process.argv.slice(2);
 const arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? (argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : true) : d; };
 const quality = arg('quality', 'final');
 const outDir = path.resolve(ROOT, arg('out-dir', 'out'));
-const workers = parseInt(arg('workers', '1'), 10);
+const workers = parseInt(arg('workers', String(Math.max(1, Math.min(4, os.cpus().length)))), 10);
 const FPS = CONFIG.video.fps, TOTAL = Math.round(CONFIG.video.duration * FPS);
 const from = parseInt(arg('from', '0'), 10), to = parseInt(arg('to', String(TOTAL)), 10);
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
-const crf = arg('crf', '14');
+const crf = arg('crf', '18');
 fs.mkdirSync(outDir, { recursive: true });
 
 function writeSRT() {
@@ -65,7 +66,11 @@ function ffmpegSegment(file) {
 // Each chunk is encoded to its own segment file, written under a temporary
 // name and renamed when complete, so an interrupted render can be resumed:
 // run the same command again and finished chunks are skipped.
-async function renderWorker(browser, port, queue, label, stats) {
+// Each worker gets its own browser: pages of one browser share a single GPU
+// process, which would serialise all WebGL work.
+async function renderWorker(port, queue, label, stats) {
+  const browser = await launch();
+  try {
   const page = await openPage(browser, port);
   if (label === 0) {
     const info = await page.evaluate(() => { const gl = window.__engine.r.getContext(); const d = gl.getExtension('WEBGL_debug_renderer_info'); return d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); });
@@ -91,6 +96,7 @@ async function renderWorker(browser, port, queue, label, stats) {
     console.log(`  [w${label}] frames ${a}-${b - 1} done  (${stats.done}/${stats.total}, ${rate.toFixed(2)}s/frame overall, eta ${Math.round(rate * (stats.total - stats.done))}s)`);
   }
   await page.close();
+  } finally { await browser.close(); }
 }
 
 async function renderStills(browser, port, times) {
@@ -153,7 +159,7 @@ async function main() {
     console.log(`rendering frames ${from}..${to - 1} at quality "${quality}" with ${n} worker(s): ${total} frames to render, ${segs.length - queue.length} chunk(s) already done`);
     const stats = { done: 0, total, t0: Date.now() };
     const jobs = [];
-    for (let i = 0; i < n && queue.length; i++) jobs.push(renderWorker(browser, port, queue, i, stats));
+    for (let i = 0; i < n && queue.length; i++) jobs.push(renderWorker(port, queue, i, stats));
     await Promise.all(jobs);
     const list = path.join(segDir, 'list.txt');
     fs.writeFileSync(list, segs.map((s) => `file '${s.replace(/'/g, "'\\''")}'`).join('\n'));

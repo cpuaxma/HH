@@ -35,7 +35,7 @@ node render/render.mjs
 
 # faster options
 node render/render.mjs --gpu                 # use your GPU via ANGLE (Metal / D3D11 / Vulkan) instead of SwiftShader
-node render/render.mjs --workers 3           # split frames across 3 browser instances
+node render/render.mjs --workers 4           # 4 parallel browsers (default: min(4, CPU cores))
 node render/render.mjs --quality draft --out-dir out/draft   # quick check render
 
 # pieces
@@ -49,7 +49,7 @@ Environment overrides: `CHROME_PATH=/path/to/chrome`, `FFMPEG=/path/to/ffmpeg`.
 
 Renders are **resumable**. Frames are encoded in chunks (`--chunk 30` frames by default) to `out/segments/`, and a chunk file only appears once it is complete. If a render is interrupted, run the same command again and finished chunks are skipped. Delete `out/segments/` after changing the animation, or the old chunks will be reused.
 
-Pipeline: Puppeteer opens `index.html?render=1` and asks for each frame (`__renderFrame(n)`). Frames are piped as PNG into ffmpeg (libx264, CRF 14, yuv420p). The audio is rendered in an `OfflineAudioContext` from the same event list the preview uses. It is then normalised in two loudnorm passes to about **-14 LUFS** with a -1.5 dBTP ceiling, and muxed as AAC 256 kb/s with `+faststart`.
+Pipeline: Puppeteer opens `index.html?render=1` and asks for each frame (`__renderFrame(n)`). Frames are piped as PNG into ffmpeg (libx264, CRF 18 by default, `--crf 14` for a heavier master, yuv420p). The audio is rendered in an `OfflineAudioContext` from the same event list the preview uses. It is then normalised in two loudnorm passes to about **-14 LUFS** with a -1.5 dBTP ceiling, and muxed as AAC 256 kb/s with `+faststart`.
 
 Outputs in `out/`:
 
@@ -60,7 +60,7 @@ Outputs in `out/`:
 | `final.wav` | normalised SFX mix |
 | `video_only.mp4`, `segments/*.mp4`, `sfx_raw.wav` | intermediates (segments make renders resumable) |
 
-Final quality is heavy: every frame is 6 motion-blur subframes at full resolution, plus AO, DOF and bloom. With CPU-only WebGL (SwiftShader, for example in a headless container) it takes about 10 s per frame, or roughly 1.5–2 hours for all 900 frames on 4 cores with `--workers 3`. With `--gpu` on a machine that has a real GPU it is many times faster. A `--quality draft` render of the whole film takes about 7 minutes on the same CPU.
+Final quality is heavy: every frame is 6 motion-blur subframes at full resolution, plus AO, DOF and bloom. With CPU-only WebGL (SwiftShader, for example in a headless container) it takes about 10 s per frame, or about 45 minutes for all 900 frames on 4 cores with `--workers 4`. Each worker runs its own browser, and the default is one per CPU core, up to 4. With `--gpu` on a machine that has a real GPU it is many times faster. A `--quality draft` render of the whole film takes about 7 minutes on the same CPU.
 
 ## What to edit: `src/config.js`
 
